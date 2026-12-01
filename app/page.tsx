@@ -1,15 +1,17 @@
 import ContactForm from "@/components/ContactForm";
 import CoverageClock from "@/components/CoverageClock";
+import Explore from "@/components/Explore";
+import PlanSwitch from "@/components/PlanSwitch";
 import {
   BOOK_CALL_HREF,
+  CHANNELS,
   COMPANY,
   CONTACT,
-  DIFFERENCES,
+  DAY,
   FAQ,
+  MARKETS,
   SEO,
-  SERVICES,
   STEPS,
-  TOOLS,
   TRUST,
 } from "@/lib/site";
 
@@ -22,7 +24,7 @@ const schema = [
     email: COMPANY.email,
     telephone: COMPANY.phone,
     founder: { "@type": "Person", name: COMPANY.founder },
-    areaServed: ["US", "GB"],
+    areaServed: ["US", "GB", "CA", "AU", "NZ", "IE"],
   },
   {
     "@context": "https://schema.org",
@@ -35,14 +37,6 @@ const schema = [
   },
 ];
 
-const FACTS = [
-  { value: "2", unit: "hrs", label: "Reply time on new enquiries, in business hours" },
-  { value: "3", unit: "days", label: "Free trial on your live inbox, before any retainer" },
-  { value: "6+", unit: "years", label: "Tier-1 banking and telecom operations leadership" },
-];
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export default function Home() {
   return (
     <>
@@ -50,136 +44,138 @@ export default function Home() {
 
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="wrap hero__grid">
-          <p className="kicker hero__kicker">Customer support and back-office for Shopify brands</p>
+          <p className="kicker hero__kicker">Customer support for e-commerce brands</p>
           <h1 id="hero-title" className="display">
-            Your Shopify support inbox, answered in <em>US and UK</em> business hours.
+            Customer support that <em>never</em> clocks out.
           </h1>
           <div className="hero__side">
-            <p className="lede">
-              Dedicated customer support and back-office operations for e-commerce brands, at a fraction of
-              local hiring costs.
-            </p>
+            <p className="lede">AI agents for the 3 AM questions. A real team for everything else.</p>
             <div className="actions">
-              <a className="button" href="#contact">
-                Start your free 3-day trial
+              <a className="button" href="#services">
+                Explore services
               </a>
-              <a className="link" href={BOOK_CALL_HREF}>
-                Book a 15-min call
+              <a className="link" href="#contact">
+                Start a free 3-day trial
               </a>
             </div>
           </div>
           <div className="hero__desk">
             <CoverageClock />
-            <p className="trust">
-              <span className="kicker">Operations leadership at</span>
-              {TRUST.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </p>
           </div>
         </div>
       </section>
 
-      <section className="band" aria-label="At a glance">
-        <dl className="wrap facts">
-          {FACTS.map((f) => (
-            <div key={f.label}>
-              <dt>
-                {f.value}
-                <span>{f.unit}</span>
-              </dt>
-              <dd>{f.label}</dd>
-            </div>
+      <div className="marquee" aria-label="Channels and tools we work in">
+        <div className="marquee__track">
+          {[0, 1].map((n) => (
+            <ul key={n} aria-hidden={n === 1}>
+              {CHANNELS.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
           ))}
-        </dl>
-      </section>
+        </div>
+      </div>
 
       <section className="section" id="services" aria-labelledby="services-title">
+        <div className="wrap">
+          <p className="kicker">Services</p>
+          <h2 id="services-title" className="title title--wide reveal">
+            What&apos;s taking up your day?
+          </h2>
+          <Explore />
+        </div>
+      </section>
+
+      <section className="plans-section" id="plans" aria-labelledby="plans-title">
+        <div className="wrap">
+          <p className="kicker">Plans</p>
+          <h2 id="plans-title" className="title title--wide reveal">
+            People, AI, or both?
+          </h2>
+          <p className="plans-section__sub reveal">Same message, three ways to answer it. Tap to compare.</p>
+          <PlanSwitch />
+        </div>
+      </section>
+
+      <section className="section" id="day" aria-labelledby="day-title">
         <div className="wrap split">
           <div className="split__aside">
-            <p className="kicker">Services</p>
-            <h2 id="services-title" className="title">
-              Four jobs we take off your plate
+            <p className="kicker">Coverage</p>
+            <h2 id="day-title" className="title">
+              A day on your inbox
             </h2>
-            <p className="muted">
-              Stop losing hours to repetitive order tickets, DMs and refund disputes.
-            </p>
-            <a className="link" href="#contact">
-              Try all four free for 3 days
-            </a>
+            <p className="muted">We follow the sun, so your customers don&apos;t wait for it.</p>
+            <ul className="markets">
+              {MARKETS.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
           </div>
-          <ol className="services">
-            {SERVICES.map((s, i) => (
-              <li key={s.id}>
-                <span className="services__num">{pad(i + 1)}</span>
-                <h3>{s.name}</h3>
-                <p className="services__specs">{s.specs}</p>
-                <p className="services__desc">{s.description}</p>
+          <ol className="day">
+            {DAY.map((d) => (
+              <li key={d.time + d.city} className="reveal">
+                <span className="day__time">{d.time}</span>
+                <span className="day__city">{d.city}</span>
+                <p>{d.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="section section--rule" id="why" aria-labelledby="why-title">
-        <div className="wrap">
-          <p className="kicker">Why Arcaven</p>
-          <h2 id="why-title" className="title title--wide">
-            Built for founders who don&apos;t want to micromanage support
+      <section className="section section--tint" id="about" aria-labelledby="about-title">
+        <div className="wrap founder">
+          <p className="kicker">Who&apos;s behind it</p>
+          <h2 id="about-title" className="display display--md reveal">
+            Run by someone who handled disputes at <em>Citi</em>.
           </h2>
-          <blockquote className="statement">
+          <details className="founder__more">
+            <summary>Read the story</summary>
             <p>
-              Unlike generic call centers, Arcaven Solutions is led by a senior operations specialist with{" "}
-              <em>6+ years of Tier-1 US and UK enterprise experience</em>: JPMorgan Chase, Citi Credit Cards,
-              Three UK, and US Healthcare IT.
+              {COMPANY.founder} was a Team Leader and Transition Coach at JPMorgan Chase and a Billing Dispute
+              Specialist at Citi, with 6+ years of Tier-1 US and UK operations across banking, telecom (Three UK)
+              and US Healthcare IT. Arcaven brings that Fortune 500 discipline to growing e-commerce brands, minus
+              the call-centre feel.
             </p>
-          </blockquote>
-          <ul className="reasons">
-            {DIFFERENCES.map((d, i) => (
-              <li key={d.title}>
-                <span className="kicker">{pad(i + 1)}</span>
-                <h3>{d.title}</h3>
-                <p>{d.description}</p>
-              </li>
+          </details>
+          <p className="trust">
+            <span className="kicker">Operations leadership at</span>
+            {TRUST.map((t) => (
+              <span key={t}>{t}</span>
             ))}
-          </ul>
+          </p>
         </div>
       </section>
 
-      <section className="section section--tint" id="how" aria-labelledby="how-title">
+      <section className="section" id="how" aria-labelledby="how-title">
         <div className="wrap">
           <p className="kicker">How it works</p>
-          <h2 id="how-title" className="title title--wide">
-            From first call to a cleared inbox in three steps
+          <h2 id="how-title" className="title title--wide reveal">
+            Three steps. The second one&apos;s free.
           </h2>
           <ol className="steps">
             {STEPS.map((s) => (
-              <li key={s.step}>
+              <li key={s.step} className="reveal">
                 <span className="steps__num">{s.step}</span>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
               </li>
             ))}
           </ol>
-          <div className="tools">
-            <p className="kicker">Works inside</p>
-            <ul>
-              {TOOLS.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
-      <section className="section" id="faq" aria-labelledby="faq-title">
+      <section className="section section--rule" id="faq" aria-labelledby="faq-title">
         <div className="wrap split">
           <div className="split__aside">
             <p className="kicker">FAQ</p>
             <h2 id="faq-title" className="title">
-              Questions founders ask
+              Fair questions
             </h2>
-            <p className="muted">Straight answers before your 15-minute call.</p>
+            <a className="link" href={BOOK_CALL_HREF}>
+              Ask Alim on a 15-min call
+            </a>
           </div>
           <div className="faq">
             {FAQ.map((f, i) => (
@@ -197,17 +193,12 @@ export default function Home() {
           <div>
             <p className="kicker">Free 3-day trial</p>
             <h2 id="contact-title" className="display display--md">
-              {CONTACT.headline}
+              Try us on your <em>real</em> inbox. Three days, on us.
             </h2>
             <p className="contact__sub">{CONTACT.sub}</p>
             <a className="link" href={BOOK_CALL_HREF}>
-              Book a 15-min call with {COMPANY.founder}
+              Or book a 15-min call with {COMPANY.founder}
             </a>
-            <p className="contact__founder">
-              <strong>{COMPANY.founder}</strong>
-              Former Team Leader &amp; Transition Coach at JPMorgan Chase and Billing Dispute Specialist at
-              Citi.
-            </p>
           </div>
           <ContactForm />
         </div>

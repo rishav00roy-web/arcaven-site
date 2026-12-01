@@ -25,6 +25,7 @@ export default function ContactForm() {
       `Work Email: ${get("email")}`,
       `Brand / Website URL: ${get("brand")}`,
       `Monthly Order Volume: ${get("volume")}`,
+      `Looking for: ${get("need")}`,
       "",
       "Message / Biggest Pain Point:",
       get("message"),
@@ -35,6 +36,17 @@ export default function ContactForm() {
 
   return (
     <form className="form" onSubmit={onSubmit}>
+      <fieldset className="choice">
+        <legend>What do you need?</legend>
+        <div>
+          {CONTACT.needs.map((n) => (
+            <label key={n}>
+              <input type="radio" name="need" value={n} defaultChecked={n === "Both"} />
+              <span>{n}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="form__row">
         <label className="field">
           <span>Full name</span>

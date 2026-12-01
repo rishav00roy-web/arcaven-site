@@ -6,7 +6,7 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="footer__grid">
           <p className="footer__line">
-            Customer experience, back-office and chargeback operations for US and UK e-commerce brands.
+            AI agents and a real team, answering your customers wherever they are.
           </p>
           <div>
             <p className="kicker">Contact</p>

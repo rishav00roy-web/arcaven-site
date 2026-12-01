@@ -1,6 +1,6 @@
 /* Arcaven Solutions — site-wide data layer.
-   Same shape as the whispering-woods-site data layer; copy comes word for
-   word from the Arcaven Solutions website brief. */
+   Short, explore-first copy on the surface; the brief's fuller wording lives
+   in each service's `detail`, shown when a visitor opens it. */
 
 export const COMPANY = {
   name: "Arcaven Solutions",
@@ -8,13 +8,15 @@ export const COMPANY = {
   email: "alimmavani@gmail.com",
   phone: "+91 9594966557",
   whatsapp: "919594966557",
-  region: "Serving US & UK E-Commerce Brands Worldwide",
+  region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
 
+export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland"];
+
 export const SEO = {
-  title: "Arcaven Solutions | Dedicated US & UK E-Commerce Customer Support & CX Partner",
+  title: "Arcaven Solutions | AI Agents and Human Customer Support for E-Commerce Brands",
   description:
-    "Scale your US or UK Shopify brand with dedicated customer support, order management, and chargeback protection. Led by ex-JPMorgan & Citi ops specialists. Start a free 3-day trial.",
+    "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. Start a free 3-day trial.",
 };
 
 /* Every "Book a 15-Min Call" button opens an email to Alim. */
@@ -33,95 +35,162 @@ export const BOOK_CALL_HREF = bookCallHref();
 export type Service = {
   id: string;
   name: string;
-  specs: string;
-  description: string;
+  pitch: string;
+  detail: string;
+  includes: string[];
+  isNew?: boolean;
 };
 
 export const SERVICES: Service[] = [
   {
+    id: "ai-agents",
+    name: "AI support agents",
+    pitch: "An agent that knows your store, answering at 3 AM.",
+    detail:
+      "A chat and email agent trained on your products, policies and order data. It answers the repeat questions in your brand voice, day and night, and hands anything tricky to a person on our team.",
+    includes: ["Where is my order", "Sizing and product questions", "Returns and exchanges", "Hand-off to a human"],
+    isNew: true,
+  },
+  {
     id: "support",
-    name: "Omnichannel customer support",
-    specs: "Email · Live Chat · Instagram · Facebook",
-    description:
+    name: "Human inbox support",
+    pitch: "Real people, in your brand's voice.",
+    detail:
       "Fast, friendly, on-brand responses across Email, Live Chat, Instagram DMs, and Facebook Messages. We handle sizing questions, product inquiries, and pre-sale conversions.",
+    includes: ["Email", "Live chat", "Instagram DMs", "Facebook Messenger"],
   },
   {
     id: "orders",
-    name: "Shopify orders and back-office admin",
-    specs: "Tracking · Edits · Returns · Inventory",
-    description:
-      "Seamless management of order tracking (“Where is my order?”), address edits, cancellations, exchanges, return portals, and inventory updates directly inside your Shopify dashboard.",
+    name: "Orders and back-office",
+    pitch: "The Shopify chores, gone.",
+    detail:
+      "Order tracking (“Where is my order?”), address edits, cancellations, exchanges, return portals, and inventory updates, handled directly inside your Shopify dashboard.",
+    includes: ["Order tracking", "Address edits", "Cancellations and exchanges", "Inventory updates"],
   },
   {
     id: "disputes",
-    name: "Chargeback and billing dispute protection",
-    specs: "Audits · Prevention · Refund Workflows",
-    description:
-      "Protect your revenue with enterprise-grade dispute resolution. Drawing on direct US banking and credit card dispute experience, we audit irregular transactions, prevent chargebacks, and manage refund workflows.",
+    name: "Chargeback protection",
+    pitch: "Keep the money you've already made.",
+    detail:
+      "Enterprise-grade dispute resolution, drawing on direct US banking and credit card dispute experience. We audit irregular transactions, prevent chargebacks, and manage refund workflows.",
+    includes: ["Dispute responses", "Transaction audits", "Refund workflows", "Prevention advice"],
   },
   {
-    id: "automation",
-    name: "Helpdesk macros, FAQs and SOPs",
-    specs: "Templates · Macros · SOP Documentation",
-    description:
-      "Smart helpdesk templates, automated macro responses, and clean SOP documentation so your support inbox stays at zero—even during Black Friday and peak holiday drops.",
+    id: "setup",
+    name: "Helpdesk setup",
+    pitch: "A help desk that runs itself.",
+    detail:
+      "Smart helpdesk templates, automated macro responses, and clean SOP documentation so your support inbox stays at zero, even during Black Friday. It's also the playbook your AI agent learns from.",
+    includes: ["Macros and saved replies", "FAQ pages", "SOP documents", "AI agent knowledge base"],
+  },
+  {
+    id: "peak",
+    name: "Peak-season cover",
+    pitch: "Black Friday, without the panic.",
+    detail:
+      "Extra hands and longer hours for launches, sales and holidays, booked by the week, so a big drop never turns into a week-long backlog.",
+    includes: ["Launch days", "Black Friday and Cyber Monday", "Holiday season", "Booked by the week"],
+  },
+  {
+    id: "insights",
+    name: "Support insights",
+    pitch: "Find out why customers write in.",
+    detail:
+      "A monthly read-out of what your customers ask about, how fast they hear back, and the fixes to your store or policies that would stop the tickets coming.",
+    includes: ["Ticket themes", "Response times", "Fix recommendations", "Monthly report"],
   },
 ];
 
-export const DIFFERENCES: { title: string; description: string }[] = [
+/* "Pick your problem": each prompt opens the service that fixes it. */
+export const PROBLEMS = [
+  { label: "Too many where-is-my-order emails", service: "ai-agents" },
+  { label: "Customers waiting overnight", service: "ai-agents" },
+  { label: "DMs piling up on Instagram", service: "support" },
+  { label: "Chargebacks eating margin", service: "disputes" },
+  { label: "Black Friday is coming", service: "peak" },
+  { label: "Same questions, every day", service: "setup" },
+];
+
+export type Plan = {
+  id: string;
+  name: string;
+  line: string;
+  bestFor: string;
+  flow: { who: string; text: string }[];
+};
+
+export const PLANS: Plan[] = [
   {
-    title: "Run by an ex-JPMorgan and Citi team lead",
-    description:
-      "Led by Alim Mavani, former Team Leader & Transition Coach at JPMorgan Chase and Billing Dispute Specialist at Citi—bringing Fortune 500 SLA discipline to growing e-commerce brands.",
+    id: "people",
+    name: "People",
+    line: "A dedicated team answers every message.",
+    bestFor: "Brands that want a human voice on every reply.",
+    flow: [
+      { who: "Customer", text: "Hi, can I swap my order to a medium?" },
+      { who: "Arcaven team", text: "Done. Your medium ships today, and here's the new tracking link." },
+      { who: "Your brand", text: "Inbox at zero. You never saw it." },
+    ],
   },
   {
-    title: "Online in London and New York hours",
-    description:
-      "Real-time shift overlap with London (GMT/BST) and New York (EST) business hours so your customers and team get instant responses.",
+    id: "ai",
+    name: "AI agents",
+    line: "An agent answers instantly, around the clock.",
+    bestFor: "Stores with lots of repeat questions.",
+    flow: [
+      { who: "Customer", text: "Where's my order? It's 2 AM here." },
+      { who: "AI agent", text: "It's out for delivery and should arrive by 5 PM today." },
+      { who: "Your brand", text: "Answered in seconds, while you slept." },
+    ],
   },
   {
-    title: "Three days free on your live inbox",
-    description:
-      "Test our speed, tone, and accuracy on your live inbox for 3 days completely free before committing to a simple, flat monthly retainer.",
+    id: "hybrid",
+    name: "Both",
+    line: "The agent answers first. The team takes what it can't solve.",
+    bestFor: "Most growing brands. Our recommendation.",
+    flow: [
+      { who: "Customer", text: "My parcel says delivered, but it isn't here." },
+      { who: "AI agent", text: "Sorry about that. I'm passing this to a teammate now." },
+      { who: "Arcaven team", text: "I've opened a trace with the carrier, and a replacement ships tomorrow if it doesn't turn up." },
+    ],
   },
+];
+
+/* A day on your inbox, following the sun. */
+export const DAY = [
+  { time: "08:00", city: "Sydney", text: "Overnight orders from Australia and New Zealand, answered by your AI agent." },
+  { time: "09:00", city: "London", text: "The team logs on and clears anything the agent handed over." },
+  { time: "14:00", city: "London", text: "New York wakes up. Both desks live: returns, exchanges, chargebacks." },
+  { time: "09:00", city: "Los Angeles", text: "West-coast questions and pre-sale chats before the lunch rush." },
+  { time: "18:00", city: "New York", text: "Hand-off notes written. Nothing waits for tomorrow." },
+  { time: "23:00", city: "New York", text: "The AI agent takes the night shift, wherever your customers are." },
 ];
 
 export const STEPS = [
-  {
-    step: "01",
-    title: "15-minute discovery call",
-    body: "Tell us your daily ticket volume, helpdesk tools (Gorgias, Zendesk, Freshdesk, Gmail, or Shopify), and biggest operational bottlenecks.",
-  },
-  {
-    step: "02",
-    title: "3-day free inbox trial",
-    body: "We learn your brand voice, plug into your existing tools, and clear your support backlog at zero cost.",
-  },
-  {
-    step: "03",
-    title: "Flat monthly retainer",
-    body: "Scale smoothly with dedicated part-time or full-time coverage starting at a fraction of a local US/UK hire—no long-term lock-in contracts.",
-  },
+  { step: "01", title: "Talk for 15 minutes", body: "Tell us your volume, your tools and what's slowing you down." },
+  { step: "02", title: "Try us for 3 days", body: "On your real inbox, free. We learn your voice and clear the backlog." },
+  { step: "03", title: "Keep what works", body: "A flat monthly retainer. People, AI or both. No lock-in." },
 ];
 
-/* The brief's nav lists FAQ but gives no FAQ copy, so these answers only
-   restate facts from elsewhere in the brief. */
 export const FAQ = [
   {
-    q: "What does the free 3-day trial include?",
-    a: "We work your live inbox for 3 days completely free. We learn your brand voice, plug into your existing tools, and clear your support backlog at zero cost, so you can test our speed, tone, and accuracy before committing.",
+    q: "What does the free trial include?",
+    a: "Three days on your live inbox, free. We learn your brand voice, plug into your tools and clear your backlog, so you can judge our speed, tone and accuracy first.",
+  },
+  {
+    q: "Will the AI agent sound like a bot?",
+    a: "It's trained on your products and policies and written in your brand voice. Anything it isn't sure about goes straight to a person on our team.",
+  },
+  {
+    q: "Which countries do you cover?",
+    a: "Any English-speaking customer: the US, UK, Canada, Australia, New Zealand, Ireland and beyond.",
   },
   {
     q: "Which helpdesk tools do you work with?",
-    a: "Gorgias, Zendesk, Freshdesk, Gmail, and Shopify. We plug into the tools you already use, including order work directly inside your Shopify dashboard.",
-  },
-  {
-    q: "What hours do you cover?",
-    a: "Full US and UK business hours, with real-time shift overlap with London (GMT/BST) and New York (EST).",
+    a: "Gorgias, Zendesk, Freshdesk, Gmail and Shopify. We work inside the tools you already use.",
   },
   {
     q: "Is there a long-term contract?",
-    a: "No. After the trial you move to a simple, flat monthly retainer with dedicated part-time or full-time coverage, and no long-term lock-in contracts.",
+    a: "No. After the trial it's a simple flat monthly retainer, and you can change or stop it anytime.",
   },
 ];
 
@@ -129,17 +198,20 @@ export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"
 
 export const TOOLS = ["Gorgias", "Zendesk", "Freshdesk", "Gmail", "Shopify"];
 
+export const CHANNELS = ["Email", "Live chat", "Instagram DMs", "Facebook Messenger", "Shopify", "Gorgias", "Zendesk", "Freshdesk", "Gmail"];
+
 export const NAV = [
   { label: "Services", href: "#services" },
-  { label: "Why Arcaven", href: "#why" },
+  { label: "Plans", href: "#plans" },
   { label: "How it works", href: "#how" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const CONTACT = {
-  headline: "Hand us your inbox for three days, free.",
-  sub: "Book a quick 15-minute intro call or request your free 3-day trial below. We reply within 2 business hours.",
+  headline: "Try us on your real inbox. Three days, on us.",
+  sub: "Tell us a little about your store. We reply within 2 business hours.",
+  needs: ["People", "AI agents", "Both"],
   volumes: ["Under 500", "500–2,000", "2,000+"],
   submit: "Claim my free 3-day trial",
 };
