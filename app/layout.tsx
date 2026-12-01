@@ -56,6 +56,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <KoiPond />
         <Motion />
         <SiteHeader />

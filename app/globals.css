@@ -92,6 +92,21 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 30;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible { transform: none; }
+
 .wrap {
   width: 100%;
   max-width: calc(var(--wrap) + 2 * var(--gutter));
