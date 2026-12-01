@@ -203,6 +203,7 @@ export const CHANNELS = ["Email", "Live chat", "Instagram DMs", "Facebook Messen
 export const NAV = [
   { label: "Services", href: "#services" },
   { label: "Plans", href: "#plans" },
+  { label: "Pricing", href: "#pricing" },
   { label: "How it works", href: "#how" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
@@ -214,4 +215,25 @@ export const CONTACT = {
   needs: ["People", "AI agents", "Both"],
   volumes: ["Under 500", "500–2,000", "2,000+"],
   submit: "Claim my free 3-day trial",
+};
+
+/* Pricing picker. PLACEHOLDER prices (USD per month) until Alim sets real
+   ones: change the numbers here and nothing else needs to move. */
+export type PlanKey = "people" | "ai" | "both";
+
+export const PRICING = {
+  volumes: ["300", "1k", "2.5k", "5k", "10k+"],
+  plans: [
+    { key: "people" as PlanKey, label: "People", line: "A dedicated team on every message.", prices: [499, 899, 1499, 2499, 3999] },
+    { key: "ai" as PlanKey, label: "AI agents", line: "An agent answering 24/7, set up and tuned by us.", prices: [149, 249, 399, 699, 999] },
+    { key: "both" as PlanKey, label: "Both", line: "The agent answers first, the team takes the rest.", prices: [399, 699, 1099, 1799, 2799] },
+  ],
+  captions: [
+    "A small store finding its feet.",
+    "Steady orders, steady questions.",
+    "Growing fast. The inbox is growing faster.",
+    "Busy every day, slammed on launch days.",
+    "Big volume. We'll staff it like you're our only client.",
+  ],
+  note: "Example prices. Your exact quote comes after the 15-minute call.",
 };

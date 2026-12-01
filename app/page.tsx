@@ -2,6 +2,7 @@ import ContactForm from "@/components/ContactForm";
 import CoverageClock from "@/components/CoverageClock";
 import Explore from "@/components/Explore";
 import PlanSwitch from "@/components/PlanSwitch";
+import PricePicker from "@/components/PricePicker";
 import {
   BOOK_CALL_HREF,
   CHANNELS,
@@ -95,6 +96,27 @@ export default function Home() {
           </h2>
           <p className="plans-section__sub reveal">Same message, three ways to answer it. Tap to compare.</p>
           <PlanSwitch />
+        </div>
+      </section>
+
+      <section className="section pricing" id="pricing" aria-labelledby="pricing-title">
+        <div className="wrap pricing__grid">
+          <div className="pricing__copy">
+            <p className="kicker">Pricing</p>
+            <h2 id="pricing-title" className="title reveal">
+              One flat monthly price. No surprises.
+            </h2>
+            <p className="muted">
+              Choose who answers, slide to your ticket volume, and see roughly what it costs. Every plan starts
+              with three free days on your real inbox.
+            </p>
+            <ul className="pricing__points">
+              <li>No setup fee</li>
+              <li>No lock-in contract</li>
+              <li>Change plans anytime</li>
+            </ul>
+          </div>
+          <PricePicker />
         </div>
       </section>
 
