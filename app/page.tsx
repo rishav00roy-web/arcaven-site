@@ -8,7 +8,6 @@ import PlanSwitch from "@/components/PlanSwitch";
 import PricePicker from "@/components/PricePicker";
 import {
   BOOK_CALL_HREF,
-  CHANNELS,
   COMPANY,
   CONTACT,
   DAY,
@@ -70,18 +69,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <div className="marquee" aria-label="Channels and tools we work in">
-        <div className="marquee__track">
-          {[0, 1].map((n) => (
-            <ul key={n} aria-hidden={n === 1}>
-              {CHANNELS.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
 
       <section className="section" id="services" aria-labelledby="services-title">
         <div className="wrap">

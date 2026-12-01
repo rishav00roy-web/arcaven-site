@@ -38,7 +38,6 @@ export type Service = {
   pitch: string;
   detail: string;
   includes: string[];
-  isNew?: boolean;
 };
 
 export const SERVICES: Service[] = [
@@ -49,7 +48,6 @@ export const SERVICES: Service[] = [
     detail:
       "A chat and email agent trained on your products, policies and order data. It answers the repeat questions in your brand voice, day and night, and hands anything tricky to a person on our team.",
     includes: ["Where is my order", "Sizing and product questions", "Returns and exchanges", "Hand-off to a human"],
-    isNew: true,
   },
   {
     id: "support",

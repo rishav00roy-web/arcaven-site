@@ -51,7 +51,6 @@ export default function Explore() {
                 <span className="menu__num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="menu__name">
                   {s.name}
-                  {s.isNew && <span className="tag">New</span>}
                 </span>
                 <span className="menu__pitch">{s.pitch}</span>
                 <span className="menu__toggle" aria-hidden="true" />
@@ -64,7 +63,7 @@ export default function Explore() {
                   ))}
                 </ul>
                 <a className="link" href="#contact">
-                  Try {s.name.toLowerCase()} free for 3 days
+                  Try {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} free for 3 days
                 </a>
               </div>
             </li>
