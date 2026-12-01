@@ -46,7 +46,7 @@ export default function PlanSwitch() {
         <div className="plans__copy">
           <p className="plans__line">{plan.line}</p>
           <p className="plans__for">{plan.bestFor}</p>
-          <a className="button button--light" href="#contact">
+          <a className="button" href="#contact">
             Try {plan.id === "hybrid" ? "both" : plan.name.toLowerCase()} free
           </a>
         </div>

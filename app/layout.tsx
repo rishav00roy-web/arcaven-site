@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import KoiPond from "@/components/KoiPond";
+import Parallax from "@/components/Parallax";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { COMPANY, SEO } from "@/lib/site";
 import "./globals.css";
 
-/* Type does the work images used to: a sharp editorial serif for display,
-   Archivo for reading, and a mono for labels, times and numbers. */
+/* Type does the work images used to: an editorial serif for display,
+   Archivo for reading and labels, and a mono for times and prices. */
 const serif = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
@@ -52,6 +54,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
+        <KoiPond />
+        <Parallax />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

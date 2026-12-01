@@ -23,13 +23,12 @@ export default function Explore() {
   return (
     <>
       <div className="picker reveal">
-        <p className="kicker">Start with what&apos;s bugging you</p>
+        <p className="label">Start with what&apos;s bugging you</p>
         <ul>
           {PROBLEMS.map((p) => (
             <li key={p.label}>
               <button type="button" onClick={() => pick(p.service)}>
                 {p.label}
-                <span aria-hidden="true">→</span>
               </button>
             </li>
           ))}

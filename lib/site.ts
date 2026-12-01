@@ -20,7 +20,7 @@ export const SEO = {
 };
 
 /* Every "Book a 15-Min Call" button opens an email to Alim. */
-export function bookCallHref(extra?: string) {
+function bookCallHref(extra?: string) {
   const body =
     "Hi Alim,\n\nI'd like to book a 15-minute discovery call.\n\n" +
     (extra ??
@@ -32,7 +32,7 @@ export function bookCallHref(extra?: string) {
 }
 export const BOOK_CALL_HREF = bookCallHref();
 
-export type Service = {
+type Service = {
   id: string;
   name: string;
   pitch: string;
@@ -109,7 +109,7 @@ export const PROBLEMS = [
   { label: "Same questions, every day", service: "setup" },
 ];
 
-export type Plan = {
+type Plan = {
   id: string;
   name: string;
   line: string;
@@ -193,10 +193,6 @@ export const FAQ = [
 ];
 
 export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"];
-
-export const TOOLS = ["Gorgias", "Zendesk", "Freshdesk", "Gmail", "Shopify"];
-
-export const CHANNELS = ["Email", "Live chat", "Instagram DMs", "Facebook Messenger", "Shopify", "Gorgias", "Zendesk", "Freshdesk", "Gmail"];
 
 export const NAV = [
   { label: "Services", href: "#services" },
