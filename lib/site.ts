@@ -194,6 +194,23 @@ export const FAQ = [
 
 export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"];
 
+/* The people behind Arcaven, for the AI chat. Public facts only; contact
+   always goes through the company's own email and WhatsApp above. */
+export const TEAM = [
+  {
+    name: COMPANY.founder,
+    role: "Founder",
+    bio:
+      "Formerly a Team Leader and Transition Coach at JPMorgan Chase and a Billing Dispute Specialist at Citi, with 6+ years of Tier-1 US and UK operations across banking, telecom (Three UK) and US Healthcare IT. Takes the 15-minute discovery calls.",
+  },
+  {
+    name: "Rishav Roy",
+    role: "CTO",
+    bio:
+      "Leads Arcaven's technology: the AI support agents, the automation behind the team, helpdesk integrations and this website. Based in Jorhat, Assam, India. Spent six-plus years in operations, HR and procurement before moving into software, so he builds systems that non-technical owners can run themselves: custom CRMs, automation and AI agents. Works with Next.js, React, Python, Supabase and PostgreSQL, and builds with AI coding tools while keeping architecture, code review and final checks in his own hands. Studying retrieval-augmented generation and model evaluation. Also founded a commodity trading business and runs Atelier Systems, a studio building websites, automation and AI agents for small businesses. Portfolio: byrishav.online. LinkedIn: linkedin.com/in/rishav-the-roy.",
+  },
+] as const;
+
 export const NAV = [
   { label: "Services", href: "#services" },
   { label: "Plans", href: "#plans" },
