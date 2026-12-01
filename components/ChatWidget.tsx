@@ -93,7 +93,7 @@ export default function ChatWidget() {
               id="chat-input"
               ref={inputRef}
               rows={1}
-              maxLength={800}
+              maxLength={600}
               placeholder="Ask about services, plans or pricing"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}

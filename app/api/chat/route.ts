@@ -13,8 +13,8 @@ const MODELS = [process.env.GROQ_MODEL, "llama-3.3-70b-versatile", "openai/gpt-o
   (m): m is string => Boolean(m),
 );
 
-const MAX_TURNS = 12;
-const MAX_CHARS = 800;
+const MAX_TURNS = 24;
+const MAX_CHARS = 600;
 const LIMITS = [
   { windowMs: 60_000, max: 8 },
   { windowMs: 24 * 60 * 60_000, max: 60 },
@@ -32,15 +32,19 @@ function limited(ip: string) {
   return over;
 }
 
-function clean(body: unknown): Msg[] | null {
+/* Only plain user and assistant turns are accepted from the browser. Any
+   "system" or other role is dropped, so only this server sets the bot's
+   instructions. */
+function clean(body: unknown): Msg[] | "long" | null {
   const list = (body as { messages?: unknown })?.messages;
   if (!Array.isArray(list) || list.length === 0) return null;
-  const msgs = list.slice(-MAX_TURNS).map((m) => ({
-    role: (m as Msg)?.role === "assistant" ? "assistant" : "user",
-    content: String((m as Msg)?.content ?? "").slice(0, MAX_CHARS).trim(),
-  })) as Msg[];
-  if (msgs.at(-1)?.role !== "user" || !msgs.at(-1)?.content) return null;
-  return msgs.filter((m) => m.content);
+  const msgs = list
+    .filter((m): m is Msg => (m as Msg)?.role === "user" || (m as Msg)?.role === "assistant")
+    .map((m) => ({ role: m.role, content: String(m.content ?? "").slice(0, MAX_CHARS).trim() }))
+    .filter((m) => m.content);
+  if (msgs.length > MAX_TURNS) return "long";
+  if (msgs.at(-1)?.role !== "user") return null;
+  return msgs;
 }
 
 const say = (reply: string, status = 200, handoff = false) => Response.json({ reply, handoff }, { status });
@@ -51,10 +55,13 @@ export async function POST(request: Request) {
     return say("You've sent a lot of messages in a short time. Please try again in a minute, or reach the team with the buttons below.", 429, true);
   }
 
-  let msgs: Msg[] | null = null;
+  let msgs: ReturnType<typeof clean> = null;
   try {
     msgs = clean(await request.json());
   } catch {}
+  if (msgs === "long") {
+    return say("We've covered a lot here. For anything more, the team can pick it up: start the free 3-day trial or book a 15-minute call below.", 200, true);
+  }
   if (!msgs) return say("Sorry, I didn't catch that. Could you type your question again?", 400);
 
   const key = process.env.GROQ_API_KEY;
@@ -70,7 +77,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           model,
           temperature: 0.4,
-          max_tokens: 320,
+          max_tokens: 260,
           messages: [{ role: "system", content: SYSTEM_PROMPT }, ...msgs],
         }),
         signal: AbortSignal.timeout(20_000),
@@ -89,4 +96,9 @@ export async function POST(request: Request) {
     }
   }
   return say("I couldn't answer just now. The team can help directly: start the free 3-day trial or book a 15-minute call below.", 502, true);
+}
+
+/* Health check: says whether the key is set, never the key itself. */
+export async function GET() {
+  return Response.json({ configured: Boolean(process.env.GROQ_API_KEY) });
 }
