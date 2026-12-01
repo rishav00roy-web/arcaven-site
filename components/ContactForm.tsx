@@ -70,7 +70,7 @@ export default function ContactForm() {
         </span>
         <textarea name="message" rows={4} />
       </label>
-      <button className="button" type="submit" disabled={state === "opening"} aria-busy={state === "opening"}>
+      <button className="button button--light" type="submit" disabled={state === "opening"} aria-busy={state === "opening"}>
         {state === "opening" ? "Opening your email app…" : CONTACT.submit}
       </button>
       <p className="form__note" role="status">
