@@ -19,7 +19,7 @@ export default function ContactForm() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
-    const subject = `Free 3-Day Trial request: ${get("brand") || get("name")}`;
+    const subject = `15-minute call request: ${get("brand") || get("name")}`;
     const body = [
       `Full Name: ${get("name")}`,
       `Work Email: ${get("email")}`,

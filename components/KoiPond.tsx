@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { QUALITY_EVENT, isLite } from "@/components/Quality";
 
 /* ASCII Koi (github.com/pursurer/ascii-koi, MIT), recoloured in Arcaven's
    navy and blues, as one faint pond fixed behind the whole site. It fades
@@ -25,6 +26,8 @@ type KoiLib = {
     reduce?: boolean;
     most?: number;
     dim?: () => Rect | null;
+    dpr?: () => number;
+    gap?: () => number;
     koi?: (c: { water: Rgb; mixC: (a: Rgb, b: Rgb, k: number) => Rgb }) => Record<string, { red: Rgb; white: Rgb; black: Rgb; fin: Rgb }>;
   }): Pond;
 };
@@ -103,6 +106,9 @@ export default function KoiPond() {
           canvas,
           reduce,
           most: 9,
+          /* Sharp enough at 2x; lite quality draws at 1x and about 30 fps. */
+          dpr: () => (isLite() ? 1 : Math.min(2, window.devicePixelRatio || 1)),
+          gap: () => (isLite() ? 32 : 12),
           palette: () => PALETTE,
           koi: koiColours,
           /* The canvas fills the viewport, so viewport coordinates are canvas coordinates. */
@@ -117,11 +123,13 @@ export default function KoiPond() {
       });
 
     window.addEventListener("resize", fit);
+    window.addEventListener(QUALITY_EVENT, fit);
     document.addEventListener("visibilitychange", sync);
     window.addEventListener(KOI_EVENT, onKoi);
     return () => {
       cancelled = true;
       window.removeEventListener("resize", fit);
+      window.removeEventListener(QUALITY_EVENT, fit);
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener(KOI_EVENT, onKoi);
       pond?.stop();

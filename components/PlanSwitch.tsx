@@ -60,7 +60,7 @@ export default function PlanSwitch() {
           <p className="plans__line">{plan.line}</p>
           <p className="plans__for">{plan.bestFor}</p>
           <a className="button" href="#contact">
-            Try {plan.id === "hybrid" ? "both" : plan.name.toLowerCase()} free
+            Ask about {plan.id === "hybrid" ? "both" : plan.name.toLowerCase()}
           </a>
         </div>
         <LiveChat key={plan.id} plan={plan} />
@@ -133,7 +133,14 @@ function LiveChat({ plan }: { plan: Plan }) {
         {busy && (
           <li data-who={SPEAKER[plan.id]} className="chat__typing">
             <span>{SPEAKER[plan.id]}</span>
-            <p>Typing…</p>
+            <p>
+              <span className="sr-only">Typing</span>
+              <span className="dots" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </p>
           </li>
         )}
       </ol>

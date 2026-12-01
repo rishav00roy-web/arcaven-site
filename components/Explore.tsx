@@ -62,7 +62,7 @@ export default function Explore() {
                   ))}
                 </ul>
                 <a className="link" href="#contact">
-                  Try {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} free for 3 days
+                  Talk to us about {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
                 </a>
               </div>
             </li>

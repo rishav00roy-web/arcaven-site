@@ -22,7 +22,7 @@
  * is written for this project. MIT licence.
  *
  * Vendored from https://github.com/pursurer/ascii-koi (MIT, see LICENSE in
- * this folder). Two small additions for Arcaven are marked "Arcaven patch".
+ * this folder). Small additions for Arcaven are marked "Arcaven patch".
  */
 (function (global) {
   "use strict";
@@ -868,7 +868,8 @@
       const moving = !paused && !reduce;
       if (moving && dt > 0) advance(dt);
       if (!moving && !dirty) return;
-      if (now - drawn < 12 && !dirty) return;
+      /* Arcaven patch: opts.gap() can widen the 12 ms between draws on slow machines. */
+      if (now - drawn < (opts.gap ? opts.gap() : 12) && !dirty) return;
       dirty = false;
       drawn = now;
       render();

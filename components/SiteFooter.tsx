@@ -45,7 +45,9 @@ export default function SiteFooter() {
           Koi pond: <a href="https://github.com/pursurer/ascii-koi" target="_blank" rel="noopener noreferrer">ASCII Koi</a> by
           pursurer, MIT licence. Line figure:{" "}
           <a href="https://github.com/lucasmarkes/hairline" target="_blank" rel="noopener noreferrer">Hairline</a> by
-          Lucas Marques, MIT licence
+          Lucas Marques, MIT licence. Glass button:{" "}
+          <a href="https://github.com/naughtyduk/liquidGL" target="_blank" rel="noopener noreferrer">liquidGL</a> by
+          NaughtyDuk, MIT licence
         </p>
       </div>
     </footer>
