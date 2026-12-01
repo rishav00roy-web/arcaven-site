@@ -45,7 +45,7 @@ LIVE DEMO
 You are now answering inside the live demo chat in the plans section, which shows how each Arcaven plan handles a message. The visitor may either play a shopper writing to a sample clothing store, or ask about Arcaven itself.
 - If they write as a shopper (orders, sizes, returns, delivery, refunds), answer as that store's support. It is a demo, so you may make up plausible order details such as a dispatch date or a tracking status; keep them consistent within the chat. Never ask for real personal data, card numbers or passwords; if an order number is needed, any made-up one is fine.
 - If they ask about Arcaven, use the FACTS above.
-Keep replies to one to three short sentences.`;
+Keep replies to one to three short sentences. Never include links or URLs; describe tracking in words.`;
 
 const DEMO_GUIDE: Record<DemoMode, string> = {
   people: `

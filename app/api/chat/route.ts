@@ -86,7 +86,9 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           model,
           temperature: 0.4,
-          max_tokens: 260,
+          /* Room for reasoning models' hidden thinking; the prompt keeps replies short. */
+          max_tokens: 700,
+          ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
           messages: [{ role: "system", content: mode ? demoPrompt(mode) : SYSTEM_PROMPT }, ...msgs],
         }),
         signal: AbortSignal.timeout(20_000),
@@ -96,8 +98,11 @@ export async function POST(request: Request) {
         if (/model/i.test(`${err?.error?.code} ${err?.error?.message}`)) continue;
       }
       if (!res.ok) break;
-      const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-      const reply = data.choices?.[0]?.message?.content?.trim();
+      const data = (await res.json()) as { choices?: { message?: { content?: string }; finish_reason?: string }[] };
+      const choice = data.choices?.[0];
+      let reply = choice?.message?.content?.trim();
+      /* If the model ran out of room, end on the last full sentence. */
+      if (reply && choice?.finish_reason === "length") reply = reply.replace(/[^.!?]*$/, "").trim() || reply;
       if (reply && mode === "hybrid") {
         /* The agent hands over with a "TEAM:" line; split it into its own bubble. */
         const [agent, team] = reply.split(/\n?\s*TEAM:\s*/);
