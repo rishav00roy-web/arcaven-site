@@ -51,7 +51,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')",
+              "var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');" +
+              /* Only Chromium bends the backdrop through an SVG filter; other browsers keep frosted glass. */
+              "if(navigator.userAgentData&&navigator.userAgentData.brands.some(function(b){return /Chromium/.test(b.brand)}))d.classList.add('refract')",
           }}
         />
       </head>
@@ -59,6 +61,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <svg className="sr-only" aria-hidden="true" focusable="false">
+          {/* The glass panels' refraction: slow, wide noise nudges the backdrop
+              sideways, so the koi bend behind the glass the way water and thick
+              glass bend light. */}
+          <filter id="refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0045 0.007" numOctaves={2} seed={7} result="noise" />
+            <feGaussianBlur in="noise" stdDeviation={3} result="waves" />
+            <feDisplacementMap in="SourceGraphic" in2="waves" scale={34} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
         <KoiPond />
         <Motion />
         <SiteHeader />

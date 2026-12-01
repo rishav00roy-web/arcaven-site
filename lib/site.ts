@@ -101,7 +101,7 @@ export const SERVICES: Service[] = [
 
 /* "Pick your problem": each prompt opens the service that fixes it. */
 export const PROBLEMS = [
-  { label: "Too many where-is-my-order emails", service: "ai-agents" },
+  { label: "Too many order-status emails", service: "ai-agents" },
   { label: "Customers waiting overnight", service: "ai-agents" },
   { label: "DMs piling up on Instagram", service: "support" },
   { label: "Chargebacks eating margin", service: "disputes" },

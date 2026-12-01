@@ -1,4 +1,4 @@
-import { SYSTEM_PROMPT } from "@/lib/assistant";
+import { DEMO_MODES, SYSTEM_PROMPT, demoPrompt, type DemoMode } from "@/lib/assistant";
 
 /* The site chat's server side. The Groq key lives only in the GROQ_API_KEY
    environment variable on Vercel and never reaches the browser. Each visitor
@@ -47,7 +47,13 @@ function clean(body: unknown): Msg[] | "long" | null {
   return msgs;
 }
 
-const say = (reply: string, status = 200, handoff = false) => Response.json({ reply, handoff }, { status });
+const say = (reply: string, status = 200, handoff = false, team?: string) => Response.json({ reply, handoff, team }, { status });
+
+/* The plans demo sends which plan it is showing; anything else is the site chat. */
+function modeOf(body: unknown): DemoMode | null {
+  const m = (body as { mode?: unknown })?.mode;
+  return DEMO_MODES.includes(m as DemoMode) ? (m as DemoMode) : null;
+}
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -56,8 +62,11 @@ export async function POST(request: Request) {
   }
 
   let msgs: ReturnType<typeof clean> = null;
+  let mode: DemoMode | null = null;
   try {
-    msgs = clean(await request.json());
+    const body = await request.json();
+    msgs = clean(body);
+    mode = modeOf(body);
   } catch {}
   if (msgs === "long") {
     return say("We've covered a lot here. For anything more, the team can pick it up: start the free 3-day trial or book a 15-minute call below.", 200, true);
@@ -78,7 +87,7 @@ export async function POST(request: Request) {
           model,
           temperature: 0.4,
           max_tokens: 260,
-          messages: [{ role: "system", content: SYSTEM_PROMPT }, ...msgs],
+          messages: [{ role: "system", content: mode ? demoPrompt(mode) : SYSTEM_PROMPT }, ...msgs],
         }),
         signal: AbortSignal.timeout(20_000),
       });
@@ -89,7 +98,12 @@ export async function POST(request: Request) {
       if (!res.ok) break;
       const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
       const reply = data.choices?.[0]?.message?.content?.trim();
-      if (reply) return say(reply);
+      if (reply && mode === "hybrid") {
+        /* The agent hands over with a "TEAM:" line; split it into its own bubble. */
+        const [agent, team] = reply.split(/\n?\s*TEAM:\s*/);
+        if (team?.trim()) return say(agent.trim() || "Passing you to a teammate now.", 200, false, team.trim());
+      }
+      if (reply) return say(reply.replace(/^\s*TEAM:\s*/, ""));
       break;
     } catch {
       break;
