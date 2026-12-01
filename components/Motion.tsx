@@ -22,17 +22,18 @@ export function scrollToElement(el: HTMLElement) {
 
 export default function Motion() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
+    /* gsap.matchMedia sets everything up only while the visitor allows
+       motion, and tears it all down if they switch reduced motion on. */
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const lenis = new Lenis({ duration: 1.05, anchors: { offset: -72 }, autoRaf: false });
+      instance = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+      const tick = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
 
-    const lenis = new Lenis({ duration: 1.05, anchors: { offset: -72 }, autoRaf: false });
-    instance = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    const ctx = gsap.context(() => {
       ScrollTrigger.batch(".reveal", {
         start: "top 88%",
         once: true,
@@ -51,14 +52,17 @@ export default function Motion() {
         { yPercent: 35 },
         { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".reward", start: "top bottom", end: "bottom bottom", scrub: true } },
       );
-    });
 
-    return () => {
-      ctx.revert();
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      instance = null;
-    };
+      /* Web fonts change line heights; measure again once they are in. */
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+
+      return () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+        instance = null;
+      };
+    });
+    return () => mm.revert();
   }, []);
 
   return null;

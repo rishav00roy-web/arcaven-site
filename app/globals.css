@@ -1208,7 +1208,6 @@ p { text-wrap: pretty; }
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
-  will-change: transform;
 }
 
 .reward__controls {
@@ -1414,7 +1413,7 @@ p { text-wrap: pretty; }
 
 /* Hero headline letters (GSAP) */
 .ht__word { display: inline-block; white-space: nowrap; }
-.ht__char { display: inline-block; will-change: transform, opacity; }
+.ht__char { display: inline-block; }
 .ht__accent { position: relative; display: inline-block; }
 
 .ht__underline {
