@@ -57,7 +57,7 @@ const BLUE: Rgb = [10, 122, 185];
 const SKY: Rgb = [71, 202, 254];
 const WHITE: Rgb = [255, 255, 255];
 
-const PALETTE = { water: "#f6f4ef", ink: "#0f1b33", accent: "#0a7ab9", koiLight: "#ffffff", koiDark: "#0f1b33", dark: false };
+const PALETTE = { water: "#e8f1f8", ink: "#0f1b33", accent: "#0a7ab9", koiLight: "#ffffff", koiDark: "#0f1b33", dark: false };
 
 const koiColours: NonNullable<Parameters<KoiLib["createPond"]>[0]["koi"]> = ({ water, mixC }) => {
   const fin = mixC(water, NAVY, 0.3);

@@ -5,7 +5,7 @@ import { BOOK_CALL_HREF, COMPANY, NAV } from "@/lib/site";
 export default function SiteFooter() {
   return (
     <footer className="footer">
-      <div className="wrap footer__grid">
+      <div className="panel footer__grid">
         <p className="footer__line">AI agents and a real team, answering your customers wherever they are.</p>
         <div>
           <p className="label">Contact</p>

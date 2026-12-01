@@ -2,18 +2,23 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the long-document run of sections stays as built; kept on purpose so the polish changes surface, not layout */
 /* Hallmark · waive 39b · each service row holds the service name and its pitch · the rows open to show what each service includes */
 
-/* Arcaven Solutions: type-led, image-free, all on paper.
+/* Arcaven Solutions: type-led, image-free, on a soft light blue.
    A display serif for headings, Archivo for reading and labels, a mono for
-   times and prices only. Navy is for text; one blue accent; hairline rules
-   between sections; one faint koi pond swims behind everything. */
+   times and prices only. Navy is for text; one blue accent. One faint koi
+   pond swims behind everything, and each section sits on a frosted glass
+   panel so the koi show softly through while the text stays easy to read. */
 
 :root {
-  --paper: #f6f4ef;
-  --tint: #ece9e1;
-  --surface: #fbfaf7;
+  --paper: #e8f1f8;
+  --tint: #dae7f1;
+  --surface: #f5f9fc;
   --ink: #0f1b33;
-  --muted: #5b6273;
-  --line: #d9d5cb;
+  --muted: #4d5a6e;
+  --line: #c3d3e0;
+  --glass: rgb(245 249 252 / 0.62);
+  --glass-solid: rgb(245 249 252 / 0.94);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-blur: blur(14px) saturate(140%);
   --accent: #0a7ab9;
   --accent-text: #0a6aa1;
   --accent-tint: #dcebf5;
@@ -30,8 +35,10 @@
 
   --wrap: 76rem;
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
-  --space: clamp(5rem, 11vw, 9.5rem);
+  --space: clamp(1.5rem, 4vw, 3rem);
   --col-gap: clamp(2.5rem, 6vw, 6rem);
+  --panel-pad: clamp(1.5rem, 4.5vw, 4rem);
+  --panel-edge: clamp(0.75rem, 3vw, 2rem);
 }
 
 *,
@@ -90,6 +97,23 @@ a { color: inherit; }
   max-width: calc(var(--wrap) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* Frosted glass panel: one per section, never nested. */
+.panel {
+  width: calc(100% - 2 * var(--panel-edge));
+  max-width: calc(var(--wrap) + 2 * var(--panel-pad));
+  margin-inline: auto;
+  padding: var(--panel-pad);
+  border: 1px solid var(--glass-edge);
+  border-radius: 28px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel { background: var(--glass-solid); }
 }
 
 h1, h2, h3 { font-weight: 500; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
@@ -185,7 +209,7 @@ p { text-wrap: pretty; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--paper);
+  background: var(--glass-solid);
   border-bottom: 1px solid var(--line);
 }
 
@@ -241,7 +265,8 @@ p { text-wrap: pretty; }
 }
 
 /* Hero */
-.hero { padding-block: clamp(4rem, 8vw, 6.5rem) clamp(4rem, 8vw, 6rem); }
+.hero { padding-block: var(--space); }
+.hero .panel { padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--panel-pad); }
 
 .hero__grid {
   display: grid;
@@ -332,7 +357,6 @@ p { text-wrap: pretty; }
 
 /* Sections */
 .section { padding-block: var(--space); }
-.section--rule { border-top: 1px solid var(--line); }
 
 .split {
   display: grid;
@@ -625,10 +649,12 @@ p { text-wrap: pretty; }
   width: 100%;
   max-width: 26rem;
   justify-self: center;
-  padding: 2.25rem 1.75rem 1.75rem;
-  border-radius: 28px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  padding: 0.5rem 0 0 var(--col-gap);
+  border-left: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .pricer { padding: 2rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
 }
 
 .pricer__title {
@@ -1119,8 +1145,7 @@ p { text-wrap: pretty; }
 
 /* Footer */
 .footer {
-  padding-top: clamp(4rem, 8vw, 6rem);
-  border-top: 1px solid var(--line);
+  padding-top: var(--space);
   font-size: 0.9375rem;
   color: var(--muted);
 }
@@ -1166,8 +1191,7 @@ p { text-wrap: pretty; }
   flex-direction: column;
   justify-content: space-between;
   min-height: clamp(300px, 40vw, 460px);
-  margin-top: clamp(3rem, 7vw, 5rem);
-  border-block: 1px solid var(--line);
+  margin-top: var(--space);
   overflow: hidden;
   cursor: pointer;
   touch-action: manipulation;

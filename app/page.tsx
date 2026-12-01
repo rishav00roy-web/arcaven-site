@@ -44,7 +44,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="wrap hero__grid">
+        <div className="panel hero__grid">
           <HeroTitle />
           <div className="hero__side">
             <p className="lede">AI agents for the 3 AM questions. A real team for everything else.</p>
@@ -64,7 +64,7 @@ export default function Home() {
       </section>
 
       <section className="section" id="services" aria-labelledby="services-title">
-        <div className="wrap">
+        <div className="panel">
           <h2 id="services-title" className="title title--wide reveal">
             What&apos;s taking up your day?
           </h2>
@@ -72,8 +72,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--rule" id="plans" aria-labelledby="plans-title">
-        <div className="wrap">
+      <section className="section" id="plans" aria-labelledby="plans-title">
+        <div className="panel">
           <h2 id="plans-title" className="title title--wide reveal">
             People, AI, or both?
           </h2>
@@ -83,7 +83,7 @@ export default function Home() {
       </section>
 
       <section className="section pricing" id="pricing" aria-labelledby="pricing-title">
-        <div className="wrap pricing__grid">
+        <div className="panel pricing__grid">
           <div className="pricing__copy">
             <h2 id="pricing-title" className="title reveal">
               One flat monthly price. No surprises.
@@ -103,7 +103,7 @@ export default function Home() {
       </section>
 
       <section className="section" id="day" aria-labelledby="day-title">
-        <div className="wrap split">
+        <div className="panel split">
           <div className="split__aside">
             <h2 id="day-title" className="title">
               A day on your inbox
@@ -123,8 +123,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--rule" id="about" aria-labelledby="about-title">
-        <div className="wrap founder">
+      <section className="section" id="about" aria-labelledby="about-title">
+        <div className="panel founder">
           <h2 id="about-title" className="display display--md reveal">
             Run by someone who handled disputes at Citi.
           </h2>
@@ -147,7 +147,7 @@ export default function Home() {
       </section>
 
       <section className="section" id="how" aria-labelledby="how-title">
-        <div className="wrap">
+        <div className="panel">
           <h2 id="how-title" className="title title--wide reveal">
             Three steps. The second one&apos;s free.
           </h2>
@@ -163,8 +163,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--rule" id="faq" aria-labelledby="faq-title">
-        <div className="wrap split">
+      <section className="section" id="faq" aria-labelledby="faq-title">
+        <div className="panel split">
           <div className="split__aside">
             <h2 id="faq-title" className="title">
               Fair questions
@@ -184,8 +184,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--rule contact" id="contact" aria-labelledby="contact-title">
-        <div className="wrap contact__grid">
+      <section className="section contact" id="contact" aria-labelledby="contact-title">
+        <div className="panel contact__grid">
           <div>
             <h2 id="contact-title" className="display display--md">
               Try us on your real inbox. Three days, on us.
