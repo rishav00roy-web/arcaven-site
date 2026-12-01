@@ -43,7 +43,9 @@ export default function SiteFooter() {
         <p>© 2026 {COMPANY.name}</p>
         <p>
           Koi pond: <a href="https://github.com/pursurer/ascii-koi" target="_blank" rel="noopener noreferrer">ASCII Koi</a> by
-          pursurer, MIT licence
+          pursurer, MIT licence. Line figure:{" "}
+          <a href="https://github.com/lucasmarkes/hairline" target="_blank" rel="noopener noreferrer">Hairline</a> by
+          Lucas Marques, MIT licence
         </p>
       </div>
     </footer>
