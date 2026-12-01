@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import ChatWidget from "@/components/ChatWidget";
 import KoiPond from "@/components/KoiPond";
 import Motion from "@/components/Motion";
 import SiteHeader from "@/components/SiteHeader";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <ChatWidget />
       </body>
     </html>
   );
