@@ -1621,3 +1621,21 @@ p { text-wrap: pretty; }
 .motion .ht:not(.is-running):not(.is-done) .ht__underline { transform: scaleX(0); }
 
 @keyframes ht-fallback { to { opacity: 1; transform: none; } }
+
+/* Hairline figure beside the day: navy lines, the lit path in the accent.
+   Plates match the glass they sit on. */
+.day-figure {
+  width: 100%;
+  max-width: 24rem;
+  margin-top: 0.5rem;
+  --hairline-plate: #eef5fa;
+  --hairline-hi: var(--accent);
+  --hairline-edge: var(--ink);
+  --hairline-mid: var(--muted);
+  --hairline-lo: var(--line);
+  --hairline-stroke: 1;
+}
+
+@media (max-width: 900px) {
+  .day-figure { max-width: 20rem; justify-self: center; }
+}

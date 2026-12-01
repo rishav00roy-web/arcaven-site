@@ -1,6 +1,7 @@
 import ContactForm from "@/components/ContactForm";
 import HeroTitle from "@/components/HeroTitle";
 import CoverageClock from "@/components/CoverageClock";
+import DayFigure from "@/components/DayFigure";
 import Explore from "@/components/Explore";
 import PlanSwitch from "@/components/PlanSwitch";
 import PricePicker from "@/components/PricePicker";
@@ -110,6 +111,7 @@ export default function Home() {
             </h2>
             <p className="muted">We follow the sun, so your customers don&apos;t wait for it.</p>
             <p className="markets">Customers in {MARKETS.slice(0, -1).join(", ")} and {MARKETS.at(-1)}.</p>
+            <DayFigure />
           </div>
           <ol className="day">
             {DAY.map((d) => (
