@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CircleCheck } from "kubai-icons-react";
 import { COMPANY } from "@/lib/site";
 
-/* Email address with a one-tap copy. Useful when a mailto link has nowhere
-   to go (no mail app set up); the check animates in to confirm the copy. */
-export default function CopyEmail({ tone = "light" }: { tone?: "light" | "dark" }) {
+/* Email address with a one-tap copy, for visitors whose mailto link has
+   nowhere to go (no mail app set up). */
+export default function CopyEmail() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -25,24 +24,12 @@ export default function CopyEmail({ tone = "light" }: { tone?: "light" | "dark" 
   }
 
   return (
-    <button
-      type="button"
-      className={`copy-email copy-email--${tone}`}
-      data-copied={copied}
-      onClick={copy}
-      aria-label={copied ? `Copied ${COMPANY.email}` : `Copy ${COMPANY.email}`}
-    >
-      <span>{COMPANY.email}</span>
-      <span className="copy-email__hint" aria-hidden="true">
-        {copied ? (
-          <>
-            <CircleCheck size={14} trigger="parent" /> Copied
-          </>
-        ) : (
-          "Copy"
-        )}
+    <button type="button" className="copy-email" onClick={copy}>
+      {COMPANY.email}
+      <span className="copy-email__hint">{copied ? "Copied" : "Copy"}</span>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Email address copied" : ""}
       </span>
-      <span className="sr-only" aria-live="polite">{copied ? "Email address copied" : ""}</span>
     </button>
   );
 }

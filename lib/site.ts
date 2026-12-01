@@ -30,22 +30,11 @@ export function bookCallHref(extra?: string) {
 }
 export const BOOK_CALL_HREF = bookCallHref();
 
-const u = (id: string, w = 2000) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
-
-export const HERO_SLIDES = [
-  { src: u("photo-1486406146926-c627a92ad1ab"), alt: "Glass office towers rising into a clear sky" },
-  { src: u("photo-1513635269975-59663e0ac1ad"), alt: "London skyline along the Thames" },
-  { src: u("photo-1496442226666-8d4d0e62e6e9"), alt: "New York City skyline at dusk" },
-  { src: u("photo-1497366216548-37526070297c"), alt: "Bright, modern open-plan office" },
-];
-
 export type Service = {
   id: string;
   name: string;
   specs: string;
   description: string;
-  hero: { src: string; alt: string };
 };
 
 export const SERVICES: Service[] = [
@@ -55,7 +44,6 @@ export const SERVICES: Service[] = [
     specs: "Email · Live Chat · Instagram · Facebook",
     description:
       "Fast, friendly, on-brand responses across Email, Live Chat, Instagram DMs, and Facebook Messages. We handle sizing questions, product inquiries, and pre-sale conversions.",
-    hero: { src: u("photo-1553877522-43269d4ea984", 1200), alt: "Support team working together at laptops" },
   },
   {
     id: "orders",
@@ -63,7 +51,6 @@ export const SERVICES: Service[] = [
     specs: "Tracking · Edits · Returns · Inventory",
     description:
       "Seamless management of order tracking (“Where is my order?”), address edits, cancellations, exchanges, return portals, and inventory updates directly inside your Shopify dashboard.",
-    hero: { src: u("photo-1607082348824-0a96f2a4b9da", 1200), alt: "Packed e-commerce orders ready to ship" },
   },
   {
     id: "disputes",
@@ -71,7 +58,6 @@ export const SERVICES: Service[] = [
     specs: "Audits · Prevention · Refund Workflows",
     description:
       "Protect your revenue with enterprise-grade dispute resolution. Drawing on direct US banking and credit card dispute experience, we audit irregular transactions, prevent chargebacks, and manage refund workflows.",
-    hero: { src: u("photo-1563013544-824ae1b704d3", 1200), alt: "Card payment being made online" },
   },
   {
     id: "automation",
@@ -79,42 +65,24 @@ export const SERVICES: Service[] = [
     specs: "Templates · Macros · SOP Documentation",
     description:
       "Smart helpdesk templates, automated macro responses, and clean SOP documentation so your support inbox stays at zero—even during Black Friday and peak holiday drops.",
-    hero: { src: u("photo-1460925895917-afdab827c52f", 1200), alt: "Laptop showing a performance dashboard" },
   },
 ];
 
-export type IconName =
-  | "chat"
-  | "cart"
-  | "shield"
-  | "spark"
-  | "badge"
-  | "clock"
-  | "gift"
-  | "calendar"
-  | "inbox"
-  | "receipt"
-  | "mail"
-  | "phone";
-
-export const DIFFERENCES: { title: string; description: string; icon: IconName }[] = [
+export const DIFFERENCES: { title: string; description: string }[] = [
   {
     title: "Run by an ex-JPMorgan and Citi team lead",
     description:
       "Led by Alim Mavani, former Team Leader & Transition Coach at JPMorgan Chase and Billing Dispute Specialist at Citi—bringing Fortune 500 SLA discipline to growing e-commerce brands.",
-    icon: "badge",
   },
   {
     title: "Online in London and New York hours",
     description:
       "Real-time shift overlap with London (GMT/BST) and New York (EST) business hours so your customers and team get instant responses.",
-    icon: "clock",
   },
   {
     title: "Three days free on your live inbox",
     description:
       "Test our speed, tone, and accuracy on your live inbox for 3 days completely free before committing to a simple, flat monthly retainer.",
-    icon: "gift",
   },
 ];
 
@@ -134,24 +102,6 @@ export const STEPS = [
     title: "Flat monthly retainer",
     body: "Scale smoothly with dedicated part-time or full-time coverage starting at a fraction of a local US/UK hire—no long-term lock-in contracts.",
   },
-];
-
-/* Channels slider in the Sets-in-the-City layout. */
-export const CHANNELS = [
-  { title: "Email and live chat", img: u("photo-1551434678-e076c223a692", 1600) },
-  { title: "Instagram and Facebook DMs", img: u("photo-1556761175-b413da4baf72", 1600) },
-  { title: "Shopify back-office", img: u("photo-1600880292203-757bb62b4baf", 1600) },
-  { title: "Chargebacks and disputes", img: u("photo-1542744173-8e7e53415bb0", 1600) },
-  { title: "Helpdesk macros and SOPs", img: u("photo-1557804506-669a67965ba0", 1600) },
-];
-
-export const CITY_GALLERY = [
-  u("photo-1513635269975-59663e0ac1ad", 800),
-  u("photo-1497366811353-6870744d04b2", 800),
-  u("photo-1496442226666-8d4d0e62e6e9", 800),
-  u("photo-1521737604893-d14cc237f11d", 800),
-  u("photo-1477959858617-67f85cf4f1df", 800),
-  u("photo-1522071820081-009f0129c71c", 800),
 ];
 
 /* The brief's nav lists FAQ but gives no FAQ copy, so these answers only
@@ -177,18 +127,12 @@ export const FAQ = [
 
 export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"];
 
-export const HOME = {
-  difference: { src: u("photo-1522071820081-009f0129c71c", 1200), alt: "Operations team reviewing work together" },
-  trial: { src: u("photo-1519389950473-47ba0277781c"), alt: "Team working across laptops" },
-};
+export const TOOLS = ["Gorgias", "Zendesk", "Freshdesk", "Gmail", "Shopify"];
 
-export const NAV_LEFT = [
+export const NAV = [
   { label: "Services", href: "#services" },
   { label: "Why Arcaven", href: "#why" },
   { label: "How it works", href: "#how" },
-];
-
-export const NAV_RIGHT = [
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
