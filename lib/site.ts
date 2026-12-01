@@ -1,6 +1,6 @@
 /* Arcaven Solutions — site-wide data layer.
-   Same shape as the whispering-woods-site data layer; copy comes word for
-   word from the Arcaven Solutions website brief. */
+   Short, explore-first copy on the surface; the brief's fuller wording lives
+   in each service's `detail`, shown when a visitor opens it. */
 
 export const COMPANY = {
   name: "Arcaven Solutions",
@@ -8,17 +8,19 @@ export const COMPANY = {
   email: "alimmavani@gmail.com",
   phone: "+91 9594966557",
   whatsapp: "919594966557",
-  region: "Serving US & UK E-Commerce Brands Worldwide",
+  region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
 
+export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland"];
+
 export const SEO = {
-  title: "Arcaven Solutions | Dedicated US & UK E-Commerce Customer Support & CX Partner",
+  title: "Arcaven Solutions | AI Agents and Human Customer Support for E-Commerce Brands",
   description:
-    "Scale your US or UK Shopify brand with dedicated customer support, order management, and chargeback protection. Led by ex-JPMorgan & Citi ops specialists. Start a free 3-day trial.",
+    "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. Start a free 3-day trial.",
 };
 
 /* Every "Book a 15-Min Call" button opens an email to Alim. */
-export function bookCallHref(extra?: string) {
+function bookCallHref(extra?: string) {
   const body =
     "Hi Alim,\n\nI'd like to book a 15-minute discovery call.\n\n" +
     (extra ??
@@ -30,172 +32,202 @@ export function bookCallHref(extra?: string) {
 }
 export const BOOK_CALL_HREF = bookCallHref();
 
-const u = (id: string, w = 2000) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
-
-export const HERO_SLIDES = [
-  { src: u("photo-1486406146926-c627a92ad1ab"), alt: "Glass office towers rising into a clear sky" },
-  { src: u("photo-1513635269975-59663e0ac1ad"), alt: "London skyline along the Thames" },
-  { src: u("photo-1496442226666-8d4d0e62e6e9"), alt: "New York City skyline at dusk" },
-  { src: u("photo-1497366216548-37526070297c"), alt: "Bright, modern open-plan office" },
-];
-
-export type Service = {
+type Service = {
   id: string;
   name: string;
-  specs: string;
-  description: string;
-  hero: { src: string; alt: string };
+  pitch: string;
+  detail: string;
+  includes: string[];
 };
 
 export const SERVICES: Service[] = [
   {
+    id: "ai-agents",
+    name: "AI support agents",
+    pitch: "An agent that knows your store, answering at 3 AM.",
+    detail:
+      "A chat and email agent trained on your products, policies and order data. It answers the repeat questions in your brand voice, day and night, and hands anything tricky to a person on our team.",
+    includes: ["Where is my order", "Sizing and product questions", "Returns and exchanges", "Hand-off to a human"],
+  },
+  {
     id: "support",
-    name: "Omnichannel customer support",
-    specs: "Email · Live Chat · Instagram · Facebook",
-    description:
+    name: "Human inbox support",
+    pitch: "Real people, in your brand's voice.",
+    detail:
       "Fast, friendly, on-brand responses across Email, Live Chat, Instagram DMs, and Facebook Messages. We handle sizing questions, product inquiries, and pre-sale conversions.",
-    hero: { src: u("photo-1553877522-43269d4ea984", 1200), alt: "Support team working together at laptops" },
+    includes: ["Email", "Live chat", "Instagram DMs", "Facebook Messenger"],
   },
   {
     id: "orders",
-    name: "Shopify orders and back-office admin",
-    specs: "Tracking · Edits · Returns · Inventory",
-    description:
-      "Seamless management of order tracking (“Where is my order?”), address edits, cancellations, exchanges, return portals, and inventory updates directly inside your Shopify dashboard.",
-    hero: { src: u("photo-1607082348824-0a96f2a4b9da", 1200), alt: "Packed e-commerce orders ready to ship" },
+    name: "Orders and back-office",
+    pitch: "The Shopify chores, gone.",
+    detail:
+      "Order tracking (“Where is my order?”), address edits, cancellations, exchanges, return portals, and inventory updates, handled directly inside your Shopify dashboard.",
+    includes: ["Order tracking", "Address edits", "Cancellations and exchanges", "Inventory updates"],
   },
   {
     id: "disputes",
-    name: "Chargeback and billing dispute protection",
-    specs: "Audits · Prevention · Refund Workflows",
-    description:
-      "Protect your revenue with enterprise-grade dispute resolution. Drawing on direct US banking and credit card dispute experience, we audit irregular transactions, prevent chargebacks, and manage refund workflows.",
-    hero: { src: u("photo-1563013544-824ae1b704d3", 1200), alt: "Card payment being made online" },
+    name: "Chargeback protection",
+    pitch: "Keep the money you've already made.",
+    detail:
+      "Enterprise-grade dispute resolution, drawing on direct US banking and credit card dispute experience. We audit irregular transactions, prevent chargebacks, and manage refund workflows.",
+    includes: ["Dispute responses", "Transaction audits", "Refund workflows", "Prevention advice"],
   },
   {
-    id: "automation",
-    name: "Helpdesk macros, FAQs and SOPs",
-    specs: "Templates · Macros · SOP Documentation",
-    description:
-      "Smart helpdesk templates, automated macro responses, and clean SOP documentation so your support inbox stays at zero—even during Black Friday and peak holiday drops.",
-    hero: { src: u("photo-1460925895917-afdab827c52f", 1200), alt: "Laptop showing a performance dashboard" },
+    id: "setup",
+    name: "Helpdesk setup",
+    pitch: "A help desk that runs itself.",
+    detail:
+      "Smart helpdesk templates, automated macro responses, and clean SOP documentation so your support inbox stays at zero, even during Black Friday. It's also the playbook your AI agent learns from.",
+    includes: ["Macros and saved replies", "FAQ pages", "SOP documents", "AI agent knowledge base"],
+  },
+  {
+    id: "peak",
+    name: "Peak-season cover",
+    pitch: "Black Friday, without the panic.",
+    detail:
+      "Extra hands and longer hours for launches, sales and holidays, booked by the week, so a big drop never turns into a week-long backlog.",
+    includes: ["Launch days", "Black Friday and Cyber Monday", "Holiday season", "Booked by the week"],
+  },
+  {
+    id: "insights",
+    name: "Support insights",
+    pitch: "Find out why customers write in.",
+    detail:
+      "A monthly read-out of what your customers ask about, how fast they hear back, and the fixes to your store or policies that would stop the tickets coming.",
+    includes: ["Ticket themes", "Response times", "Fix recommendations", "Monthly report"],
   },
 ];
 
-export type IconName =
-  | "chat"
-  | "cart"
-  | "shield"
-  | "spark"
-  | "badge"
-  | "clock"
-  | "gift"
-  | "calendar"
-  | "inbox"
-  | "receipt"
-  | "mail"
-  | "phone";
+/* "Pick your problem": each prompt opens the service that fixes it. */
+export const PROBLEMS = [
+  { label: "Too many order-status emails", service: "ai-agents" },
+  { label: "Customers waiting overnight", service: "ai-agents" },
+  { label: "DMs piling up on Instagram", service: "support" },
+  { label: "Chargebacks eating margin", service: "disputes" },
+  { label: "Black Friday is coming", service: "peak" },
+  { label: "Same questions, every day", service: "setup" },
+];
 
-export const DIFFERENCES: { title: string; description: string; icon: IconName }[] = [
+type Plan = {
+  id: string;
+  name: string;
+  line: string;
+  bestFor: string;
+  flow: { who: string; text: string }[];
+};
+
+export const PLANS: Plan[] = [
   {
-    title: "Run by an ex-JPMorgan and Citi team lead",
-    description:
-      "Led by Alim Mavani, former Team Leader & Transition Coach at JPMorgan Chase and Billing Dispute Specialist at Citi—bringing Fortune 500 SLA discipline to growing e-commerce brands.",
-    icon: "badge",
+    id: "people",
+    name: "People",
+    line: "A dedicated team answers every message.",
+    bestFor: "Brands that want a human voice on every reply.",
+    flow: [
+      { who: "Customer", text: "Hi, can I swap my order to a medium?" },
+      { who: "Arcaven team", text: "Done. Your medium ships today, and here's the new tracking link." },
+      { who: "Your brand", text: "Inbox at zero. You never saw it." },
+    ],
   },
   {
-    title: "Online in London and New York hours",
-    description:
-      "Real-time shift overlap with London (GMT/BST) and New York (EST) business hours so your customers and team get instant responses.",
-    icon: "clock",
+    id: "ai",
+    name: "AI agents",
+    line: "An agent answers instantly, around the clock.",
+    bestFor: "Stores with lots of repeat questions.",
+    flow: [
+      { who: "Customer", text: "Where's my order? It's 2 AM here." },
+      { who: "AI agent", text: "It's out for delivery and should arrive by 5 PM today." },
+      { who: "Your brand", text: "Answered in seconds, while you slept." },
+    ],
   },
   {
-    title: "Three days free on your live inbox",
-    description:
-      "Test our speed, tone, and accuracy on your live inbox for 3 days completely free before committing to a simple, flat monthly retainer.",
-    icon: "gift",
+    id: "hybrid",
+    name: "Both",
+    line: "The agent answers first. The team takes what it can't solve.",
+    bestFor: "Most growing brands. Our recommendation.",
+    flow: [
+      { who: "Customer", text: "My parcel says delivered, but it isn't here." },
+      { who: "AI agent", text: "Sorry about that. I'm passing this to a teammate now." },
+      { who: "Arcaven team", text: "I've opened a trace with the carrier, and a replacement ships tomorrow if it doesn't turn up." },
+    ],
   },
+];
+
+/* A day on your inbox, following the sun. */
+export const DAY = [
+  { time: "08:00", city: "Sydney", text: "Overnight orders from Australia and New Zealand, answered by your AI agent." },
+  { time: "09:00", city: "London", text: "The team logs on and clears anything the agent handed over." },
+  { time: "14:00", city: "London", text: "New York wakes up. Both desks live: returns, exchanges, chargebacks." },
+  { time: "09:00", city: "Los Angeles", text: "West-coast questions and pre-sale chats before the lunch rush." },
+  { time: "18:00", city: "New York", text: "Hand-off notes written. Nothing waits for tomorrow." },
+  { time: "23:00", city: "New York", text: "The AI agent takes the night shift, wherever your customers are." },
 ];
 
 export const STEPS = [
-  {
-    step: "01",
-    title: "15-minute discovery call",
-    body: "Tell us your daily ticket volume, helpdesk tools (Gorgias, Zendesk, Freshdesk, Gmail, or Shopify), and biggest operational bottlenecks.",
-  },
-  {
-    step: "02",
-    title: "3-day free inbox trial",
-    body: "We learn your brand voice, plug into your existing tools, and clear your support backlog at zero cost.",
-  },
-  {
-    step: "03",
-    title: "Flat monthly retainer",
-    body: "Scale smoothly with dedicated part-time or full-time coverage starting at a fraction of a local US/UK hire—no long-term lock-in contracts.",
-  },
+  { step: "01", title: "Talk for 15 minutes", body: "Tell us your volume, your tools and what's slowing you down." },
+  { step: "02", title: "Try us for 3 days", body: "On your real inbox, free. We learn your voice and clear the backlog." },
+  { step: "03", title: "Keep what works", body: "A flat monthly retainer. People, AI or both. No lock-in." },
 ];
 
-/* Channels slider in the Sets-in-the-City layout. */
-export const CHANNELS = [
-  { title: "Email and live chat", img: u("photo-1551434678-e076c223a692", 1600) },
-  { title: "Instagram and Facebook DMs", img: u("photo-1556761175-b413da4baf72", 1600) },
-  { title: "Shopify back-office", img: u("photo-1600880292203-757bb62b4baf", 1600) },
-  { title: "Chargebacks and disputes", img: u("photo-1542744173-8e7e53415bb0", 1600) },
-  { title: "Helpdesk macros and SOPs", img: u("photo-1557804506-669a67965ba0", 1600) },
-];
-
-export const CITY_GALLERY = [
-  u("photo-1513635269975-59663e0ac1ad", 800),
-  u("photo-1497366811353-6870744d04b2", 800),
-  u("photo-1496442226666-8d4d0e62e6e9", 800),
-  u("photo-1521737604893-d14cc237f11d", 800),
-  u("photo-1477959858617-67f85cf4f1df", 800),
-  u("photo-1522071820081-009f0129c71c", 800),
-];
-
-/* The brief's nav lists FAQ but gives no FAQ copy, so these answers only
-   restate facts from elsewhere in the brief. */
 export const FAQ = [
   {
-    q: "What does the free 3-day trial include?",
-    a: "We work your live inbox for 3 days completely free. We learn your brand voice, plug into your existing tools, and clear your support backlog at zero cost, so you can test our speed, tone, and accuracy before committing.",
+    q: "What does the free trial include?",
+    a: "Three days on your live inbox, free. We learn your brand voice, plug into your tools and clear your backlog, so you can judge our speed, tone and accuracy first.",
+  },
+  {
+    q: "Will the AI agent sound like a bot?",
+    a: "It's trained on your products and policies and written in your brand voice. Anything it isn't sure about goes straight to a person on our team.",
+  },
+  {
+    q: "Which countries do you cover?",
+    a: "Any English-speaking customer: the US, UK, Canada, Australia, New Zealand, Ireland and beyond.",
   },
   {
     q: "Which helpdesk tools do you work with?",
-    a: "Gorgias, Zendesk, Freshdesk, Gmail, and Shopify. We plug into the tools you already use, including order work directly inside your Shopify dashboard.",
-  },
-  {
-    q: "What hours do you cover?",
-    a: "Full US and UK business hours, with real-time shift overlap with London (GMT/BST) and New York (EST).",
+    a: "Gorgias, Zendesk, Freshdesk, Gmail and Shopify. We work inside the tools you already use.",
   },
   {
     q: "Is there a long-term contract?",
-    a: "No. After the trial you move to a simple, flat monthly retainer with dedicated part-time or full-time coverage, and no long-term lock-in contracts.",
+    a: "No. After the trial it's a simple flat monthly retainer, and you can change or stop it anytime.",
   },
 ];
 
 export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"];
 
-export const HOME = {
-  difference: { src: u("photo-1522071820081-009f0129c71c", 1200), alt: "Operations team reviewing work together" },
-  trial: { src: u("photo-1519389950473-47ba0277781c"), alt: "Team working across laptops" },
-};
-
-export const NAV_LEFT = [
+export const NAV = [
   { label: "Services", href: "#services" },
-  { label: "Why Arcaven", href: "#why" },
+  { label: "Plans", href: "#plans" },
+  { label: "Pricing", href: "#pricing" },
   { label: "How it works", href: "#how" },
-];
-
-export const NAV_RIGHT = [
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const CONTACT = {
-  headline: "Hand us your inbox for three days, free.",
-  sub: "Book a quick 15-minute intro call or request your free 3-day trial below. We reply within 2 business hours.",
+  headline: "Try us on your real inbox. Three days, on us.",
+  sub: "Tell us a little about your store. We reply within 2 business hours.",
+  needs: ["People", "AI agents", "Both"],
   volumes: ["Under 500", "500–2,000", "2,000+"],
   submit: "Claim my free 3-day trial",
+};
+
+/* Pricing picker. PLACEHOLDER prices (USD per month) until Alim sets real
+   ones: change the numbers here and nothing else needs to move. */
+export type PlanKey = "people" | "ai" | "both";
+
+export const PRICING = {
+  volumes: ["300", "1k", "2.5k", "5k", "10k+"],
+  plans: [
+    { key: "people" as PlanKey, label: "People", line: "A dedicated team on every message.", prices: [499, 899, 1499, 2499, 3999] },
+    { key: "ai" as PlanKey, label: "AI agents", line: "An agent answering 24/7, set up and tuned by us.", prices: [149, 249, 399, 699, 999] },
+    { key: "both" as PlanKey, label: "Both", line: "The agent answers first, the team takes the rest.", prices: [399, 699, 1099, 1799, 2799] },
+  ],
+  captions: [
+    "A small store finding its feet.",
+    "Steady orders, steady questions.",
+    "Growing fast. The inbox is growing faster.",
+    "Busy every day, slammed on launch days.",
+    "Big volume. We'll staff it like you're our only client.",
+  ],
+  note: "Example prices. Your exact quote comes after the 15-minute call.",
 };

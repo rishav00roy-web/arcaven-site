@@ -1,25 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Archivo } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import ChatWidget from "@/components/ChatWidget";
+import KoiPond from "@/components/KoiPond";
+import Motion from "@/components/Motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import SmoothScroll from "@/components/SmoothScroll";
 import { COMPANY, SEO } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-/* Elegant serif for display — the hospitality counterpart to the reference's
-   Imbue. Playfair Display has the high contrast and refined stroke that suits
-   a luxury resort. */
-const display = Playfair_Display({
+/* Type does the work images used to: an editorial serif for display,
+   Archivo for reading and labels, and a mono for times and prices. */
+const serif = Newsreader({
   subsets: ["latin"],
-  variable: "--font-display",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-serif",
   display: "swap",
 });
 
-/* Archivo for UI and body text, the same face as the reference site. */
-const ui = Archivo({
+const sans = Archivo({
   subsets: ["latin"],
-  variable: "--font-ui",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -27,24 +36,47 @@ export const metadata: Metadata = {
   title: SEO.title,
   description: SEO.description,
   openGraph: { type: "website", siteName: COMPANY.name, title: SEO.title, description: SEO.description },
-  twitter: { card: "summary_large_image", title: SEO.title, description: SEO.description },
+  twitter: { card: "summary", title: SEO.title, description: SEO.description },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1222",
+  themeColor: "#e8f1f8",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${ui.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');" +
+              /* Only Chromium bends the backdrop through an SVG filter; other browsers keep frosted glass. */
+              "if(navigator.userAgentData&&navigator.userAgentData.brands.some(function(b){return /Chromium/.test(b.brand)}))d.classList.add('refract')",
+          }}
+        />
+      </head>
       <body>
-        <SmoothScroll />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <svg className="sr-only" aria-hidden="true" focusable="false">
+          {/* The glass panels' refraction: slow, wide noise nudges the backdrop
+              sideways, so the koi bend behind the glass the way water and thick
+              glass bend light. */}
+          <filter id="refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0045 0.007" numOctaves={2} seed={7} result="noise" />
+            <feGaussianBlur in="noise" stdDeviation={3} result="waves" />
+            <feDisplacementMap in="SourceGraphic" in2="waves" scale={34} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+        <KoiPond />
+        <Motion />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <ChatWidget />
       </body>
     </html>
   );
