@@ -1233,11 +1233,15 @@ p { text-wrap: pretty; }
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
   z-index: 20;
+  pointer-events: none;
   display: grid;
   justify-items: end;
   gap: 0.75rem;
 }
+
+.chat-widget > * { pointer-events: auto; }
 
 .chat-launcher {
   min-height: 3rem;
@@ -1260,7 +1264,7 @@ p { text-wrap: pretty; }
 .chatbox {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto auto auto;
-  width: min(24rem, calc(100vw - 2rem));
+  width: min(24rem, 100%);
   height: min(34rem, calc(100dvh - 6rem));
   border: 1px solid var(--line);
   border-radius: 1.25rem;
