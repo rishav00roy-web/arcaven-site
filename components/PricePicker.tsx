@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { animate } from "animejs";
 import { PRICING, type PlanKey } from "@/lib/site";
 
 /* Pick a plan, drag to your monthly ticket volume, watch the price roll.
@@ -35,13 +36,13 @@ export default function PricePicker() {
         <span className="sr-only">
           {current.label}, about {PRICING.volumes[step]} tickets a month: ${price.toLocaleString("en-US")} a month
         </span>
-        <Price value={price} reduce={reduce} />
+        <Price value={price} plan={plan} reduce={reduce} />
         <span className="pricer__per" aria-hidden="true">
           /month
         </span>
       </div>
 
-      <p className="pricer__plan-line">{current.line}</p>
+      <PlanLine text={current.line} reduce={reduce} />
 
       <Detent step={step} onChange={setStep} reduce={reduce} />
 
@@ -118,44 +119,69 @@ function Segmented({ plan, onChange, reduce }: { plan: PlanKey; onChange: (p: Pl
   );
 }
 
-/* One digit column, keyed on its digit, so a figure that doesn't change doesn't move. */
-function Digit({ ch, dir, reduce }: { ch: string; dir: number; reduce: boolean }) {
-  const away = dir >= 0 ? "-55%" : "55%";
-  const toward = dir >= 0 ? "55%" : "-55%";
+/* The price counts from the old figure to the new one with anime.js: a short
+   ease-out count when the slider moves, a slower glide when the plan changes. */
+function Price({ value, plan, reduce }: { value: number; plan: PlanKey; reduce: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const shown = useRef({ v: value });
+  const lastPlan = useRef(plan);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const write = () => (el.textContent = Math.round(shown.current.v).toLocaleString("en-US"));
+    const planChanged = lastPlan.current !== plan;
+    lastPlan.current = plan;
+    if (reduce) {
+      shown.current.v = value;
+      write();
+      return;
+    }
+    const anim = animate(shown.current, {
+      v: value,
+      duration: planChanged ? 900 : 520,
+      ease: planChanged ? "inOutCubic" : "outExpo",
+      onUpdate: write,
+    });
+    return () => {
+      anim.pause();
+    };
+  }, [value, plan, reduce]);
+
   return (
-    <span className="pricer__col">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={ch}
-          initial={reduce ? false : { y: toward, opacity: 0, filter: "blur(10px)" }}
-          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-          exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { y: away, opacity: 0, filter: "blur(10px)" }}
-          transition={ROLL}
-        >
-          {ch}
-        </motion.span>
-      </AnimatePresence>
+    <span className="pricer__digits" aria-hidden="true">
+      <span className="pricer__currency">$</span>
+      <span ref={ref} className="pricer__count">
+        {value.toLocaleString("en-US")}
+      </span>
     </span>
   );
 }
 
-function Price({ value, reduce }: { value: number; reduce: boolean }) {
-  const [prev, setPrev] = useState(value);
-  const [dir, setDir] = useState(0);
-  if (value !== prev) {
-    setDir(value > prev ? 1 : -1);
-    setPrev(value);
-  }
-  /* Columns keyed by place from the right, so units stay units when the
-     number gains a digit and only the new leading column enters. */
-  const chars = value.toLocaleString("en-US").split("");
+/* The plan's one-liner eases across when the plan changes. */
+function PlanLine({ text, reduce }: { text: string; reduce: boolean }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (reduce || !ref.current) return;
+    const anim = animate(ref.current, {
+      opacity: [0, 1],
+      translateY: ["0.5rem", "0rem"],
+      duration: 520,
+      ease: "outCubic",
+    });
+    return () => {
+      anim.pause();
+    };
+  }, [text, reduce]);
   return (
-    <span className="pricer__digits" aria-hidden="true">
-      <span className="pricer__currency">$</span>
-      {chars.map((ch, i) => (
-        <Digit key={chars.length - i} ch={ch} dir={dir} reduce={reduce} />
-      ))}
-    </span>
+    <p className="pricer__plan-line" ref={ref}>
+      {text}
+    </p>
   );
 }
 

@@ -1,4 +1,7 @@
 import ContactForm from "@/components/ContactForm";
+import HeroTitle from "@/components/HeroTitle";
+import KoiPond from "@/components/KoiPond";
+import Parallax from "@/components/Parallax";
 import CoverageClock from "@/components/CoverageClock";
 import Explore from "@/components/Explore";
 import PlanSwitch from "@/components/PlanSwitch";
@@ -43,12 +46,14 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
+      <Parallax />
       <section className="hero" id="top" aria-labelledby="hero-title">
+        <div className="hero__pond" data-parallax="-0.3">
+          <KoiPond variant="hero" dimSelector="#hero-title" />
+        </div>
         <div className="wrap hero__grid">
           <p className="kicker hero__kicker">Customer support for e-commerce brands</p>
-          <h1 id="hero-title" className="display">
-            Customer support that <em>never</em> clocks out.
-          </h1>
+          <HeroTitle />
           <div className="hero__side">
             <p className="lede">AI agents for the 3 AM questions. A real team for everything else.</p>
             <div className="actions">

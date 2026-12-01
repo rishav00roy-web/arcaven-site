@@ -1,3 +1,4 @@
+import KoiPond from "@/components/KoiPond";
 import { BOOK_CALL_HREF, COMPANY, NAV } from "@/lib/site";
 
 export default function SiteFooter() {
@@ -35,10 +36,19 @@ export default function SiteFooter() {
             </ul>
           </div>
         </div>
-        <p className="footer__mark" aria-hidden="true">
+      </div>
+      <div className="footer__reward">
+        <p className="footer__mark" aria-hidden="true" data-parallax="0.2">
           Arcaven<span>.</span>
         </p>
+        <KoiPond variant="footer" />
+      </div>
+      <div className="wrap footer__bottom">
         <p className="footer__legal">© 2026 {COMPANY.name}</p>
+        <p className="footer__legal">
+          Koi pond: <a href="https://github.com/pursurer/ascii-koi" target="_blank" rel="noopener noreferrer">ASCII Koi</a> by
+          pursurer, MIT licence
+        </p>
       </div>
     </footer>
   );
