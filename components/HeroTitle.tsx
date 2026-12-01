@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, stagger } from "animejs";
+import { gsap } from "gsap";
 
 /* The hero headline, split into letters (kept whole per word so lines wrap
-   as before). anime.js staggers the letters up into place, then draws an
+   as before). GSAP staggers the letters up into place, then draws an
    accent underline under "never". Screen readers get the plain sentence. */
 const BEFORE = ["Customer", "support", "that"];
 const ACCENT = "never";
@@ -35,23 +35,14 @@ export default function HeroTitle() {
       el.classList.add("is-done");
       return;
     }
-    chars.forEach((c) => ((c as HTMLElement).style.opacity = "0"));
-    if (line) (line as HTMLElement).style.transform = "scaleX(0)";
-    el.classList.add("is-running");
-    const a = animate(chars, {
-      opacity: [0, 1],
-      translateY: ["0.45em", "0em"],
-      rotate: [6, 0],
-      delay: stagger(28),
-      duration: 900,
-      ease: "outExpo",
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline();
+      tl.fromTo(chars, { opacity: 0, y: "0.45em", rotate: 6 }, { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: "expo.out", stagger: 0.028 });
+      if (line) tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power4.inOut" }, "-=0.4");
     });
-    const b = line
-      ? animate(line, { scaleX: [0, 1], duration: 900, delay: chars.length * 28 + 250, ease: "inOutQuart" })
-      : null;
+    el.classList.add("is-running");
     return () => {
-      a.revert();
-      b?.revert();
+      ctx.revert();
       el.classList.remove("is-running");
     };
   }, []);

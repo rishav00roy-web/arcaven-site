@@ -49,6 +49,9 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Lenis does the smoothing when it runs. */
+html.lenis { scroll-behavior: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
@@ -124,9 +127,10 @@ p { text-wrap: pretty; }
 .sub { margin-top: 1rem; color: var(--muted); }
 
 /* Koi pond, fixed behind every section */
+/* Taller than the screen so GSAP can drift it against the scroll. */
 .pond {
   position: fixed;
-  inset: 0;
+  inset: -5vh 0;
   z-index: -1;
   pointer-events: none;
   opacity: 0;
@@ -324,22 +328,6 @@ p { text-wrap: pretty; }
 
 @media (max-width: 640px) {
   .clock__cities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-/* Scroll reveal, where supported */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-  }
-}
-
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(1.5rem); }
-  to { opacity: 1; transform: none; }
 }
 
 /* Sections */
@@ -1240,7 +1228,7 @@ p { text-wrap: pretty; }
   .reward__controls { visibility: hidden; }
 }
 
-/* Hero headline letters (anime.js) */
+/* Hero headline letters (GSAP) */
 .ht__word { display: inline-block; white-space: nowrap; }
 .ht__char { display: inline-block; will-change: transform, opacity; }
 .ht__accent { position: relative; display: inline-block; }
@@ -1256,7 +1244,7 @@ p { text-wrap: pretty; }
   transform-origin: left center;
 }
 
-/* Before anime.js runs, keep letters and line hidden so nothing flashes;
+/* Before GSAP runs, keep letters and line hidden so nothing flashes;
    a fallback reveals them if the script never arrives. */
 .motion .ht:not(.is-running):not(.is-done) .ht__char,
 .motion .ht:not(.is-running):not(.is-done) .ht__underline {

@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import KoiPond from "@/components/KoiPond";
-import Parallax from "@/components/Parallax";
+import Motion from "@/components/Motion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { COMPANY, SEO } from "@/lib/site";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 /* Type does the work images used to: an editorial serif for display,
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <KoiPond />
-        <Parallax />
+        <Motion />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

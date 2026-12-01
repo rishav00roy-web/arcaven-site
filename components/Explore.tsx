@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { scrollToElement } from "@/components/Motion";
 import { PROBLEMS, SERVICES } from "@/lib/site";
 
 /* "Pick your problem" prompts, then the seven services as rows that open.
@@ -14,8 +15,7 @@ export default function Explore() {
     requestAnimationFrame(() => {
       const el = listRef.current?.querySelector<HTMLElement>(`[data-service="${id}"]`);
       if (!el) return;
-      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+      scrollToElement(el);
       el.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
     });
   }

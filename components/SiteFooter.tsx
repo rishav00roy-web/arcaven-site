@@ -35,7 +35,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <KoiReward>
-        <p className="footer__mark" aria-hidden="true" data-parallax="0.2">
+        <p className="footer__mark" aria-hidden="true">
           Arcaven<span>.</span>
         </p>
       </KoiReward>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { animate } from "animejs";
+import { gsap } from "gsap";
 import { PRICING, type PlanKey } from "@/lib/site";
 
 /* Pick a plan, drag to your monthly ticket volume, watch the price roll.
@@ -118,7 +118,7 @@ function Segmented({ plan, onChange, reduce }: { plan: PlanKey; onChange: (p: Pl
   );
 }
 
-/* The price counts from the old figure to the new one with anime.js: a short
+/* The price counts from the old figure to the new one with GSAP: a short
    ease-out count when the slider moves, a slower glide when the plan changes. */
 function Price({ value, plan, reduce }: { value: number; plan: PlanKey; reduce: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -136,14 +136,14 @@ function Price({ value, plan, reduce }: { value: number; plan: PlanKey; reduce: 
       write();
       return;
     }
-    const anim = animate(shown.current, {
+    const tween = gsap.to(shown.current, {
       v: value,
-      duration: planChanged ? 900 : 520,
-      ease: planChanged ? "inOutCubic" : "outExpo",
+      duration: planChanged ? 0.9 : 0.52,
+      ease: planChanged ? "power2.inOut" : "expo.out",
       onUpdate: write,
     });
     return () => {
-      anim.pause();
+      tween.kill();
     };
   }, [value, plan, reduce]);
 
@@ -167,14 +167,9 @@ function PlanLine({ text, reduce }: { text: string; reduce: boolean }) {
       return;
     }
     if (reduce || !ref.current) return;
-    const anim = animate(ref.current, {
-      opacity: [0, 1],
-      translateY: ["0.5rem", "0rem"],
-      duration: 520,
-      ease: "outCubic",
-    });
+    const tween = gsap.fromTo(ref.current, { opacity: 0, y: "0.5rem" }, { opacity: 1, y: 0, duration: 0.52, ease: "power3.out" });
     return () => {
-      anim.pause();
+      tween.kill();
     };
   }, [text, reduce]);
   return (
