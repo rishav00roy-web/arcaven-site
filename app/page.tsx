@@ -138,11 +138,11 @@ export default function Home() {
       </section>
 
       <section className="section" id="about" aria-labelledby="about-title">
-        <div className="panel founder">
+        <div className="panel about">
           <h2 id="about-title" className="display display--md reveal">
             Run by people who handled disputes at Citi.
           </h2>
-          <details className="founder__more">
+          <details className="about__more">
             <summary>Read the story</summary>
             <p>
               Our operations leadership comes from team leadership at JPMorgan
@@ -168,7 +168,7 @@ export default function Home() {
           </h2>
           <ol className="steps">
             {STEPS.map((s) => (
-              <li key={s.step} className="reveal">
+              <li key={s.step}>
                 <span className="steps__num">{s.step}</span>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
