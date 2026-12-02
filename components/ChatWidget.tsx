@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BOOK_CALL_HREF } from "@/lib/site";
-import { ChatTime, askChat } from "@/components/ChatTime";
+import { ChatTime, askChat } from "@/components/ChatTime";import Icon from "@/components/Icon";
+
 
 /* The site's AI chat: a glass button in the corner that opens a small panel.
    Answers come from /api/chat (Groq, server-side). A person is always one
@@ -28,20 +29,9 @@ function rememberTip() {
   } catch {}
 }
 
-/* A speech bubble with a small spark inside: the spark twinkles while idle. */
+/* The AI agent: a bot in a speech bubble. Its eyes blink on hover. */
 function AiIcon() {
-  return (
-    <svg className="ai-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-      <path
-        d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path className="ai-icon__spark" d="M12 5.8l1.05 2.75L15.8 9.6l-2.75 1.05L12 13.4l-1.05-2.75L8.2 9.6l2.75-1.05Z" fill="currentColor" />
-    </svg>
-  );
+  return <Icon name="bot-message-square" size={22} className="ai-icon" />;
 }
 
 export default function ChatWidget() {
@@ -201,9 +191,7 @@ export default function ChatWidget() {
             <strong>Got a question?</strong> Ask our AI agent. It answers in seconds.
           </button>
           <button type="button" className="ai-tip__close" aria-label="Dismiss" onClick={dismissTip}>
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
-              <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
+            <Icon name="x" size={16} />
           </button>
         </aside>
       )}

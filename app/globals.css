@@ -968,7 +968,6 @@ p { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
   .chat li, .menu__panel, .ai-tip { animation: none; }
-  .ai-icon__spark { animation: none; }
 }
 
 @media (max-width: 860px) {
@@ -1672,13 +1671,7 @@ p { text-wrap: pretty; }
 .chat-launcher:active { transform: translateY(1px); }
 
 .ai-icon { flex: none; color: var(--accent); }
-.ai-icon__spark { transform-origin: 12px 9.6px; animation: twinkle 3.2s ease-in-out infinite; }
 
-@keyframes twinkle {
-  0%, 70%, 100% { transform: scale(1) rotate(0deg); }
-  80% { transform: scale(1.3) rotate(45deg); }
-  90% { transform: scale(0.9) rotate(90deg); }
-}
 
 /* The once-per-visitor invitation beside the launcher. */
 .ai-tip {
@@ -1965,3 +1958,26 @@ p { text-wrap: pretty; }
 }
 
 .nowrap { white-space: nowrap; }
+
+/* Kubai line icons (components/Icon.tsx). Each plays its own short motion
+   when the control around it is hovered or focused, then springs home:
+   the menu's bars part, a cross turns, an arrow nudges its way, the AI
+   agent blinks. Parts move in the icon's 24-unit grid. */
+.icon { flex: none; overflow: visible; }
+.icon path { transform-box: view-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, a):is(:hover, :focus-visible) .icon--menu .icon__l0 { animation: icon-up 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--menu .icon__l2 { animation: icon-down 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--x .icon__x { transform-origin: 12px 12px; animation: icon-turn 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--arrow-left .icon__arrow { animation: icon-left 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--arrow-right .icon__arrow { animation: icon-right 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--bot-message-square .icon__eyes { transform-origin: 12px 13.5px; animation: icon-blink 0.42s ease; }
+}
+
+@keyframes icon-up { 45% { transform: translateY(-1.2px); } 75% { transform: translateY(0.2px); } }
+@keyframes icon-down { 45% { transform: translateY(1.2px); } 75% { transform: translateY(-0.2px); } }
+@keyframes icon-turn { to { transform: rotate(90deg); } }
+@keyframes icon-left { 45% { transform: translateX(-1.6px); } 75% { transform: translateX(0.3px); } }
+@keyframes icon-right { 45% { transform: translateX(1.6px); } 75% { transform: translateX(-0.3px); } }
+@keyframes icon-blink { 30%, 70% { transform: scaleY(0.1); } }
