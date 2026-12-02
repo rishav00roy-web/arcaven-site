@@ -1,5 +1,5 @@
 import KoiReward from "@/components/KoiReward";
-import { BOOK_CALL_HREF, COMPANY, NAV } from "@/lib/site";
+import { COMPANY, CONTACT_HREF, NAV } from "@/lib/site";
 
 /* Links over a clear window onto the koi pond, with the wordmark set large. */
 export default function SiteFooter() {
@@ -14,7 +14,7 @@ export default function SiteFooter() {
               <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </li>
             <li>
-              <a href={BOOK_CALL_HREF}>Book a 15-min call</a>
+              <a href={CONTACT_HREF}>Send us a message</a>
             </li>
           </ul>
         </div>

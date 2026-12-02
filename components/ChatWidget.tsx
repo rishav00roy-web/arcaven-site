@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BOOK_CALL_HREF } from "@/lib/site";
 import { ChatTime, askChat } from "@/components/ChatTime";
 
 /* The site's AI chat: a glass button in the corner that opens a small panel.
    Answers come from /api/chat (Groq, server-side). A person is always one
-   tap away: the contact form and a 15-minute call sit under every chat. Once
+   tap away: the contact form sits under every chat. Once
    per visitor, a small note beside the button invites them to try it. */
 
 type Msg = { role: "user" | "assistant"; content: string; at: number; greeting?: boolean };
@@ -200,11 +199,11 @@ export default function ChatWidget() {
           <p className="chatbox__human">
             Rather talk to a person?{" "}
             <a href="#contact" onClick={close}>
-              Send us your details
-            </a>{" "}
-            or <a href={BOOK_CALL_HREF}>book a 15-min call</a>.
+              Send us a message
+            </a>
+            .
           </p>
-          <p className="chatbox__note">AI answers can be wrong. Prices are examples until your call.</p>
+          <p className="chatbox__note">AI answers can be wrong. Prices are examples until we hear about your store.</p>
         </section>
       )}
 

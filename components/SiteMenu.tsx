@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
-import { BOOK_CALL_HREF, COMPANY, PLANS, SERVICES } from "@/lib/site";
+import { COMPANY, CONTACT_HREF, PLANS, SERVICES } from "@/lib/site";
 import { lockScroll, scrollToHash } from "@/components/Motion";
 
 /* The main menu: a navy panel drops from the top over the page, four
@@ -38,8 +38,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
   {
     title: "Contact",
     items: [
-      { label: "Book a 15-min call", href: BOOK_CALL_HREF },
-      { label: "Send your details", href: "#contact" },
+      { label: "Send us a message", href: CONTACT_HREF },
       { label: "Email us", href: `mailto:${COMPANY.email}` },
     ],
   },

@@ -8,7 +8,7 @@ import PlanSwitch from "@/components/PlanSwitch";
 import KeepHyphens from "@/components/KeepHyphens";
 import PricePicker from "@/components/PricePicker";
 import {
-  BOOK_CALL_HREF,
+  CONTACT_HREF,
   COMPANY,
   CONTACT,
   DAY,
@@ -94,7 +94,7 @@ export default function Home() {
             </h2>
             <p className="muted">
               Choose who answers, slide to your ticket volume, and see roughly
-              what it costs. Your exact quote comes after a 15-minute call.
+              what it costs. Your exact quote comes after we hear about your store.
             </p>
             <ul className="pricing__points">
               <li>No setup fee</li>
@@ -187,8 +187,8 @@ export default function Home() {
             <h2 id="faq-title" className="title">
               Fair questions
             </h2>
-            <a className="link" href={BOOK_CALL_HREF}>
-              Ask us on a 15-min call
+            <a className="link" href={CONTACT_HREF}>
+              Ask us anything else
             </a>
           </div>
           <div className="faq">
@@ -213,9 +213,6 @@ export default function Home() {
               {CONTACT.headline}
             </h2>
             <p className="contact__sub">{CONTACT.sub}</p>
-            <a className="link" href={BOOK_CALL_HREF}>
-              Or book a 15-min call
-            </a>
           </div>
           <ContactForm />
         </div>

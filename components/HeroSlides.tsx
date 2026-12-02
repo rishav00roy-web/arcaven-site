@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BOOK_CALL_HREF } from "@/lib/site";
+import { CONTACT_HREF } from "@/lib/site";
 
 /* The line under the hero headline: three short facts the visitor can step
    through with the dots or arrows. Nothing moves on its own. */
@@ -32,8 +32,8 @@ export default function HeroSlides() {
             <button key={s.label} type="button" aria-label={s.label} aria-pressed={n === i} onClick={() => go(n)} />
           ))}
         </div>
-        <a className="hero__cta" href={BOOK_CALL_HREF}>
-          <span aria-hidden="true">+</span> Book a 15-min call
+        <a className="hero__cta" href={CONTACT_HREF}>
+          <span aria-hidden="true">+</span> Send us a message
         </a>
         <div className="hero__arrows">
           <button type="button" aria-label="Previous fact" onClick={() => go(i - 1)}>
