@@ -65,7 +65,7 @@ export default function PricePicker() {
         whileTap={reduce ? undefined : { scale: 0.96 }}
         transition={SNAPPY}
       >
-        Start with 3 days free
+        Get my exact quote
       </motion.a>
       <p className="pricer__note">{PRICING.note}</p>
     </div>

@@ -6,7 +6,7 @@ import { ChatTime, askChat } from "@/components/ChatTime";
 
 /* The site's AI chat: a glass button in the corner that opens a small panel.
    Answers come from /api/chat (Groq, server-side). A person is always one
-   tap away: the trial form and a 15-minute call sit under every chat. Once
+   tap away: the contact form and a 15-minute call sit under every chat. Once
    per visitor, a small note beside the button invites them to try it. */
 
 type Msg = { role: "user" | "assistant"; content: string; at: number; greeting?: boolean };
@@ -132,7 +132,14 @@ export default function ChatWidget() {
             ))}
             {busy && (
               <li data-role="assistant">
-                <p className="chatbox__bubble chatbox__typing">Typing…</p>
+                <p className="chatbox__bubble chatbox__typing">
+                  <span className="sr-only">Typing</span>
+                  <span className="dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </p>
               </li>
             )}
           </ol>
@@ -164,7 +171,7 @@ export default function ChatWidget() {
           <p className="chatbox__human">
             Rather talk to a person?{" "}
             <a href="#contact" onClick={close}>
-              Start the free trial
+              Send us your details
             </a>{" "}
             or <a href={BOOK_CALL_HREF}>book a 15-min call</a>.
           </p>

@@ -18,7 +18,8 @@ function useHydrated() {
 
 export function ChatTime({ at }: { at?: number }) {
   const hydrated = useHydrated();
-  if (!hydrated || !at) return null;
+  /* Before hydration, an empty line of the same height keeps bubbles from jumping. */
+  if (!hydrated || !at) return <span className="msg-time" aria-hidden="true">&nbsp;</span>;
   const d = new Date(at);
   return (
     <time className="msg-time" dateTime={d.toISOString()}>

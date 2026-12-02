@@ -16,7 +16,7 @@ export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia"
 export const SEO = {
   title: "Arcaven Solutions | AI Agents and Human Customer Support for E-Commerce Brands",
   description:
-    "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. Start a free 3-day trial.",
+    "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. No lock-in, 30 days' notice. Book a 15-minute call.",
 };
 
 /* Every "Book a 15-Min Call" button opens an email to Alim. */
@@ -165,14 +165,14 @@ export const DAY = [
 
 export const STEPS = [
   { step: "01", title: "Talk for 15 minutes", body: "Tell us your volume, your tools and what's slowing you down." },
-  { step: "02", title: "Try us for 3 days", body: "On your real inbox, free. We learn your voice and clear the backlog." },
-  { step: "03", title: "Keep what works", body: "A flat monthly retainer. People, AI or both. No lock-in." },
+  { step: "02", title: "We set you up", body: "We learn your voice, plug into your helpdesk and go live on your inbox." },
+  { step: "03", title: "Keep what works", body: "A flat monthly retainer. People, AI or both. No lock-in, just 30 days' notice." },
 ];
 
 export const FAQ = [
   {
-    q: "What does the free trial include?",
-    a: "Three days on your live inbox, free. We learn your brand voice, plug into your tools and clear your backlog, so you can judge our speed, tone and accuracy first.",
+    q: "How do we get started?",
+    a: "Book a free 15-minute call. We look at your volume and tools, then learn your brand voice, plug into your helpdesk and go live on your inbox.",
   },
   {
     q: "Will the AI agent sound like a bot?",
@@ -188,7 +188,7 @@ export const FAQ = [
   },
   {
     q: "Is there a long-term contract?",
-    a: "No. After the trial it's a simple flat monthly retainer, and you can change or stop it anytime.",
+    a: "No lock-in. It's a flat monthly retainer: change plans anytime, and stop whenever you like with 30 days' notice.",
   },
 ];
 
@@ -221,11 +221,11 @@ export const NAV = [
 ];
 
 export const CONTACT = {
-  headline: "Try us on your real inbox. Three days, on us.",
-  sub: "Tell us a little about your store. We reply within 2 business hours.",
+  headline: "Tell us about your inbox.",
+  sub: "A few details about your store and we'll set up your 15-minute call. We reply within 2 business hours.",
   needs: ["People", "AI agents", "Both"],
   volumes: ["Under 500", "500–2,000", "2,000+"],
-  submit: "Claim my free 3-day trial",
+  submit: "Request my 15-minute call",
 };
 
 /* Pricing picker. PLACEHOLDER prices (USD per month) until Alim sets real

@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import ChatWidget from "@/components/ChatWidget";
 import KoiPond from "@/components/KoiPond";
+import LiquidGlass from "@/components/LiquidGlass";
 import Motion from "@/components/Motion";
+import Quality from "@/components/Quality";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { COMPANY, SEO } from "@/lib/site";
@@ -53,7 +55,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html:
               "var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');" +
               /* Only Chromium bends the backdrop through an SVG filter; other browsers keep frosted glass. */
-              "if(navigator.userAgentData&&navigator.userAgentData.brands.some(function(b){return /Chromium/.test(b.brand)}))d.classList.add('refract')",
+              "if(navigator.userAgentData&&navigator.userAgentData.brands.some(function(b){return /Chromium/.test(b.brand)}))d.classList.add('refract');" +
+              /* A visit that already dropped to lite quality starts there. */
+              /* ?quality=full or ?quality=lite pins it, for comparing on one machine. */
+              "var q=new URLSearchParams(location.search).get('quality');if(q==='full'||q==='lite')d.dataset.pin=q;" +
+              "try{if(q==='lite'||(q!=='full'&&sessionStorage.getItem('arcaven:quality')==='lite'))d.dataset.quality='lite'}catch(e){}",
           }}
         />
       </head>
@@ -77,6 +83,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <SiteFooter />
         <ChatWidget />
+        <Quality />
+        <LiquidGlass />
       </body>
     </html>
   );

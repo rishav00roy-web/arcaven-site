@@ -69,13 +69,13 @@ export async function POST(request: Request) {
     mode = modeOf(body);
   } catch {}
   if (msgs === "long") {
-    return say("We've covered a lot here. For anything more, the team can pick it up: start the free 3-day trial or book a 15-minute call below.", 200, true);
+    return say("We've covered a lot here. For anything more, the team can pick it up: send your details with the form on this page or book a 15-minute call below.", 200, true);
   }
   if (!msgs) return say("Sorry, I didn't catch that. Could you type your question again?", 400);
 
   const key = process.env.GROQ_API_KEY;
   if (!key) {
-    return say("The chat isn't switched on yet. The team can answer you directly: start the free 3-day trial or book a 15-minute call below.", 503, true);
+    return say("The chat isn't switched on yet. The team can answer you directly: send your details with the form on this page or book a 15-minute call below.", 503, true);
   }
 
   for (const model of MODELS) {
@@ -114,7 +114,7 @@ export async function POST(request: Request) {
       break;
     }
   }
-  return say("I couldn't answer just now. The team can help directly: start the free 3-day trial or book a 15-minute call below.", 502, true);
+  return say("I couldn't answer just now. The team can help directly: send your details with the form on this page or book a 15-minute call below.", 502, true);
 }
 
 /* Health check: says whether the key is set, never the key itself. */

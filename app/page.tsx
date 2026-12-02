@@ -50,11 +50,11 @@ export default function Home() {
           <div className="hero__side">
             <p className="lede">AI agents for the 3 AM questions. A real team for everything else.</p>
             <div className="actions">
-              <a className="button" href="#services">
-                Explore services
+              <a className="button" href={BOOK_CALL_HREF}>
+                Book a 15-min call
               </a>
-              <a className="link" href="#contact">
-                Start a free 3-day trial
+              <a className="link" href="#services">
+                Explore services
               </a>
             </div>
           </div>
@@ -90,12 +90,12 @@ export default function Home() {
               One flat monthly price. No surprises.
             </h2>
             <p className="muted">
-              Choose who answers, slide to your ticket volume, and see roughly what it costs. Every plan starts
-              with three free days on your real inbox.
+              Choose who answers, slide to your ticket volume, and see roughly what it costs. Your exact quote
+              comes after a 15-minute call.
             </p>
             <ul className="pricing__points">
               <li>No setup fee</li>
-              <li>No lock-in contract</li>
+              <li>No lock-in, 30 days&apos; notice</li>
               <li>Change plans anytime</li>
             </ul>
           </div>
@@ -151,7 +151,7 @@ export default function Home() {
       <section className="section" id="how" aria-labelledby="how-title">
         <div className="panel">
           <h2 id="how-title" className="title title--wide reveal">
-            Three steps. The second one&apos;s free.
+            Three steps to a quieter inbox.
           </h2>
           <ol className="steps">
             {STEPS.map((s) => (
@@ -190,7 +190,7 @@ export default function Home() {
         <div className="panel contact__grid">
           <div>
             <h2 id="contact-title" className="display display--md">
-              Try us on your real inbox. Three days, on us.
+              {CONTACT.headline}
             </h2>
             <p className="contact__sub">{CONTACT.sub}</p>
             <a className="link" href={BOOK_CALL_HREF}>
