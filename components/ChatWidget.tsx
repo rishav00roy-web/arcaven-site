@@ -11,7 +11,7 @@ import { ChatTime, askChat } from "@/components/ChatTime";
 
 type Msg = { role: "user" | "assistant"; content: string; at: number; greeting?: boolean };
 
-const GREETING = "Hi, I can answer questions about Arcaven's services, plans and pricing. What would you like to know?";
+const GREETING = "Hi, I can answer questions about Arcaven Solutions' services, plans and pricing. What would you like to know?";
 const TIP_KEY = "arcaven:ai-tip";
 
 function tipSeen() {
@@ -112,9 +112,9 @@ export default function ChatWidget() {
   return (
     <div className="chat-widget" onKeyDown={(e) => e.key === "Escape" && open && close()}>
       {open && (
-        <section className="chatbox" role="dialog" aria-label="Ask Arcaven" data-lenis-prevent>
+        <section className="chatbox" role="dialog" aria-label="Ask Arcaven Solutions" data-lenis-prevent>
           <header className="chatbox__head">
-            <p className="chatbox__title">Ask Arcaven</p>
+            <p className="chatbox__title">Ask Arcaven Solutions</p>
             <button type="button" className="chatbox__close" onClick={close}>
               Close
             </button>
@@ -124,7 +124,7 @@ export default function ChatWidget() {
             {msgs.map((m, i) => (
               <li key={i} data-role={m.role}>
                 <p className="chatbox__bubble">
-                  <span className="sr-only">{m.role === "user" ? "You:" : "Arcaven:"}</span>
+                  <span className="sr-only">{m.role === "user" ? "You:" : "Arcaven Solutions:"}</span>
                   {m.content}
                 </p>
                 <ChatTime at={m.at} />

@@ -4,10 +4,7 @@
 
 export const COMPANY = {
   name: "Arcaven Solutions",
-  founder: "Alim Mavani",
   email: "alimmavani@gmail.com",
-  phone: "+91 9594966557",
-  whatsapp: "919594966557",
   region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
 
@@ -19,10 +16,10 @@ export const SEO = {
     "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. No lock-in, 30 days' notice. Book a 15-minute call.",
 };
 
-/* Every "Book a 15-Min Call" button opens an email to Alim. */
+/* Every "Book a 15-Min Call" button opens an email to the team. */
 function bookCallHref(extra?: string) {
   const body =
-    "Hi Alim,\n\nI'd like to book a 15-minute discovery call.\n\n" +
+    "Hi Arcaven Solutions team,\n\nI'd like to book a 15-minute discovery call.\n\n" +
     (extra ??
       "Brand / website:\nDaily ticket volume:\nHelpdesk tools:\nPreferred times (with time zone):\n") +
     "\nThanks,\n";
@@ -125,7 +122,7 @@ export const PLANS: Plan[] = [
     bestFor: "Brands that want a human voice on every reply.",
     flow: [
       { who: "Customer", text: "Hi, can I swap my order to a medium?" },
-      { who: "Arcaven team", text: "Done. Your medium ships today, and here's the new tracking link." },
+      { who: "Arcaven Solutions team", text: "Done. Your medium ships today, and here's the new tracking link." },
       { who: "Your brand", text: "Inbox at zero. You never saw it." },
     ],
   },
@@ -148,7 +145,7 @@ export const PLANS: Plan[] = [
     flow: [
       { who: "Customer", text: "My parcel says delivered, but it isn't here." },
       { who: "AI agent", text: "Sorry about that. I'm passing this to a teammate now." },
-      { who: "Arcaven team", text: "I've opened a trace with the carrier, and a replacement ships tomorrow if it doesn't turn up." },
+      { who: "Arcaven Solutions team", text: "I've opened a trace with the carrier, and a replacement ships tomorrow if it doesn't turn up." },
     ],
   },
 ];
@@ -194,23 +191,6 @@ export const FAQ = [
 
 export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"];
 
-/* The people behind Arcaven, for the AI chat. Public facts only; contact
-   always goes through the company's own email and WhatsApp above. */
-export const TEAM = [
-  {
-    name: COMPANY.founder,
-    role: "Founder",
-    bio:
-      "Formerly a Team Leader and Transition Coach at JPMorgan Chase and a Billing Dispute Specialist at Citi, with 6+ years of Tier-1 US and UK operations across banking, telecom (Three UK) and US Healthcare IT. Takes the 15-minute discovery calls.",
-  },
-  {
-    name: "Rishav Roy",
-    role: "CTO",
-    bio:
-      "Leads Arcaven's technology: the AI support agents, the automation behind the team, helpdesk integrations and this website. Based in Jorhat, Assam, India. Spent six-plus years in operations, HR and procurement before moving into software, so he builds systems that non-technical owners can run themselves: custom CRMs, automation and AI agents. Works with Next.js, React, Python, Supabase and PostgreSQL, and builds with AI coding tools while keeping architecture, code review and final checks in his own hands. Studying retrieval-augmented generation and model evaluation. Also founded a commodity trading business and runs Atelier Systems, a studio building websites, automation and AI agents for small businesses. Portfolio: byrishav.online. LinkedIn: linkedin.com/in/rishav-the-roy.",
-  },
-] as const;
-
 export const NAV = [
   { label: "Services", href: "#services" },
   { label: "Plans", href: "#plans" },
@@ -228,7 +208,7 @@ export const CONTACT = {
   submit: "Request my 15-minute call",
 };
 
-/* Pricing picker. PLACEHOLDER prices (USD per month) until Alim sets real
+/* Pricing picker. PLACEHOLDER prices (USD per month) until the team sets real
    ones: change the numbers here and nothing else needs to move. */
 export type PlanKey = "people" | "ai" | "both";
 

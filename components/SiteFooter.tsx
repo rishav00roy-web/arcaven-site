@@ -14,11 +14,6 @@ export default function SiteFooter() {
               <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </li>
             <li>
-              <a href={`https://wa.me/${COMPANY.whatsapp}`} target="_blank" rel="noopener noreferrer">
-                WhatsApp {COMPANY.phone}
-              </a>
-            </li>
-            <li>
               <a href={BOOK_CALL_HREF}>Book a 15-min call</a>
             </li>
           </ul>
@@ -36,7 +31,7 @@ export default function SiteFooter() {
       </div>
       <KoiReward>
         <p className="footer__mark" aria-hidden="true">
-          Arcaven<span>.</span>
+          Arcaven Solutions<span>.</span>
         </p>
       </KoiReward>
       <div className="wrap footer__bottom">

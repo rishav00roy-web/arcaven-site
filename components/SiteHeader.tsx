@@ -6,7 +6,7 @@ export default function SiteHeader() {
     <header className="header">
       <div className="wrap header__inner">
         <a className="wordmark" href="#top" aria-label={`${COMPANY.name}, back to top`}>
-          Arcaven<span className="wordmark__dot">.</span>
+          Arcaven Solutions<span className="wordmark__dot">.</span>
         </a>
         <nav className="header__nav" aria-label="Primary">
           {NAV.map((item) => (

@@ -5,7 +5,7 @@ import CopyEmail from "@/components/CopyEmail";
 import { COMPANY, CONTACT } from "@/lib/site";
 
 /* No backend: submitting opens the visitor's email app with the details
-   filled into a message to Alim. */
+   filled into a message to the team. */
 export default function ContactForm() {
   const [state, setState] = useState<"idle" | "opening" | "sent">("idle");
 
@@ -88,7 +88,7 @@ export default function ContactForm() {
       <p className="form__note" role="status">
         {state === "sent" ? (
           <>
-            Your email is ready with your details filled in. Press send and Alim replies within 2
+            Your email is ready with your details filled in. Press send and the team replies within 2
             business hours. Nothing opened? Write to <CopyEmail />.
           </>
         ) : (
