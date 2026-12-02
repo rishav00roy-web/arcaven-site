@@ -86,8 +86,15 @@ export default function Motion() {
           .fromTo(".steps li", { "--draw": 0 }, { "--draw": 1, duration: 0.45, ease: "none", stagger: 0.45 })
           .fromTo(
             ".steps__num",
-            { yPercent: 60, clipPath: "inset(0 0 100% 0)" },
-            { yPercent: 0, clipPath: "inset(0 0 -10% 0)", duration: 0.9, ease: "power4.out", stagger: 0.45 },
+            { yPercent: 60, clipPath: "inset(-30% 0 130% 0)" },
+            {
+              yPercent: 0,
+              clipPath: "inset(-30% 0 -30% 0)",
+              duration: 0.9,
+              ease: "power4.out",
+              stagger: 0.45,
+              clearProps: "clipPath",
+            },
             0.15,
           )
           .fromTo(

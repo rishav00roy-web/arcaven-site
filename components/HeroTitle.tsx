@@ -69,12 +69,14 @@ export default function HeroTitle() {
           <Word word={ACCENT} />
           <span className="ht__underline" />
         </span>{" "}
-        {AFTER.map((w, i) => (
-          <span key={w}>
-            <Word word={w} />
-            {i < AFTER.length - 1 ? " " : ""}
-          </span>
-        ))}
+        <span className="ht__tail">
+          {AFTER.map((w, i) => (
+            <span key={w}>
+              <Word word={w} />
+              {i < AFTER.length - 1 ? " " : ""}
+            </span>
+          ))}
+        </span>
       </span>
     </h1>
   );

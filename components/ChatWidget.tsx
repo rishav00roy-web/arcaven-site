@@ -80,6 +80,22 @@ export default function ChatWidget() {
     return cleanup;
   }, []);
 
+  /* Once shown, the invitation steps aside by itself after a while, or as
+     soon as the visitor reaches the form, so it never sits over content. */
+  useEffect(() => {
+    if (!tip) return;
+    const timer = window.setTimeout(() => setTip(false), 12000);
+    const form = document.getElementById("contact");
+    const io = form
+      ? new IntersectionObserver(([e]) => e.isIntersecting && setTip(false), { rootMargin: "0px 0px -30% 0px" })
+      : null;
+    if (form && io) io.observe(form);
+    return () => {
+      window.clearTimeout(timer);
+      io?.disconnect();
+    };
+  }, [tip]);
+
   function dismissTip() {
     setTip(false);
     rememberTip();
@@ -200,7 +216,7 @@ export default function ChatWidget() {
         onClick={() => (open ? close() : openChat())}
       >
         <AiIcon />
-        {open ? "Close chat" : "Ask our AI"}
+        <span className="chat-launcher__label">{open ? "Close chat" : "Ask our AI"}</span>
       </button>
     </div>
   );
