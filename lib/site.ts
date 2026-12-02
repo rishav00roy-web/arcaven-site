@@ -132,7 +132,7 @@ export const PLANS: Plan[] = [
     line: "An agent answers instantly, around the clock.",
     bestFor: "Stores with lots of repeat questions.",
     flow: [
-      { who: "Customer", text: "Where's my order? It's 2 AM here." },
+      { who: "Customer", text: "Where's my order? It's the middle of the night here." },
       { who: "AI agent", text: "It's out for delivery and should arrive by 5 PM today." },
       { who: "Your brand", text: "Answered in seconds, while you slept." },
     ],

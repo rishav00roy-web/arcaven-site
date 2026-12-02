@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { gsap } from "gsap";
 import { PRICING, type PlanKey } from "@/lib/site";
+import KeepHyphens from "@/components/KeepHyphens";
 
 /* Pick a plan, drag to your monthly ticket volume, watch the price roll.
    The pattern of the uselayouts "paywall" block (segmented control, detent
@@ -68,15 +69,7 @@ export default function PricePicker() {
         Get my exact quote
       </motion.a>
       <p className="pricer__note">
-        {PRICING.note.split(/(\S+-\S+)/).map((part, i) =>
-          i % 2 ? (
-            <span className="nowrap" key={i}>
-              {part}
-            </span>
-          ) : (
-            part
-          ),
-        )}
+        <KeepHyphens text={PRICING.note} />
       </p>
     </div>
   );

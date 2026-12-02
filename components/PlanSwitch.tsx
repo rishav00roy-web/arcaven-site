@@ -60,7 +60,7 @@ export default function PlanSwitch() {
           <p className="plans__line">{plan.line}</p>
           <p className="plans__for">{plan.bestFor}</p>
           <a className="button" href="#contact">
-            Ask about {plan.id === "hybrid" ? "both" : plan.name.toLowerCase()}
+            Ask about {plan.id === "hybrid" ? "both" : plan.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
           </a>
         </div>
         <LiveChat key={plan.id} plan={plan} />
