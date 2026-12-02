@@ -140,7 +140,29 @@ export default function Motion() {
         instance = null;
       };
     });
-    return () => mm.revert();
+    /* A link straight to a section (/#pricing) lands early: the browser jumps
+       before fonts, the open service and the clocks have grown the page above
+       it. Once everything has settled, jump to the section again. */
+    const hash = window.location.hash;
+    let settle = 0;
+    const land = () => {
+      const el = hash.length > 1 ? document.querySelector<HTMLElement>(hash) : null;
+      if (!el) return;
+      settle = window.setTimeout(() => {
+        if (instance) instance.scrollTo(el, { offset: -72, immediate: true });
+        else el.scrollIntoView({ block: "start" });
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+    if (hash.length > 1) {
+      if (document.readyState === "complete") document.fonts?.ready.then(land) ?? land();
+      else window.addEventListener("load", () => (document.fonts?.ready.then(land) ?? land()), { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(settle);
+      mm.revert();
+    };
   }, []);
 
   return null;

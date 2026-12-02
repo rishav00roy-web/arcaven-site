@@ -5,6 +5,7 @@ import CoverageClock from "@/components/CoverageClock";
 import DayFigure from "@/components/DayFigure";
 import Explore from "@/components/Explore";
 import PlanSwitch from "@/components/PlanSwitch";
+import KeepHyphens from "@/components/KeepHyphens";
 import PricePicker from "@/components/PricePicker";
 import {
   BOOK_CALL_HREF,
@@ -171,7 +172,9 @@ export default function Home() {
               <li key={s.step}>
                 <span className="steps__num">{s.step}</span>
                 <h3>{s.title}</h3>
-                <p>{s.body}</p>
+                <p>
+                  <KeepHyphens text={s.body} />
+                </p>
               </li>
             ))}
           </ol>
