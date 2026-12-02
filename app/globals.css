@@ -66,6 +66,7 @@
 }
 
 html {
+  scrollbar-gutter: stable;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -336,6 +337,15 @@ p { text-wrap: pretty; }
 }
 
 .menu-btn:hover { color: var(--accent-text); }
+
+/* Small phones: the wordmark, the call button and the menu must share one
+   row, so the gaps close up and the menu keeps only its icon. */
+@media (max-width: 440px) {
+  .header__inner { gap: 0.75rem; }
+  .header__cta { padding-inline: 0.875rem; }
+  .menu-btn { min-width: 2.75rem; justify-content: center; }
+  .menu-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .menu-btn:active { transform: translateY(1px); }
 
 /* Main menu: a navy panel drops from the top over a dimmed page. Hidden
@@ -555,6 +565,7 @@ p { text-wrap: pretty; }
 
 @media (max-width: 720px) {
   .ht__line--offset { padding-left: 0.8em; }
+  .ht { font-size: clamp(2.5rem, 11.6vw, 4.5rem); }
   .hero__row { grid-template-columns: 2rem minmax(0, 1fr); }
   .hero__fact { grid-column: 2; }
   .hero__controls { grid-template-columns: auto auto; justify-content: space-between; row-gap: 0.75rem; }
@@ -769,7 +780,9 @@ p { text-wrap: pretty; }
   font-size: 0.9375rem;
 }
 
-.menu__panel .link { grid-column: 1 / -1; justify-self: start; }
+.menu__panel > p { grid-column: 1; grid-row: 1; }
+.menu__panel ul { grid-column: 2; grid-row: 1 / span 2; }
+.menu__panel .link { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; }
 
 @keyframes panel {
   from { opacity: 0; transform: translateY(-0.5rem); }
@@ -781,6 +794,7 @@ p { text-wrap: pretty; }
   .menu__pitch { grid-column: 2; grid-row: 2; font-size: 0.9375rem; }
   .menu__toggle { grid-column: 3; grid-row: 1; }
   .menu__panel { grid-template-columns: 1fr; padding: 0 0 2rem 3.25rem; }
+  .menu__panel > p, .menu__panel ul, .menu__panel .link { grid-column: 1; grid-row: auto; }
 }
 
 /* Plans */
@@ -1270,8 +1284,7 @@ p { text-wrap: pretty; }
 }
 
 .about__more summary {
-  display: inline-flex;
-  gap: 0.5rem;
+  display: inline;
   font-weight: 500;
   cursor: pointer;
   list-style: none;
@@ -1282,7 +1295,8 @@ p { text-wrap: pretty; }
 }
 
 .about__more summary::-webkit-details-marker { display: none; }
-.about__more summary::after { content: "+"; color: var(--accent); }
+/* inline-block keeps the underline off the + sign. */
+.about__more summary::after { content: "+"; display: inline-block; margin-left: 0.5rem; color: var(--accent); }
 .about__more[open] summary::after { content: "–"; }
 .about__more p { margin-top: 1.25rem; color: var(--muted); }
 
@@ -1323,8 +1337,6 @@ p { text-wrap: pretty; }
 }
 
 .steps li:last-child::before { right: 0; }
-
-.steps li:nth-child(2) .steps__num { color: var(--accent); }
 
 .steps__num {
   display: block;
@@ -1653,7 +1665,8 @@ p { text-wrap: pretty; }
 
 /* On phones the launcher sits over the page, so keep it small. */
 @media (max-width: 640px) {
-  .chat-launcher { min-height: 2.875rem; padding: 0 1.125rem 0 0.875rem; font-size: 0.875rem; }
+  .chat-launcher { min-height: 3rem; width: 3rem; padding: 0; justify-content: center; }
+  .chat-launcher__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .chatbox { width: 100%; height: min(34rem, calc(100dvh - 5.5rem)); }
 }
 .chat-launcher:active { transform: translateY(1px); }
@@ -1849,6 +1862,7 @@ p { text-wrap: pretty; }
 .ht__word { display: inline-block; white-space: nowrap; }
 .ht__char { display: inline-block; }
 .ht__accent { position: relative; display: inline-block; }
+.ht__tail { display: block; }
 
 .ht__underline {
   position: absolute;
@@ -1941,3 +1955,13 @@ p { text-wrap: pretty; }
   backdrop-filter: none;
   background: var(--glass-lite);
 }
+
+/* Demo and chat message lists: a thin scrollbar in the site's colours, not
+   the grey system one. */
+.demo .chat,
+.chatbox__log {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.nowrap { white-space: nowrap; }

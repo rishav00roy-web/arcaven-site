@@ -67,7 +67,17 @@ export default function PricePicker() {
       >
         Get my exact quote
       </motion.a>
-      <p className="pricer__note">{PRICING.note}</p>
+      <p className="pricer__note">
+        {PRICING.note.split(/(\S+-\S+)/).map((part, i) =>
+          i % 2 ? (
+            <span className="nowrap" key={i}>
+              {part}
+            </span>
+          ) : (
+            part
+          ),
+        )}
+      </p>
     </div>
   );
 }

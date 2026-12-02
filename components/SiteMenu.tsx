@@ -176,7 +176,7 @@ export default function SiteMenu() {
         aria-controls="site-menu"
         onClick={() => setOpen(true)}
       >
-        Menu
+        <span className="menu-btn__label">Menu</span>
         <svg
           viewBox="0 0 16 16"
           width="16"

@@ -41,7 +41,7 @@ export const SERVICES: Service[] = [
   {
     id: "ai-agents",
     name: "AI support agents",
-    pitch: "An agent that knows your store, answering at 3 AM.",
+    pitch: "An agent that knows your store, answering at 3 AM.",
     detail:
       "A chat and email agent trained on your products, policies and order data. It answers the repeat questions in your brand voice, day and night, and hands anything tricky to a person on our team.",
     includes: ["Where is my order", "Sizing and product questions", "Returns and exchanges", "Hand-off to a human"],

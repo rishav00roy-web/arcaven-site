@@ -6,7 +6,7 @@ import { BOOK_CALL_HREF } from "@/lib/site";
 /* The line under the hero headline: three short facts the visitor can step
    through with the dots or arrows. Nothing moves on its own. */
 const SLIDES = [
-  { label: "Coverage", text: "AI agents for the 3 AM questions. A real team for everything else." },
+  { label: "Coverage", text: "AI agents for the 3 AM questions. A real team for everything else." },
   { label: "Markets", text: "Customers in the US, UK, Canada, Australia, New Zealand and Ireland." },
   { label: "Terms", text: "One flat monthly retainer. No lock-in, 30 days' notice." },
 ];
