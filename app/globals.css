@@ -214,10 +214,6 @@ p { text-wrap: pretty; }
 
 .pond canvas { display: block; width: 100%; height: 100%; }
 
-@media (max-width: 640px) {
-  .pond[data-ready="true"] { opacity: calc(0.24 + var(--boost, 0)); }
-}
-
 /* Controls */
 .button {
   display: inline-flex;
@@ -1639,6 +1635,9 @@ p { text-wrap: pretty; }
 }
 
 .chat-widget > * { pointer-events: auto; }
+/* liquidGL turns taps off on the element it lenses; the launcher must stay
+   tappable whatever the lens does. */
+.chat-widget > .chat-launcher { pointer-events: auto !important; }
 
 .chat-launcher {
   display: inline-flex;
@@ -1929,7 +1928,7 @@ p { text-wrap: pretty; }
     --space: 2.25rem;
     --glass-lite: rgb(245 249 252 / 0.62);
   }
-  .pond[data-ready="true"] { opacity: calc(0.4 + var(--boost, 0)); }
+  .pond[data-ready="true"] { opacity: calc(0.62 + var(--boost, 0)); }
   .wordmark { font-size: clamp(1.0625rem, 5.4vw, 1.3125rem); white-space: nowrap; }
   .refract .panel { backdrop-filter: var(--glass-blur); }
   .panel { border-radius: 22px; }

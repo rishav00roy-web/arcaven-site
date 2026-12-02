@@ -8,7 +8,9 @@ import { QUALITY_EVENT, isLite } from "@/components/Quality";
    lens: WebGPU/WebGL refraction with a bevelled edge and a moving highlight.
    It is made for fixed elements like this one; the big in-page panels keep
    the CSS glass. It loads after the page is idle, never in lite mode, and if
-   it can't run the button simply keeps its CSS glass. */
+   it can't run the button simply keeps its CSS glass. Phones and touch
+   screens skip it: a full-page snapshot is heavy there, and the button must
+   open the chat on the first tap. */
 
 type Lens = { destroy?: () => void };
 type LiquidGL = (opts: Record<string, unknown>) => Lens | Lens[];
@@ -44,6 +46,7 @@ export default function LiquidGlass() {
 
     const start = () => {
       if (cancelled || isLite()) return;
+      if (window.matchMedia("(max-width: 640px), (pointer: coarse)").matches) return;
       load()
         .then((liquidGL) => {
           if (cancelled || isLite()) return;

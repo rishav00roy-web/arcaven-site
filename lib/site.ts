@@ -4,8 +4,9 @@
 
 export const COMPANY = {
   name: "Arcaven Solutions",
+  /* Where every email link and the contact form send (the To field). */
   email: "hello@arcaven.solutions",
-  /* Support for existing clients. */
+  /* The only address shown on the site; an alias of the same inbox. */
   desk: "desk@arcaven.solutions",
   region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
