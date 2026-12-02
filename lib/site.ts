@@ -4,7 +4,7 @@
 
 export const COMPANY = {
   name: "Arcaven Solutions",
-  email: "alimmavani@gmail.com",
+  email: "hello@arcaven.solutions",
   region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
 
