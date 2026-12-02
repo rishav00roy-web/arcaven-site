@@ -28,18 +28,28 @@ function rememberTip() {
   } catch {}
 }
 
-/* A speech bubble with a small spark inside: the spark twinkles while idle. */
-function AiIcon() {
+/* The koi in a speech bubble: navy line work with one accent stroke, drawn
+   in code (no image file) so it stays crisp from 20px up. */
+function AiIcon({ size = 22 }: { size?: number }) {
   return (
-    <svg className="ai-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-      <path
-        d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path className="ai-icon__spark" d="M12 5.8l1.05 2.75L15.8 9.6l-2.75 1.05L12 13.4l-1.05-2.75L8.2 9.6l2.75-1.05Z" fill="currentColor" />
+    <svg
+      className="ai-icon"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M15.6 19.5A9 9 0 1 1 18.2 17.6L20.4 21.2Z" />
+      <path d="M15.3 3.3C13.1 4.9 12.8 8.7 14.7 10.9C16.9 10.4 18.8 9.2 19.8 7.4" />
+      <circle cx="16.7" cy="6.8" r="0.7" fill="currentColor" stroke="none" />
+      <path d="M13.4 10.7C10.4 12.1 9.6 15.5 11.4 17.3C12.4 18.3 13.9 18.1 14.5 17.1C14.6 15.4 15.6 14.2 17.4 13.6" />
+      <path className="ai-icon__accent" d="M8.8 6.4C6.6 8.2 5.9 12.2 7.7 15.6" />
     </svg>
   );
 }
@@ -130,7 +140,10 @@ export default function ChatWidget() {
       {open && (
         <section className="chatbox" role="dialog" aria-label="Ask Arcaven Solutions" data-lenis-prevent>
           <header className="chatbox__head">
-            <p className="chatbox__title">Ask Arcaven Solutions</p>
+            <p className="chatbox__title">
+              <AiIcon size={26} />
+              Ask Arcaven Solutions
+            </p>
             <button type="button" className="chatbox__close" onClick={close}>
               Close
             </button>
