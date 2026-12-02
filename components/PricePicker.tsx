@@ -8,7 +8,7 @@ import { PRICING, type PlanKey } from "@/lib/site";
 /* Pick a plan, drag to your monthly ticket volume, watch the price roll.
    The pattern of the uselayouts "paywall" block (segmented control, detent
    slider, counting price), rebuilt in this site's own tokens, with keyboard
-   support on the slider. Prices are placeholders until Alim sets them. */
+   support on the slider. Prices are placeholders until the team sets them. */
 
 const SNAPPY = { type: "spring" as const, stiffness: 420, damping: 34, mass: 0.6 };
 const DRAG = { type: "spring" as const, stiffness: 900, damping: 60, mass: 0.5 };

@@ -3,13 +3,15 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
-/* The hero headline, split into letters (kept whole per word so lines wrap
-   as before). GSAP staggers the letters up into place, then draws an
-   accent underline under "never". Screen readers get the plain sentence. */
-const BEFORE = ["Customer", "support", "that"];
+/* The hero headline in two offset lines, editorial style, split into letters
+   (kept whole per word so lines wrap cleanly). GSAP staggers the letters up
+   into place, then draws an accent underline under "never". Screen readers
+   get the plain sentence. */
+const FIRST = ["Customer", "support"];
+const BEFORE = ["that"];
 const ACCENT = "never";
 const AFTER = ["clocks", "out."];
-const SENTENCE = [...BEFORE, ACCENT, ...AFTER].join(" ");
+const SENTENCE = [...FIRST, ...BEFORE, ACCENT, ...AFTER].join(" ");
 
 function Word({ word }: { word: string }) {
   return (
@@ -49,7 +51,15 @@ export default function HeroTitle() {
 
   return (
     <h1 id="hero-title" className="display ht" ref={ref} aria-label={SENTENCE}>
-      <span aria-hidden="true">
+      <span className="ht__line" aria-hidden="true">
+        {FIRST.map((w, i) => (
+          <span key={w}>
+            <Word word={w} />
+            {i < FIRST.length - 1 ? " " : ""}
+          </span>
+        ))}
+      </span>
+      <span className="ht__line ht__line--offset" aria-hidden="true">
         {BEFORE.map((w) => (
           <span key={w}>
             <Word word={w} />{" "}

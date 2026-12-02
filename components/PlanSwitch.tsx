@@ -11,7 +11,7 @@ import { ChatTime, askChat } from "@/components/ChatTime";
 type Plan = (typeof PLANS)[number];
 type Line = { who: string; text: string; at?: number; mine?: boolean };
 
-const SPEAKER: Record<string, string> = { people: "Arcaven team", ai: "AI agent", hybrid: "AI agent" };
+const SPEAKER: Record<string, string> = { people: "Arcaven Solutions team", ai: "AI agent", hybrid: "AI agent" };
 const PROMPT: Record<string, string> = {
   people: "Can I swap to a medium?",
   ai: "Where's my order?",
@@ -99,7 +99,7 @@ function LiveChat({ plan }: { plan: Plan }) {
     setLive((l) => [...l, { who: SPEAKER[plan.id], text: reply, at: Date.now() }]);
     if (team) {
       await new Promise((r) => setTimeout(r, 900));
-      setLive((l) => [...l, { who: "Arcaven team", text: team, at: Date.now() }]);
+      setLive((l) => [...l, { who: "Arcaven Solutions team", text: team, at: Date.now() }]);
     }
     setBusy(false);
   }

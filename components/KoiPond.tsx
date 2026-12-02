@@ -5,7 +5,7 @@ import { QUALITY_EVENT, isLite } from "@/components/Quality";
 
 /* ASCII Koi (github.com/pursurer/ascii-koi, MIT), recoloured in Arcaven's
    navy and blues, as one faint pond fixed behind the whole site. It fades
-   under the hero headline, pauses while the tab is hidden, and holds still
+   under the hero text, pauses while the tab is hidden, and holds still
    for anyone who prefers reduced motion. The footer's KoiReward stirs and
    feeds it through window events. Text only, no images. */
 
@@ -112,7 +112,7 @@ export default function KoiPond() {
           palette: () => PALETTE,
           koi: koiColours,
           /* The canvas fills the viewport, so viewport coordinates are canvas coordinates. */
-          dim: () => document.getElementById("hero-title")?.getBoundingClientRect() ?? null,
+          dim: () => document.querySelector(".hero__text")?.getBoundingClientRect() ?? null,
         });
         fit();
         sync();

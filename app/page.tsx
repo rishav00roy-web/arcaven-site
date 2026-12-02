@@ -1,4 +1,5 @@
 import ContactForm from "@/components/ContactForm";
+import HeroSlides from "@/components/HeroSlides";
 import HeroTitle from "@/components/HeroTitle";
 import CoverageClock from "@/components/CoverageClock";
 import DayFigure from "@/components/DayFigure";
@@ -24,8 +25,6 @@ const schema = [
     name: COMPANY.name,
     description: SEO.description,
     email: COMPANY.email,
-    telephone: COMPANY.phone,
-    founder: { "@type": "Person", name: COMPANY.founder },
     areaServed: ["US", "GB", "CA", "AU", "NZ", "IE"],
   },
   {
@@ -42,29 +41,26 @@ const schema = [
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="panel hero__grid">
-          <HeroTitle />
-          <div className="hero__side">
-            <p className="lede">AI agents for the 3 AM questions. A real team for everything else.</p>
-            <div className="actions">
-              <a className="button" href={BOOK_CALL_HREF}>
-                Book a 15-min call
-              </a>
-              <a className="link" href="#services">
-                Explore services
-              </a>
-            </div>
-          </div>
-          <div className="hero__desk">
-            <CoverageClock />
+        {/* No panel here: the koi pond is the hero's picture, the type sits on the water. */}
+        <div className="wrap">
+          <div className="hero__text">
+            <HeroTitle />
+            <HeroSlides />
           </div>
         </div>
       </section>
 
-      <section className="section" id="services" aria-labelledby="services-title">
+      <section
+        className="section"
+        id="services"
+        aria-labelledby="services-title"
+      >
         <div className="panel">
           <h2 id="services-title" className="title title--wide reveal">
             What&apos;s taking up your day?
@@ -78,20 +74,26 @@ export default function Home() {
           <h2 id="plans-title" className="title title--wide reveal">
             People, AI, or both?
           </h2>
-          <p className="sub reveal">Same message, three ways to answer it. Tap to compare.</p>
+          <p className="sub reveal">
+            Same message, three ways to answer it. Tap to compare.
+          </p>
           <PlanSwitch />
         </div>
       </section>
 
-      <section className="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <section
+        className="section pricing"
+        id="pricing"
+        aria-labelledby="pricing-title"
+      >
         <div className="panel pricing__grid">
           <div className="pricing__copy">
             <h2 id="pricing-title" className="title reveal">
               One flat monthly price. No surprises.
             </h2>
             <p className="muted">
-              Choose who answers, slide to your ticket volume, and see roughly what it costs. Your exact quote
-              comes after a 15-minute call.
+              Choose who answers, slide to your ticket volume, and see roughly
+              what it costs. Your exact quote comes after a 15-minute call.
             </p>
             <ul className="pricing__points">
               <li>No setup fee</li>
@@ -104,39 +106,50 @@ export default function Home() {
       </section>
 
       <section className="section" id="day" aria-labelledby="day-title">
-        <div className="panel split">
-          <div className="split__aside">
-            <h2 id="day-title" className="title">
-              A day on your inbox
-            </h2>
-            <p className="muted">We follow the sun, so your customers don&apos;t wait for it.</p>
-            <p className="markets">Customers in {MARKETS.slice(0, -1).join(", ")} and {MARKETS.at(-1)}.</p>
-            <DayFigure />
+        <div className="panel">
+          <div className="day__clock">
+            <CoverageClock />
           </div>
-          <ol className="day">
-            {DAY.map((d) => (
-              <li key={d.time + d.city} className="reveal">
-                <span className="day__time">{d.time}</span>
-                <span className="day__city">{d.city}</span>
-                <p>{d.text}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="split">
+            <div className="split__aside">
+              <h2 id="day-title" className="title">
+                A day on your inbox
+              </h2>
+              <p className="muted">
+                We follow the sun, so your customers don&apos;t wait for it.
+              </p>
+              <p className="markets">
+                Customers in {MARKETS.slice(0, -1).join(", ")} and{" "}
+                {MARKETS.at(-1)}.
+              </p>
+              <DayFigure />
+            </div>
+            <ol className="day">
+              {DAY.map((d) => (
+                <li key={d.time + d.city} className="reveal">
+                  <span className="day__time">{d.time}</span>
+                  <span className="day__city">{d.city}</span>
+                  <p>{d.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       <section className="section" id="about" aria-labelledby="about-title">
         <div className="panel founder">
           <h2 id="about-title" className="display display--md reveal">
-            Run by someone who handled disputes at Citi.
+            Run by people who handled disputes at Citi.
           </h2>
           <details className="founder__more">
             <summary>Read the story</summary>
             <p>
-              {COMPANY.founder} was a Team Leader and Transition Coach at JPMorgan Chase and a Billing Dispute
-              Specialist at Citi, with 6+ years of Tier-1 US and UK operations across banking, telecom (Three UK)
-              and US Healthcare IT. Arcaven brings that Fortune 500 discipline to growing e-commerce brands, minus
-              the call-centre feel.
+              Our operations leadership comes from team leadership at JPMorgan
+              Chase and billing disputes at Citi, with years of Tier-1 US and UK
+              operations across banking, telecom (Three UK) and US Healthcare
+              IT. Arcaven Solutions brings that discipline to growing e-commerce
+              brands, minus the call-centre feel.
             </p>
           </details>
           <p className="trust">
@@ -172,7 +185,7 @@ export default function Home() {
               Fair questions
             </h2>
             <a className="link" href={BOOK_CALL_HREF}>
-              Ask Alim on a 15-min call
+              Ask us on a 15-min call
             </a>
           </div>
           <div className="faq">
@@ -186,7 +199,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section contact" id="contact" aria-labelledby="contact-title">
+      <section
+        className="section contact"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
         <div className="panel contact__grid">
           <div>
             <h2 id="contact-title" className="display display--md">
@@ -194,7 +211,7 @@ export default function Home() {
             </h2>
             <p className="contact__sub">{CONTACT.sub}</p>
             <a className="link" href={BOOK_CALL_HREF}>
-              Or book a 15-min call with {COMPANY.founder}
+              Or book a 15-min call
             </a>
           </div>
           <ContactForm />
