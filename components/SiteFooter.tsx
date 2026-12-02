@@ -11,13 +11,10 @@ export default function SiteFooter() {
           <p className="label">Contact</p>
           <ul>
             <li>
-              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              <a href={`mailto:${COMPANY.email}`}>{COMPANY.desk}</a>
             </li>
             <li>
               <a href={CONTACT_HREF}>Send us a message</a>
-            </li>
-            <li>
-              Existing clients: <a href={`mailto:${COMPANY.desk}`}>{COMPANY.desk}</a>
             </li>
           </ul>
         </div>

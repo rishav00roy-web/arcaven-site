@@ -25,7 +25,7 @@ const schema = [
     "@type": "ProfessionalService",
     name: COMPANY.name,
     description: SEO.description,
-    email: COMPANY.email,
+    email: COMPANY.desk,
     areaServed: ["US", "GB", "CA", "AU", "NZ", "IE"],
   },
   {

@@ -16,7 +16,7 @@ export default function CopyEmail() {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(COMPANY.email);
+      await navigator.clipboard.writeText(COMPANY.desk);
       setCopied(true);
     } catch {
       window.location.href = `mailto:${COMPANY.email}`;
@@ -25,7 +25,7 @@ export default function CopyEmail() {
 
   return (
     <button type="button" className="copy-email" onClick={copy}>
-      {COMPANY.email}
+      {COMPANY.desk}
       <span className="copy-email__hint">{copied ? "Copied" : "Copy"}</span>
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied" : ""}
