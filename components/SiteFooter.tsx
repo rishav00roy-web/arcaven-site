@@ -16,6 +16,9 @@ export default function SiteFooter() {
             <li>
               <a href={CONTACT_HREF}>Send us a message</a>
             </li>
+            <li>
+              Existing clients: <a href={`mailto:${COMPANY.desk}`}>{COMPANY.desk}</a>
+            </li>
           </ul>
         </div>
         <div>

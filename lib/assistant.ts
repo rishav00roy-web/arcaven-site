@@ -31,7 +31,7 @@ How it starts:
 ${steps}
 FAQ:
 ${faq}
-Contact: ${COMPANY.email}. Replies within 2 business hours.`;
+Contact: ${COMPANY.email} for new enquiries; existing clients can reach support at ${COMPANY.desk}. Replies within 2 business hours.`;
 
 /* The live demo in the "People, AI, or both?" section. The visitor can play
    a shopper at a sample store, or ask about Arcaven. Each plan answers in its
