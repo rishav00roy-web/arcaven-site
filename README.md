@@ -26,7 +26,7 @@ Single-page marketing site for **Arcaven Solutions**, a US & UK e-commerce custo
 11. FAQ (`components/Testimonials.tsx`)
 12. Contact form (`components/Contact.tsx`) and footer (`components/SiteFooter.tsx`)
 
-All copy and image URLs live in `lib/site.ts`. Every "Book a 15-Min Call" button is a `mailto:` link to hello@arcaven.solutions with the subject prefilled. The contact form has no backend: it opens the visitor's email app with the form contents.
+All copy and image URLs live in `lib/site.ts`. Every call to action leads to the contact form (`#contact`). The form has no backend: it opens the visitor's email app with the form contents.
 
 ## Getting started
 

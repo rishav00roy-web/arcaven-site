@@ -5,6 +5,8 @@
 export const COMPANY = {
   name: "Arcaven Solutions",
   email: "hello@arcaven.solutions",
+  /* Support for existing clients. */
+  desk: "desk@arcaven.solutions",
   region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
 
@@ -13,21 +15,11 @@ export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia"
 export const SEO = {
   title: "Arcaven Solutions | AI Agents and Human Customer Support for E-Commerce Brands",
   description:
-    "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. No lock-in, 30 days' notice. Book a 15-minute call.",
+    "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. No lock-in, 30 days' notice. Send us a message.",
 };
 
-/* Every "Book a 15-Min Call" button opens an email to the team. */
-function bookCallHref(extra?: string) {
-  const body =
-    "Hi Arcaven Solutions team,\n\nI'd like to book a 15-minute discovery call.\n\n" +
-    (extra ??
-      "Brand / website:\nDaily ticket volume:\nHelpdesk tools:\nPreferred times (with time zone):\n") +
-    "\nThanks,\n";
-  return `mailto:${COMPANY.email}?subject=${encodeURIComponent(
-    "Book a 15-Min Call with Arcaven Solutions",
-  )}&body=${encodeURIComponent(body)}`;
-}
-export const BOOK_CALL_HREF = bookCallHref();
+/* One path in: every call to action leads to the contact form. */
+export const CONTACT_HREF = "#contact";
 
 type Service = {
   id: string;
@@ -161,7 +153,7 @@ export const DAY = [
 ];
 
 export const STEPS = [
-  { step: "01", title: "Talk for 15 minutes", body: "Tell us your volume, your tools and what's slowing you down." },
+  { step: "01", title: "Send us a message", body: "Tell us your volume, your tools and what's slowing you down." },
   { step: "02", title: "We set you up", body: "We learn your voice, plug into your helpdesk and go live on your inbox." },
   { step: "03", title: "Keep what works", body: "A flat monthly retainer. People, AI or both. No lock-in, just 30 days' notice." },
 ];
@@ -169,7 +161,7 @@ export const STEPS = [
 export const FAQ = [
   {
     q: "How do we get started?",
-    a: "Book a free 15-minute call. We look at your volume and tools, then learn your brand voice, plug into your helpdesk and go live on your inbox.",
+    a: "Send us a message with a few details. We look at your volume and tools, then learn your brand voice, plug into your helpdesk and go live on your inbox.",
   },
   {
     q: "Will the AI agent sound like a bot?",
@@ -202,10 +194,10 @@ export const NAV = [
 
 export const CONTACT = {
   headline: "Tell us about your inbox.",
-  sub: "A few details about your store and we'll set up your 15-minute call. We reply within 2 business hours.",
+  sub: "A few details about your store and we'll reply within 2 business hours.",
   needs: ["People", "AI agents", "Both"],
   volumes: ["Under 500", "500–2,000", "2,000+"],
-  submit: "Request my 15-minute call",
+  submit: "Send message",
 };
 
 /* Pricing picker. PLACEHOLDER prices (USD per month) until the team sets real
@@ -226,5 +218,5 @@ export const PRICING = {
     "Busy every day, slammed on launch days.",
     "Big volume. We'll staff it like you're our only client.",
   ],
-  note: "Example prices. Your exact quote comes after the 15-minute call.",
+  note: "Example prices. Your exact quote comes after we hear about your store.",
 };
