@@ -20,6 +20,7 @@
   --hair-strong: rgb(15 27 51 / 0.55);
   --glass: rgb(245 249 252 / 0.5);
   --glass-solid: rgb(245 249 252 / 0.94);
+  --header-frost: rgb(232 241 248 / 0.72);
   --glass-edge: rgb(255 255 255 / 0.75);
   --glass-blur: blur(12px) saturate(180%) brightness(1.04);
   --glass-refract: url(#refract) blur(9px) saturate(180%) brightness(1.04);
@@ -257,8 +258,21 @@ p { text-wrap: pretty; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--glass-solid);
-  border-bottom: 1px solid var(--hair);
+  /* No bar: the header sits on the water. Scrolling down tucks it away;
+     scrolling up brings it back on a faint frost so it stays readable. */
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s, backdrop-filter 0.3s;
+}
+
+.header.is-scrolled {
+  background: var(--header-frost);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.header.is-hidden { transform: translateY(-100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .header { transition: none; }
 }
 
 .header__inner {
