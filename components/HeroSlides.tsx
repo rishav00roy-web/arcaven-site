@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BOOK_CALL_HREF } from "@/lib/site";
+import { BOOK_CALL_HREF } from "@/lib/site";import Icon from "@/components/Icon";
+
 
 /* The line under the hero headline: three short facts the visitor can step
    through with the dots or arrows. Nothing moves on its own. */
@@ -37,14 +38,10 @@ export default function HeroSlides() {
         </a>
         <div className="hero__arrows">
           <button type="button" aria-label="Previous fact" onClick={() => go(i - 1)}>
-            <svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true" focusable="false">
-              <path d="M19 6H2M6 1 1 6l5 5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            </svg>
+            <Icon name="arrow-left" size={22} />
           </button>
           <button type="button" aria-label="Next fact" onClick={() => go(i + 1)}>
-            <svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true" focusable="false">
-              <path d="M1 6h17M14 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            </svg>
+            <Icon name="arrow-right" size={22} />
           </button>
         </div>
       </div>
