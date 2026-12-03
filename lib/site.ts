@@ -14,9 +14,11 @@ export const COMPANY = {
 export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland"];
 
 export const SEO = {
-  title: "Arcaven Solutions | AI Agents and Human Customer Support for E-Commerce Brands",
+  /* The one address search engines should index; the vercel.app copies point here. */
+  url: "https://arcaven.solutions",
+  title: "Shopify Customer Support, AI and Human | Arcaven Solutions",
   description:
-    "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. No lock-in, 30 days' notice. Send us a message.",
+    "AI support agents and a real human team for Shopify and e-commerce brands selling to the US, UK, Canada and Australia. No lock-in, 30 days' notice.",
 };
 
 /* One path in: every call to action leads to the contact form. */

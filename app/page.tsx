@@ -23,7 +23,9 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${SEO.url}/#business`,
     name: COMPANY.name,
+    url: SEO.url,
     description: SEO.description,
     email: COMPANY.desk,
     areaServed: ["US", "GB", "CA", "AU", "NZ", "IE"],
