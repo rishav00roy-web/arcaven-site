@@ -11,6 +11,12 @@ export const COMPANY = {
   region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
 
+/* Two verses the company keeps close, set quietly in the footer. */
+export const SCRIPTURE = [
+  { text: "Do not despise these small beginnings.", ref: "Zechariah 4:10" },
+  { text: "I can do all things through Christ which strengtheneth me.", ref: "Philippians 4:13" },
+] as const;
+
 export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland"];
 
 export const SEO = {
