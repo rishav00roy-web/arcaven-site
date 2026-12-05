@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import ChatWidget from "@/components/ChatWidget";
 import KoiPond from "@/components/KoiPond";
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ChatWidget />
         <Quality />
         <LiquidGlass />
+        <Analytics />
       </body>
     </html>
   );
