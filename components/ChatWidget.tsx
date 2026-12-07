@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChatTime, askChat } from "@/components/ChatTime";
 import { CONTACT_HREF } from "@/lib/site";
+import Icon from "@/components/Icon";
 
 /* The site's AI chat: a glass button in the corner that opens a small panel.
    Answers come from /api/chat (Groq, server-side). A person is always one
@@ -217,9 +218,7 @@ export default function ChatWidget() {
             <strong>Got a question?</strong> Ask our AI agent. It answers in seconds.
           </button>
           <button type="button" className="ai-tip__close" aria-label="Dismiss" onClick={dismissTip}>
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
-              <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
+            <Icon name="x" size={16} />
           </button>
         </aside>
       )}

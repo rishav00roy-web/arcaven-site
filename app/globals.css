@@ -1988,6 +1988,29 @@ p { text-wrap: pretty; }
 
 .nowrap { white-space: nowrap; }
 
+/* Kubai line icons (components/Icon.tsx). Each plays its own short motion
+   when the control around it is hovered or focused, then springs home:
+   the menu's bars part, a cross turns, an arrow nudges its way, the AI
+   agent blinks. Parts move in the icon's 24-unit grid. */
+.icon { flex: none; overflow: visible; }
+.icon path { transform-box: view-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, a):is(:hover, :focus-visible) .icon--menu .icon__l0 { animation: icon-up 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--menu .icon__l2 { animation: icon-down 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--x .icon__x { transform-origin: 12px 12px; animation: icon-turn 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--arrow-left .icon__arrow { animation: icon-left 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--arrow-right .icon__arrow { animation: icon-right 0.42s ease; }
+  :is(button, a):is(:hover, :focus-visible) .icon--bot-message-square .icon__eyes { transform-origin: 12px 13.5px; animation: icon-blink 0.42s ease; }
+}
+
+@keyframes icon-up { 45% { transform: translateY(-1.2px); } 75% { transform: translateY(0.2px); } }
+@keyframes icon-down { 45% { transform: translateY(1.2px); } 75% { transform: translateY(-0.2px); } }
+@keyframes icon-turn { to { transform: rotate(90deg); } }
+@keyframes icon-left { 45% { transform: translateX(-1.6px); } 75% { transform: translateX(0.3px); } }
+@keyframes icon-right { 45% { transform: translateX(1.6px); } 75% { transform: translateX(-0.3px); } }
+@keyframes icon-blink { 30%, 70% { transform: scaleY(0.1); } }
+
 /* Internal lead list (/leads): locked, unlisted, one panel. */
 .leads { padding-block: clamp(2rem, 6vw, 5rem); }
 .leads__lock { max-width: 32rem; }
