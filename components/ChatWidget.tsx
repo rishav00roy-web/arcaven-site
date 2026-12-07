@@ -95,11 +95,14 @@ export default function ChatWidget() {
   useEffect(() => {
     if (!tip) return;
     const timer = window.setTimeout(() => setTip(false), 12000);
-    const form = document.getElementById("contact");
-    const io = form
-      ? new IntersectionObserver(([e]) => e.isIntersecting && setTip(false), { rootMargin: "0px 0px -30% 0px" })
-      : null;
-    if (form && io) io.observe(form);
+    /* The note sits bottom-right, where these sections keep their buttons. */
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setTip(false), {
+      rootMargin: "0px 0px -30% 0px",
+    });
+    for (const id of ["plans", "pricing", "contact"]) {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    }
     return () => {
       window.clearTimeout(timer);
       io?.disconnect();
