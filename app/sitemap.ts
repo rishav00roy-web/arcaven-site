@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SEO } from "@/lib/site";
+import { LEGAL, SEO } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SEO.url }];
+  return [{ url: SEO.url }, ...LEGAL.map((l) => ({ url: `${SEO.url}${l.href}` }))];
 }

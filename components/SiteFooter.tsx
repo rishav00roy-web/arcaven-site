@@ -1,5 +1,5 @@
 import KoiReward from "@/components/KoiReward";
-import { COMPANY, CONTACT_HREF, NAV, SCRIPTURE } from "@/lib/site";
+import { COMPANY, CONTACT_HREF, LEGAL, NAV, SCRIPTURE } from "@/lib/site";
 
 /* Links over a clear window onto the koi pond, with the wordmark set large. */
 export default function SiteFooter() {
@@ -32,6 +32,16 @@ export default function SiteFooter() {
           <p className="label">On this page</p>
           <ul>
             {NAV.map((n) => (
+              <li key={n.href}>
+                <a href={n.href}>{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="label">Legal</p>
+          <ul>
+            {LEGAL.map((n) => (
               <li key={n.href}>
                 <a href={n.href}>{n.label}</a>
               </li>

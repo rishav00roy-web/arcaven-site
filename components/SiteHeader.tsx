@@ -8,7 +8,7 @@ export default function SiteHeader() {
     <header className="header">
       <HeaderScroll />
       <div className="wrap header__inner">
-        <a className="wordmark" href="#top" aria-label={`${COMPANY.name}, back to top`}>
+        <a className="wordmark" href="/#top" aria-label={`${COMPANY.name}, back to top`}>
           Arcaven Solutions<span className="wordmark__dot">.</span>
         </a>
         <a className="header__cta" href={CONTACT_HREF}>

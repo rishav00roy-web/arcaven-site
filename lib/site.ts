@@ -28,7 +28,7 @@ export const SEO = {
 };
 
 /* One path in: every call to action leads to the contact form. */
-export const CONTACT_HREF = "#contact";
+export const CONTACT_HREF = "/#contact";
 
 type Service = {
   id: string;
@@ -192,13 +192,19 @@ export const FAQ = [
 
 export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"];
 
+export const LEGAL = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Data Security & GDPR", href: "/security" },
+];
+
 export const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Plans", href: "#plans" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "How it works", href: "#how" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Plans", href: "/#plans" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "How it works", href: "/#how" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const CONTACT = {
