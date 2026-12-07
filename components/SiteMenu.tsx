@@ -17,22 +17,22 @@ type Item = { label: string; href: string };
 const COLUMNS: { title: string; items: Item[] }[] = [
   {
     title: "Services",
-    items: SERVICES.map((s) => ({ label: s.name, href: "#services" })),
+    items: SERVICES.map((s) => ({ label: s.name, href: "/#services" })),
   },
   {
     title: "Plans",
     items: [
-      ...PLANS.map((p) => ({ label: p.name, href: "#plans" })),
-      { label: "Pricing", href: "#pricing" },
+      ...PLANS.map((p) => ({ label: p.name, href: "/#plans" })),
+      { label: "Pricing", href: "/#pricing" },
     ],
   },
   {
     title: "Company",
     items: [
-      { label: "How it works", href: "#how" },
-      { label: "A day on your inbox", href: "#day" },
-      { label: "Who we are", href: "#about" },
-      { label: "FAQ", href: "#faq" },
+      { label: "How it works", href: "/#how" },
+      { label: "A day on your inbox", href: "/#day" },
+      { label: "Who we are", href: "/#about" },
+      { label: "FAQ", href: "/#faq" },
     ],
   },
   {
@@ -159,9 +159,10 @@ export default function SiteMenu() {
   }
 
   function go(e: React.MouseEvent, href: string) {
-    if (!href.startsWith("#")) return;
+    /* On the home page, close the menu and then glide; elsewhere the link opens the home page. */
+    if (!href.startsWith("/#") || window.location.pathname !== "/") return;
     e.preventDefault();
-    after.current = href;
+    after.current = href.slice(1);
     setOpen(false);
   }
 

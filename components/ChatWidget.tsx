@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChatTime, askChat } from "@/components/ChatTime";
+import { CONTACT_HREF } from "@/lib/site";
 
 /* The site's AI chat: a glass button in the corner that opens a small panel.
    Answers come from /api/chat (Groq, server-side). A person is always one
@@ -198,7 +199,7 @@ export default function ChatWidget() {
 
           <p className="chatbox__human">
             Rather talk to a person?{" "}
-            <a href="#contact" onClick={close}>
+            <a href={CONTACT_HREF} onClick={close}>
               Send us a message
             </a>
             .
