@@ -15,6 +15,7 @@ import {
   FAQ,
   MARKETS,
   SEO,
+  SOCIAL,
   STEPS,
   TRUST,
 } from "@/lib/site";
@@ -39,6 +40,7 @@ const schema = [
     description: SEO.description,
     email: COMPANY.desk,
     areaServed: ["US", "GB", "CA", "AU", "NZ", "IE"],
+    sameAs: SOCIAL.map((s) => s.href),
   },
   {
     "@context": "https://schema.org",

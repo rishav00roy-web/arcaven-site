@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
-import { COMPANY, CONTACT_HREF, PLANS, SERVICES } from "@/lib/site";
+import { COMPANY, CONTACT_HREF, PLANS, SERVICES, SOCIAL } from "@/lib/site";
 import { lockScroll, scrollToHash } from "@/components/Motion";
 import Icon from "@/components/Icon";
 
@@ -41,6 +41,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
     items: [
       { label: "Send us a message", href: CONTACT_HREF },
       { label: "Email us", href: `mailto:${COMPANY.email}` },
+      ...SOCIAL.map((s) => ({ label: s.label, href: s.href })),
     ],
   },
 ];
@@ -229,6 +230,7 @@ export default function SiteMenu() {
                             <a
                               className="smenu__link"
                               href={i.href}
+                              {...(i.href.startsWith("http") ? { target: "_blank", rel: "me noopener noreferrer" } : {})}
                               onClick={(e) => go(e, i.href)}
                             >
                               <span>{i.label}</span>

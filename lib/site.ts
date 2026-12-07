@@ -11,6 +11,12 @@ export const COMPANY = {
   region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
 
+/* The company's own social profiles: footer, menu and the schema's sameAs. */
+export const SOCIAL = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/arcaven-solutions/" },
+  { label: "X (Twitter)", href: "https://x.com/ArcavenSolution" },
+] as const;
+
 /* Two verses the company keeps close, set quietly in the footer. */
 export const SCRIPTURE = [
   { text: "Do not despise these small beginnings.", ref: "Zechariah 4:10" },
