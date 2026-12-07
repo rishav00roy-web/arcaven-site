@@ -56,7 +56,12 @@ function modeOf(body: unknown): DemoMode | null {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  /* Vercel overwrites x-real-ip with the caller's real address; x-forwarded-for's
+     first entry can be typed by the caller, so it is never trusted on its own. */
+  const ip =
+    request.headers.get("x-real-ip") ??
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
   if (limited(ip)) {
     return say("You've sent a lot of messages in a short time. Please try again in a minute, or reach the team with the buttons below.", 429, true);
   }

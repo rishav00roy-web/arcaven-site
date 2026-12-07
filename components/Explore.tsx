@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { scrollToElement } from "@/components/Motion";
-import { PROBLEMS, SERVICES } from "@/lib/site";
+import { CONTACT_HREF, PROBLEMS, SERVICES } from "@/lib/site";
 
 /* "Pick your problem" prompts, then the seven services as rows that open.
    A prompt opens the service that fixes it and scrolls it into view. */
@@ -61,7 +61,7 @@ export default function Explore() {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
-                <a className="link" href="#contact">
+                <a className="link" href={CONTACT_HREF}>
                   Talk to us about {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
                 </a>
               </div>
