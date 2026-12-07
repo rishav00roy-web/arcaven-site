@@ -36,6 +36,13 @@ export default function Security() {
         <li>When an agent leaves your account or the service ends, you remove their access; we confirm it in writing.</li>
       </ul>
 
+      <h2>Agent devices</h2>
+      <ul>
+        <li>No screenshot or screen-recording tools are installed on agent machines.</li>
+        <li>Agent machines are protected against keyloggers and other spyware.</li>
+        <li>Agents connect only over secured Wi-Fi networks, never public or open Wi-Fi.</li>
+      </ul>
+
       <h2>People</h2>
       <ul>
         <li>Every agent is vetted and dedicated to your queues, not shared across clients.</li>
