@@ -5,9 +5,10 @@ import CoverageClock from "@/components/CoverageClock";
 import DayFigure from "@/components/DayFigure";
 import Explore from "@/components/Explore";
 import PlanSwitch from "@/components/PlanSwitch";
+import KeepHyphens from "@/components/KeepHyphens";
 import PricePicker from "@/components/PricePicker";
 import {
-  BOOK_CALL_HREF,
+  CONTACT_HREF,
   COMPANY,
   CONTACT,
   DAY,
@@ -19,12 +20,24 @@ import {
 } from "@/lib/site";
 
 const schema = [
+  /* Lets Google show "Arcaven Solutions" as the site name instead of the bare domain. */
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SEO.url}/#website`,
+    name: COMPANY.name,
+    url: SEO.url,
+    publisher: { "@id": `${SEO.url}/#business` },
+  },
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${SEO.url}/#business`,
     name: COMPANY.name,
+    url: SEO.url,
+    logo: `${SEO.url}/icon.png`,
     description: SEO.description,
-    email: COMPANY.email,
+    email: COMPANY.desk,
     areaServed: ["US", "GB", "CA", "AU", "NZ", "IE"],
   },
   {
@@ -93,10 +106,10 @@ export default function Home() {
             </h2>
             <p className="muted">
               Choose who answers, slide to your ticket volume, and see roughly
-              what it costs. Your exact quote comes after a 15-minute call.
+              what it costs. Your exact quote comes after we hear about your store.
             </p>
             <ul className="pricing__points">
-              <li>No setup fee</li>
+              <li>AI setup from $199, one time</li>
               <li>No lock-in, 30 days&apos; notice</li>
               <li>Change plans anytime</li>
             </ul>
@@ -171,7 +184,9 @@ export default function Home() {
               <li key={s.step}>
                 <span className="steps__num">{s.step}</span>
                 <h3>{s.title}</h3>
-                <p>{s.body}</p>
+                <p>
+                  <KeepHyphens text={s.body} />
+                </p>
               </li>
             ))}
           </ol>
@@ -184,8 +199,8 @@ export default function Home() {
             <h2 id="faq-title" className="title">
               Fair questions
             </h2>
-            <a className="link" href={BOOK_CALL_HREF}>
-              Ask us on a 15-min call
+            <a className="link" href={CONTACT_HREF}>
+              Ask us anything else
             </a>
           </div>
           <div className="faq">
@@ -210,9 +225,6 @@ export default function Home() {
               {CONTACT.headline}
             </h2>
             <p className="contact__sub">{CONTACT.sub}</p>
-            <a className="link" href={BOOK_CALL_HREF}>
-              Or book a 15-min call
-            </a>
           </div>
           <ContactForm />
         </div>

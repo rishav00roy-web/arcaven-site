@@ -4,30 +4,31 @@
 
 export const COMPANY = {
   name: "Arcaven Solutions",
-  email: "alimmavani@gmail.com",
+  /* Where every email link and the contact form send (the To field). */
+  email: "hello@arcaven.solutions",
+  /* The only address shown on the site; an alias of the same inbox. */
+  desk: "desk@arcaven.solutions",
   region: "Serving English-speaking e-commerce brands worldwide",
 } as const;
+
+/* Two verses the company keeps close, set quietly in the footer. */
+export const SCRIPTURE = [
+  { text: "Do not despise these small beginnings.", ref: "Zechariah 4:10" },
+  { text: "I can do all things through Christ which strengtheneth me.", ref: "Philippians 4:13" },
+] as const;
 
 export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland"];
 
 export const SEO = {
-  title: "Arcaven Solutions | AI Agents and Human Customer Support for E-Commerce Brands",
+  /* The one address search engines should index; the vercel.app copies point here. */
+  url: "https://arcaven.solutions",
+  title: "Shopify Customer Support, AI and Human | Arcaven Solutions",
   description:
-    "AI support agents plus a dedicated human team for Shopify and e-commerce brands selling to the US, UK, Canada, Australia and beyond. Led by ex-JPMorgan & Citi ops specialists. No lock-in, 30 days' notice. Book a 15-minute call.",
+    "AI support agents and a real human team for Shopify and e-commerce brands selling to the US, UK, Canada and Australia. No lock-in, 30 days' notice.",
 };
 
-/* Every "Book a 15-Min Call" button opens an email to the team. */
-function bookCallHref(extra?: string) {
-  const body =
-    "Hi Arcaven Solutions team,\n\nI'd like to book a 15-minute discovery call.\n\n" +
-    (extra ??
-      "Brand / website:\nDaily ticket volume:\nHelpdesk tools:\nPreferred times (with time zone):\n") +
-    "\nThanks,\n";
-  return `mailto:${COMPANY.email}?subject=${encodeURIComponent(
-    "Book a 15-Min Call with Arcaven Solutions",
-  )}&body=${encodeURIComponent(body)}`;
-}
-export const BOOK_CALL_HREF = bookCallHref();
+/* One path in: every call to action leads to the contact form. */
+export const CONTACT_HREF = "/#contact";
 
 type Service = {
   id: string;
@@ -132,7 +133,7 @@ export const PLANS: Plan[] = [
     line: "An agent answers instantly, around the clock.",
     bestFor: "Stores with lots of repeat questions.",
     flow: [
-      { who: "Customer", text: "Where's my order? It's 2 AM here." },
+      { who: "Customer", text: "Where's my order? It's the middle of the night here." },
       { who: "AI agent", text: "It's out for delivery and should arrive by 5 PM today." },
       { who: "Your brand", text: "Answered in seconds, while you slept." },
     ],
@@ -161,7 +162,7 @@ export const DAY = [
 ];
 
 export const STEPS = [
-  { step: "01", title: "Talk for 15 minutes", body: "Tell us your volume, your tools and what's slowing you down." },
+  { step: "01", title: "Send us a message", body: "Tell us your volume, your tools and what's slowing you down." },
   { step: "02", title: "We set you up", body: "We learn your voice, plug into your helpdesk and go live on your inbox." },
   { step: "03", title: "Keep what works", body: "A flat monthly retainer. People, AI or both. No lock-in, just 30 days' notice." },
 ];
@@ -169,7 +170,7 @@ export const STEPS = [
 export const FAQ = [
   {
     q: "How do we get started?",
-    a: "Book a free 15-minute call. We look at your volume and tools, then learn your brand voice, plug into your helpdesk and go live on your inbox.",
+    a: "Send us a message with a few details. We look at your volume and tools, then learn your brand voice, plug into your helpdesk and go live on your inbox.",
   },
   {
     q: "Will the AI agent sound like a bot?",
@@ -191,32 +192,40 @@ export const FAQ = [
 
 export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"];
 
+export const LEGAL = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Data Security & GDPR", href: "/security" },
+];
+
 export const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Plans", href: "#plans" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "How it works", href: "#how" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Plans", href: "/#plans" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "How it works", href: "/#how" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const CONTACT = {
   headline: "Tell us about your inbox.",
-  sub: "A few details about your store and we'll set up your 15-minute call. We reply within 2 business hours.",
+  sub: "A few details about your store and we'll reply within 2 business hours.",
   needs: ["People", "AI agents", "Both"],
   volumes: ["Under 500", "500–2,000", "2,000+"],
-  submit: "Request my 15-minute call",
+  submit: "Send message",
 };
 
-/* Pricing picker. PLACEHOLDER prices (USD per month) until the team sets real
-   ones: change the numbers here and nothing else needs to move. */
+/* Pricing picker, USD per month. AI agent prices follow the December 2026 AI
+   rate card (Starter $249 covers up to 1,000 conversations, so the first two
+   steps match). People and Both are still placeholders. Change the numbers
+   here and nothing else needs to move. */
 export type PlanKey = "people" | "ai" | "both";
 
 export const PRICING = {
   volumes: ["300", "1k", "2.5k", "5k", "10k+"],
   plans: [
     { key: "people" as PlanKey, label: "People", line: "A dedicated team on every message.", prices: [499, 899, 1499, 2499, 3999] },
-    { key: "ai" as PlanKey, label: "AI agents", line: "An agent answering 24/7, set up and tuned by us.", prices: [149, 249, 399, 699, 999] },
+    { key: "ai" as PlanKey, label: "AI agents", line: "An agent answering 24/7, set up and tuned by us.", prices: [249, 249, 449, 799, 1299] },
     { key: "both" as PlanKey, label: "Both", line: "The agent answers first, the team takes the rest.", prices: [399, 699, 1099, 1799, 2799] },
   ],
   captions: [
@@ -226,5 +235,5 @@ export const PRICING = {
     "Busy every day, slammed on launch days.",
     "Big volume. We'll staff it like you're our only client.",
   ],
-  note: "Example prices. Your exact quote comes after the 15-minute call.",
+  note: "AI prices as listed, above 10k by quote. People and Both prices are examples for now.",
 };

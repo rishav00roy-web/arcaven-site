@@ -56,7 +56,12 @@ function modeOf(body: unknown): DemoMode | null {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  /* Vercel overwrites x-real-ip with the caller's real address; x-forwarded-for's
+     first entry can be typed by the caller, so it is never trusted on its own. */
+  const ip =
+    request.headers.get("x-real-ip") ??
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
   if (limited(ip)) {
     return say("You've sent a lot of messages in a short time. Please try again in a minute, or reach the team with the buttons below.", 429, true);
   }
@@ -69,13 +74,13 @@ export async function POST(request: Request) {
     mode = modeOf(body);
   } catch {}
   if (msgs === "long") {
-    return say("We've covered a lot here. For anything more, the team can pick it up: send your details with the form on this page or book a 15-minute call below.", 200, true);
+    return say("We've covered a lot here. For anything more, the team can pick it up: send a message with the form on this page.", 200, true);
   }
   if (!msgs) return say("Sorry, I didn't catch that. Could you type your question again?", 400);
 
   const key = process.env.GROQ_API_KEY;
   if (!key) {
-    return say("The chat isn't switched on yet. The team can answer you directly: send your details with the form on this page or book a 15-minute call below.", 503, true);
+    return say("The chat isn't switched on yet. The team can answer you directly: send a message with the form on this page.", 503, true);
   }
 
   for (const model of MODELS) {
@@ -114,7 +119,7 @@ export async function POST(request: Request) {
       break;
     }
   }
-  return say("I couldn't answer just now. The team can help directly: send your details with the form on this page or book a 15-minute call below.", 502, true);
+  return say("I couldn't answer just now. The team can help directly: send a message with the form on this page.", 502, true);
 }
 
 /* Health check: says whether the key is set, never the key itself. */

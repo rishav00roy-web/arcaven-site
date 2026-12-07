@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BOOK_CALL_HREF } from "@/lib/site";
-import { ChatTime, askChat } from "@/components/ChatTime";import Icon from "@/components/Icon";
-
+import { ChatTime, askChat } from "@/components/ChatTime";
+import { CONTACT_HREF } from "@/lib/site";
+import Icon from "@/components/Icon";
 
 /* The site's AI chat: a glass button in the corner that opens a small panel.
    Answers come from /api/chat (Groq, server-side). A person is always one
-   tap away: the contact form and a 15-minute call sit under every chat. Once
+   tap away: the contact form sits under every chat. Once
    per visitor, a small note beside the button invites them to try it. */
 
 type Msg = { role: "user" | "assistant"; content: string; at: number; greeting?: boolean };
@@ -29,9 +29,30 @@ function rememberTip() {
   } catch {}
 }
 
-/* The AI agent: a bot in a speech bubble. Its eyes blink on hover. */
-function AiIcon() {
-  return <Icon name="bot-message-square" size={22} className="ai-icon" />;
+/* The koi in a speech bubble: navy line work with one accent stroke, drawn
+   in code (no image file) so it stays crisp from 20px up. */
+function AiIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg
+      className="ai-icon"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M15.6 19.5A9 9 0 1 1 18.2 17.6L20.4 21.2Z" />
+      <path d="M15.3 3.3C13.1 4.9 12.8 8.7 14.7 10.9C16.9 10.4 18.8 9.2 19.8 7.4" />
+      <circle cx="16.7" cy="6.8" r="0.7" fill="currentColor" stroke="none" />
+      <path d="M13.4 10.7C10.4 12.1 9.6 15.5 11.4 17.3C12.4 18.3 13.9 18.1 14.5 17.1C14.6 15.4 15.6 14.2 17.4 13.6" />
+      <path className="ai-icon__accent" d="M8.8 6.4C6.6 8.2 5.9 12.2 7.7 15.6" />
+    </svg>
+  );
 }
 
 export default function ChatWidget() {
@@ -75,11 +96,14 @@ export default function ChatWidget() {
   useEffect(() => {
     if (!tip) return;
     const timer = window.setTimeout(() => setTip(false), 12000);
-    const form = document.getElementById("contact");
-    const io = form
-      ? new IntersectionObserver(([e]) => e.isIntersecting && setTip(false), { rootMargin: "0px 0px -30% 0px" })
-      : null;
-    if (form && io) io.observe(form);
+    /* The note sits bottom-right, where these sections keep their buttons. */
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setTip(false), {
+      rootMargin: "0px 0px -30% 0px",
+    });
+    for (const id of ["plans", "pricing", "contact"]) {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    }
     return () => {
       window.clearTimeout(timer);
       io?.disconnect();
@@ -120,7 +144,10 @@ export default function ChatWidget() {
       {open && (
         <section className="chatbox" role="dialog" aria-label="Ask Arcaven Solutions" data-lenis-prevent>
           <header className="chatbox__head">
-            <p className="chatbox__title">Ask Arcaven Solutions</p>
+            <p className="chatbox__title">
+              <AiIcon size={26} />
+              Ask Arcaven Solutions
+            </p>
             <button type="button" className="chatbox__close" onClick={close}>
               Close
             </button>
@@ -176,12 +203,12 @@ export default function ChatWidget() {
 
           <p className="chatbox__human">
             Rather talk to a person?{" "}
-            <a href="#contact" onClick={close}>
-              Send us your details
-            </a>{" "}
-            or <a href={BOOK_CALL_HREF}>book a 15-min call</a>.
+            <a href={CONTACT_HREF} onClick={close}>
+              Send us a message
+            </a>
+            .
           </p>
-          <p className="chatbox__note">AI answers can be wrong. Prices are examples until your call.</p>
+          <p className="chatbox__note">AI answers can be wrong. Prices are examples until we hear about your store.</p>
         </section>
       )}
 

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import ChatWidget from "@/components/ChatWidget";
 import KoiPond from "@/components/KoiPond";
@@ -35,11 +36,14 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SEO.url),
+  alternates: { canonical: "/" },
   title: SEO.title,
   description: SEO.description,
-  openGraph: { type: "website", siteName: COMPANY.name, title: SEO.title, description: SEO.description },
+  openGraph: { type: "website", url: "/", siteName: COMPANY.name, title: SEO.title, description: SEO.description },
   twitter: { card: "summary", title: SEO.title, description: SEO.description },
   robots: { index: true, follow: true },
+  verification: { google: "fT7xkNo06DIGLrbfTFPccaKMOD_8etZS5FZSFI72aaM" },
 };
 
 export const viewport: Viewport = {
@@ -85,6 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ChatWidget />
         <Quality />
         <LiquidGlass />
+        <Analytics />
       </body>
     </html>
   );

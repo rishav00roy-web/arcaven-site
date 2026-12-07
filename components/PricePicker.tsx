@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { gsap } from "gsap";
-import { PRICING, type PlanKey } from "@/lib/site";
+import { CONTACT_HREF, PRICING, type PlanKey } from "@/lib/site";
+import KeepHyphens from "@/components/KeepHyphens";
 
 /* Pick a plan, drag to your monthly ticket volume, watch the price roll.
    The pattern of the uselayouts "paywall" block (segmented control, detent
@@ -60,7 +61,7 @@ export default function PricePicker() {
       </div>
 
       <motion.a
-        href="#contact"
+        href={CONTACT_HREF}
         className="pricer__cta"
         whileTap={reduce ? undefined : { scale: 0.96 }}
         transition={SNAPPY}
@@ -68,15 +69,7 @@ export default function PricePicker() {
         Get my exact quote
       </motion.a>
       <p className="pricer__note">
-        {PRICING.note.split(/(\S+-\S+)/).map((part, i) =>
-          i % 2 ? (
-            <span className="nowrap" key={i}>
-              {part}
-            </span>
-          ) : (
-            part
-          ),
-        )}
+        <KeepHyphens text={PRICING.note} />
       </p>
     </div>
   );
@@ -209,8 +202,9 @@ function Detent({ step, onChange, reduce }: { step: number; onChange: (s: number
     return () => ro.disconnect();
   }, []);
 
-  const inset = TRACK / 2;
-  const usable = Math.max(width - TRACK, 1);
+  /* The thumb is wider than the track, so its centre stops THUMB/2 from each end. */
+  const inset = THUMB / 2;
+  const usable = Math.max(width - THUMB, 1);
   const resting = step / (count - 1);
   const raw = dragging ? finger : resting;
   const band = (o: number) => 0.06 * (1 - 1 / (8 * o + 1));
@@ -270,7 +264,7 @@ function Detent({ step, onChange, reduce }: { step: number; onChange: (s: number
         <motion.span
           className="pricer__fill"
           initial={false}
-          animate={{ width: Math.max(TRACK, center + inset) }}
+          animate={{ width: Math.max(TRACK, center + TRACK / 2) }}
           transition={spring}
           style={{ top: (H - TRACK) / 2, height: TRACK }}
         />
