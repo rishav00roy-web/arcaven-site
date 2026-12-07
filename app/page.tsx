@@ -109,7 +109,7 @@ export default function Home() {
               what it costs. Your exact quote comes after we hear about your store.
             </p>
             <ul className="pricing__points">
-              <li>No setup fee</li>
+              <li>AI setup from $199, one time</li>
               <li>No lock-in, 30 days&apos; notice</li>
               <li>Change plans anytime</li>
             </ul>
