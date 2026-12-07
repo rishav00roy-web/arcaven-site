@@ -1,12 +1,22 @@
 import KoiReward from "@/components/KoiReward";
-import { COMPANY, CONTACT_HREF, NAV } from "@/lib/site";
+import { COMPANY, CONTACT_HREF, LEGAL, NAV, SCRIPTURE } from "@/lib/site";
 
 /* Links over a clear window onto the koi pond, with the wordmark set large. */
 export default function SiteFooter() {
   return (
     <footer className="footer">
       <div className="panel footer__grid">
-        <p className="footer__line">AI agents and a real team, answering your customers wherever they are.</p>
+        <div>
+          <p className="footer__line">AI agents and a real team, answering your customers wherever they are.</p>
+          <div className="footer__verses">
+            {SCRIPTURE.map((v) => (
+              <figure key={v.ref}>
+                <blockquote>&ldquo;{v.text}&rdquo;</blockquote>
+                <figcaption>{v.ref}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
         <div>
           <p className="label">Contact</p>
           <ul>
@@ -22,6 +32,16 @@ export default function SiteFooter() {
           <p className="label">On this page</p>
           <ul>
             {NAV.map((n) => (
+              <li key={n.href}>
+                <a href={n.href}>{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="label">Legal</p>
+          <ul>
+            {LEGAL.map((n) => (
               <li key={n.href}>
                 <a href={n.href}>{n.label}</a>
               </li>

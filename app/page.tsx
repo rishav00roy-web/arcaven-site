@@ -20,10 +20,22 @@ import {
 } from "@/lib/site";
 
 const schema = [
+  /* Lets Google show "Arcaven Solutions" as the site name instead of the bare domain. */
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SEO.url}/#website`,
+    name: COMPANY.name,
+    url: SEO.url,
+    publisher: { "@id": `${SEO.url}/#business` },
+  },
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${SEO.url}/#business`,
     name: COMPANY.name,
+    url: SEO.url,
+    logo: `${SEO.url}/icon.png`,
     description: SEO.description,
     email: COMPANY.desk,
     areaServed: ["US", "GB", "CA", "AU", "NZ", "IE"],
@@ -97,7 +109,7 @@ export default function Home() {
               what it costs. Your exact quote comes after we hear about your store.
             </p>
             <ul className="pricing__points">
-              <li>No setup fee</li>
+              <li>AI setup from $199, one time</li>
               <li>No lock-in, 30 days&apos; notice</li>
               <li>Change plans anytime</li>
             </ul>

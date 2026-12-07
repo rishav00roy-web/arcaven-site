@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PLANS } from "@/lib/site";
+import { CONTACT_HREF, PLANS } from "@/lib/site";
 import { ChatTime, askChat } from "@/components/ChatTime";
 
 /* People, AI agents or both: a three-way switch over one live chat window.
@@ -59,7 +59,7 @@ export default function PlanSwitch() {
         <div className="plans__copy">
           <p className="plans__line">{plan.line}</p>
           <p className="plans__for">{plan.bestFor}</p>
-          <a className="button" href="#contact">
+          <a className="button" href={CONTACT_HREF}>
             Ask about {plan.id === "hybrid" ? "both" : plan.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
           </a>
         </div>
