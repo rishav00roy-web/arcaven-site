@@ -36,8 +36,13 @@ export default function Terms() {
       <h2>Fees and payment</h2>
       <ul>
         <li>Fees are billed monthly in advance, at the start of each billing cycle.</li>
+        <li>One-time setup fees are billed before setup work starts.</li>
         <li>We accept Wise, Payoneer and bank wire transfer. Each side pays its own bank and transfer charges.</li>
         <li>Fees exclude any taxes that apply. If an invoice is unpaid when due, we may pause the service after notice.</li>
+        <li>
+          If an invoice is still unpaid 2 business days after its due date, AI agent services pause until payment is
+          received.
+        </li>
         <li>We will give you at least 30 days&rsquo; notice of any price change.</li>
       </ul>
 

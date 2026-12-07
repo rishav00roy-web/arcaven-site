@@ -215,15 +215,17 @@ export const CONTACT = {
   submit: "Send message",
 };
 
-/* Pricing picker. PLACEHOLDER prices (USD per month) until the team sets real
-   ones: change the numbers here and nothing else needs to move. */
+/* Pricing picker, USD per month. AI agent prices follow the December 2026 AI
+   rate card (Starter $249 covers up to 1,000 conversations, so the first two
+   steps match). People and Both are still placeholders. Change the numbers
+   here and nothing else needs to move. */
 export type PlanKey = "people" | "ai" | "both";
 
 export const PRICING = {
   volumes: ["300", "1k", "2.5k", "5k", "10k+"],
   plans: [
     { key: "people" as PlanKey, label: "People", line: "A dedicated team on every message.", prices: [499, 899, 1499, 2499, 3999] },
-    { key: "ai" as PlanKey, label: "AI agents", line: "An agent answering 24/7, set up and tuned by us.", prices: [149, 249, 399, 699, 999] },
+    { key: "ai" as PlanKey, label: "AI agents", line: "An agent answering 24/7, set up and tuned by us.", prices: [249, 249, 449, 799, 1299] },
     { key: "both" as PlanKey, label: "Both", line: "The agent answers first, the team takes the rest.", prices: [399, 699, 1099, 1799, 2799] },
   ],
   captions: [
@@ -233,5 +235,5 @@ export const PRICING = {
     "Busy every day, slammed on launch days.",
     "Big volume. We'll staff it like you're our only client.",
   ],
-  note: "Example prices. Your exact quote comes after we hear about your store.",
+  note: "AI prices as listed, above 10k by quote. People and Both prices are examples for now.",
 };
