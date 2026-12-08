@@ -24,8 +24,8 @@ export default function Privacy() {
       <ul>
         <li>
           <strong>Messages you send us.</strong> The contact form does not send anything to our servers. It opens your own
-          email app with your details filled in; we only receive what you choose to send. That email holds your name, work
-          email, store address, order volume and anything else you write.
+          email app with your details filled in; we only receive what you choose to send. That email holds your email address and
+          your answers about the help you need, where customers reach you, your message volume and when you need cover.
         </li>
         <li>
           <strong>AI chat and the live demo.</strong> What you type is passed through our server to Groq, Inc., which

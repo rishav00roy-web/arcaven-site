@@ -215,9 +215,15 @@ export const NAV = [
 
 export const CONTACT = {
   headline: "Tell us about your inbox.",
-  sub: "A few details about your store and we'll reply within 2 business hours.",
-  needs: ["People", "AI agents", "Both"],
-  volumes: ["Under 500", "500–2,000", "2,000+"],
+  sub: "Four quick questions and your email. We reply within 2 business hours.",
+  /* One question per screen. Single-choice steps move on as soon as one is tapped. */
+  steps: [
+    { key: "need", title: "What do you need help with?", options: ["People", "AI chatbot", "Both", "Not sure yet"] },
+    { key: "channels", title: "Where do your customers reach you?", hint: "Pick any that apply.", multi: true, options: ["Email", "Live chat", "Social DMs", "Phone"] },
+    { key: "volume", title: "How many support messages do you get a week?", options: ["Under 100", "100–500", "500–2,000", "2,000+"] },
+    { key: "cover", title: "When do you need cover?", options: ["All year", "Peak season only", "Nights and weekends"] },
+  ] as { key: string; title: string; hint?: string; multi?: boolean; options: string[] }[],
+  emailTitle: "What's your email?",
   submit: "Send message",
 };
 
