@@ -53,10 +53,14 @@
 
   /* ── koi body, as fractions of length: s runs from snout (0) to tail tip (1) ── */
   const BODY_END = 0.76;
-  const halfW = s => s < 0.1 ? 0.118 * Math.pow(Math.sin(s / 0.1 * Math.PI / 2), 0.6)
-    : s < 0.3 ? 0.118 + 0.02 * sstep(0.1, 0.3, s)
-    : 0.03 + 0.108 * (1 - sstep(0.3, BODY_END, s));
-  const tailW = s => 0.028 + 0.165 * Math.pow(sstep(0.72, 1, s), 0.85);
+  /* Arcaven patch: a rounder snout, fuller shoulders and a slimmer tail stalk, so the body reads as a fish. */
+  const halfW = s => s < 0.12 ? 0.122 * Math.pow(Math.sin(s / 0.12 * Math.PI / 2), 0.5)
+    : s < 0.3 ? 0.122 + 0.016 * sstep(0.12, 0.3, s)
+    : 0.022 + 0.116 * Math.pow(1 - sstep(0.3, BODY_END, s), 0.9);
+  /* Arcaven patch: a wide, forked tail fan that opens from a narrow stalk. */
+  const tailW = s => 0.022 + 0.16 * Math.pow(sstep(0.72, 1, s), 0.75);
+  /* Arcaven patch: how far the pectoral fins have swept back in their paddle, set per koi before it is drawn. */
+  let PADDLE = 0;
   const hit = { kind: 0, across: 0, rs: 1, ra: 0 };
   /* fin: an ellipse leaning back from a root on the body's edge */
   function fin(s, a, rootS, angle, reach, width) {
@@ -82,9 +86,10 @@
     }
     if (s > 0.7 && past <= 0) {
       const tw = tailW(s) * flare;
-      if (a <= tw && s <= 0.88 + 0.12 * (a / tw)) { hit.kind = 2; hit.rs = 1; hit.ra = (a / tw) * 0.8; return true; }
+      if (a <= tw && s <= 0.9 + 0.1 * Math.pow(a / tw, 0.6) - 0.05 * sstep(0.85, 1, a / tw)) { hit.kind = 2; hit.rs = 1; hit.ra = (a / tw) * 0.8; return true; }
     }
-    return fin(s, a, 0.2, 0.9 + 0.45 * (flare - 1), 0.07 * flare, 0.038) || fin(s, a, 0.47, 0.75, 0.038, 0.019);
+    /* Arcaven patch: bigger pectoral fins that paddle, and pelvic fins that show. */
+    return fin(s, a, 0.2, 0.85 + 0.45 * (flare - 1) + PADDLE, 0.09 * flare, 0.046) || fin(s, a, 0.5, 0.8, 0.05, 0.024);
   }
 
   /* ── markings: kohaku (red saddles), sanke (plus black spots), tancho (red crown) ── */
@@ -203,7 +208,7 @@
     function size(w, h) {
       dpr = opts.dpr ? opts.dpr() : Math.min(4, global.devicePixelRatio || 1);
       vw = w; vh = h;
-      cw = clamp(Math.round(vw / 150), 7, 10); ch = cw + 3; K = 1.85 * clamp(vw / 1000, 0.62, 1);
+      cw = clamp(Math.round(vw / 170), 6, 9); /* Arcaven patch: finer cells, a sharper silhouette */ ch = cw + 3; K = 1.85 * clamp(vw / 1000, 0.62, 1);
       canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
       cols = Math.ceil(vw / cw); rows = Math.ceil(vh / ch);
       const n = cols * rows;
@@ -373,9 +378,10 @@
       arcTotal = arc[N - 1] || 1;
       const bank = clamp(f.turn * 0.5, -0.3, 0.3), scull = 0.15 * (1 - f.beat) * Math.sin(f.phase * 0.5);
       const flareL = 1 + scull - bank, flareR = 1 - scull + bank;
+      PADDLE = 0.3 * Math.sin(f.phase * 0.5 + 1.2) * (0.4 + 0.6 * (1 - f.beat));
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (let n = 0; n < N; n++) { x0 = Math.min(x0, spine[n * 2]); x1 = Math.max(x1, spine[n * 2]); y0 = Math.min(y0, spine[n * 2 + 1]); y1 = Math.max(y1, spine[n * 2 + 1]); }
-      const reach = L * 0.27;
+      const reach = L * 0.32;
       const c0 = Math.max(0, Math.floor(Math.max(x0 - reach, 0) / cw)), c1 = Math.min(cols - 1, Math.floor(Math.min(x1 + reach, vw) / cw));
       const r0 = Math.max(0, Math.floor(Math.max(y0 - reach, 0) / ch)), r1 = Math.min(rows - 1, Math.floor(Math.min(y1 + reach, vh) / ch));
       if (c0 > c1 || r0 > r1) return;
@@ -389,7 +395,7 @@
         for (let c = c0; c <= c1; c++) {
           const x = c * cw, y = r * ch;
           const got = sample(x + cw / 2, y + ch / 2, L, flareL, flareR);
-          if (!got && D > L * (S > 0.4 && S < 0.62 ? 0.15 : 0.26) + diag) { c += Math.max(0, Math.floor((D - L * 0.26 - diag) / cw)); continue; }
+          if (!got && D > L * (S > 0.4 && S < 0.62 ? 0.15 : 0.3) + diag) { c += Math.max(0, Math.floor((D - L * 0.3 - diag) / cw)); continue; }
           let kind = hit.kind, across = hit.across, rs = hit.rs, ra = hit.ra, s = S, v = V, tx = TX, ty = TY;
           const from = Math.max(0, SEG - 2), to = Math.min(N - 2, SEG + 2);
           let hits = got ? 1 : 0;
@@ -410,8 +416,8 @@
             /* Fins and tail: see-through tiles with a ray glyph */
             const nx = -ty * side, ny = tx * side;
             g = lineGlyph(rs * tx + ra * nx, rs * ty + ra * ny);
-            tile = Kc.fin; tA = (P.dark ? 0.26 : 0.42) * cover * alphaBase;
-            gC = mul(Kc.fin, P.dark ? 1.1 : 0.8); gA = (P.dark ? 0.55 : 0.6) * alphaBase;
+            tile = Kc.fin; tA = (P.dark ? 0.26 : 0.55) * cover * alphaBase;
+            gC = mul(Kc.fin, P.dark ? 1.1 : 0.6); gA = (P.dark ? 0.55 : 0.75) * alphaBase;
           } else {
             const nz = Math.sqrt(Math.max(0, 1 - across * across));
             const nxs = -ty * side * across, nys = tx * side * across;
@@ -419,7 +425,9 @@
             const gl = sstep(0.62, 0.96, caus(x + cw / 2, y + ch / 2)) * nz;
             const lit = clamp(0.76 + 0.26 * nz + 0.2 * (nxs * lx + nys * ly) + 0.3 * gl, 0.62, 1.34);
             const sk = kind === 3 ? null : skin(f, s, v / L, across);
-            const base = kind === 3 ? P.eye : sk === 1 ? Kc.red : sk === 2 ? Kc.black : Kc.white;
+            let base = kind === 3 ? P.eye : sk === 1 ? Kc.red : sk === 2 ? Kc.black : Kc.white;
+            /* Arcaven patch: a darker rim along the body's edge and along the spine, so the outline reads against pale water. */
+            if (kind !== 3) base = mixC(base, P.ink, 0.42 * sstep(0.7, 1, across) + (kind === 4 ? 0.22 : 0));
             tile = mul(base, lit); tA = (cover >= 0.6 ? 1 : cover * 1.4) * alphaBase;
             /* The koi's back as the title takes it on, before the dimming under the title: the red saddles most, then white or black by the theme. */
             if (kind !== 3) { tintRGB[i] = pack(tile); tintA[i] = tA * (sk === 1 ? 1 : sk === 2 ? (P.dark ? 0.4 : 0.6) : (P.dark ? 0.7 : 0.25)) * (1 + 0.6 * gl); }
@@ -431,7 +439,7 @@
             }
             if (cover >= 0.6) {
               const si = (r + sdr) * cols + (c + sdc);
-              if (r + sdr < rows && c + sdc < cols) shade[si] = Math.max(shade[si], (P.dark ? 0.55 : 0.22) * (0.5 + 0.5 * depth) * dim * f.seen);
+              if (r + sdr < rows && c + sdc < cols) shade[si] = Math.max(shade[si], (P.dark ? 0.55 : 0.12) * (0.5 + 0.5 * depth) * dim * f.seen);
             }
           }
           if (!tileA[i] && !glyphA[i]) touched.push(i);
