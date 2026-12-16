@@ -12,6 +12,9 @@ const BEFORE = ["that"];
 const ACCENT = "never";
 const AFTER = ["clocks", "out."];
 const SENTENCE = [...FIRST, ...BEFORE, ACCENT, ...AFTER].join(" ");
+/* The brand leads the heading for search engines and screen readers; the
+   header's wordmark already shows it, so the letters on screen stay the same. */
+const BRAND = "Arcaven Solutions";
 
 function Word({ word }: { word: string }) {
   return (
@@ -50,7 +53,8 @@ export default function HeroTitle() {
   }, []);
 
   return (
-    <h1 id="hero-title" className="display ht" ref={ref} aria-label={SENTENCE}>
+    <h1 id="hero-title" className="display ht" ref={ref} aria-label={`${BRAND}: ${SENTENCE}`}>
+      <span className="sr-only">{BRAND}: </span>
       <span className="ht__line" aria-hidden="true">
         {FIRST.map((w, i) => (
           <span key={w}>
