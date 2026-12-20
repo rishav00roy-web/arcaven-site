@@ -61,7 +61,7 @@ const schema = [
       availableLanguage: "English",
     },
     areaServed: ["US", "GB", "CA", "AU", "NZ", "IE"],
-    knowsAbout: ["Shopify customer support", "E-commerce customer service", "AI support agents", "Outsourced customer support"],
+    knowsAbout: ["Outsourced customer support", "Customer service outsourcing", "AI support agents", "E-commerce customer service", "Shopify customer support"],
     sameAs: SOCIAL.map((s) => s.href),
   },
   {
@@ -88,11 +88,6 @@ export default function Home() {
         <div className="wrap">
           <div className="hero__text">
             <HeroTitle />
-            {/* One plain sentence under the headline that says what Arcaven
-                does and for whom, for visitors and for AI answers. */}
-            <p className="hero__intro">
-              Outsourced customer support for Shopify and e-commerce brands in the US, UK, Canada and Australia.
-            </p>
             <HeroSlides />
           </div>
         </div>

@@ -2136,15 +2136,6 @@ p { text-wrap: pretty; }
   .menu__links { grid-row: auto; }
 }
 
-/* The plain sentence under the hero headline. */
-.hero__intro {
-  max-width: 36rem;
-  margin-top: clamp(1.25rem, 3vh, 2rem);
-  font-size: clamp(1rem, 1.4vw, 1.1875rem);
-  line-height: 1.5;
-  color: var(--muted);
-}
-
 /* Service pages (/services/...): the legal page's prose panel, with a call
    to action under the heading. */
 .service-page .split__aside > * + * { margin-top: 1rem; }
@@ -2152,3 +2143,4 @@ p { text-wrap: pretty; }
 .service-page__steps { display: grid; gap: 0.625rem; padding-left: 1.25rem; list-style: decimal; }
 .service-page__steps li::marker { color: var(--accent); }
 .service-page .faq { margin-top: 0.5rem; }
+.legal h3 { margin-top: 1.75rem; font-family: var(--serif); font-weight: 400; font-size: 1.3125rem; line-height: 1.25; }

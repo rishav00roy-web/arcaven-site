@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 /* The share picture for every page: shown when a link to the site is posted
    on LinkedIn, X, WhatsApp or Slack. Plain type on the site's pale water. */
-export const alt = "Arcaven Solutions: Shopify customer support, AI and human";
+export const alt = "Arcaven Solutions: outsourced customer support, AI and human";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,10 +27,10 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 76, lineHeight: 1.08, letterSpacing: "-0.02em", maxWidth: 980 }}>
-            Shopify customer support that never clocks out.
+            Customer support that never clocks out.
           </div>
           <div style={{ display: "flex", marginTop: 28, fontSize: 30, color: "#4d5a6e", fontFamily: "sans-serif" }}>
-            AI agents and a real team, for e-commerce brands in the US, UK, Canada and Australia.
+            AI agents and a real team, for growing businesses and online stores.
           </div>
         </div>
       </div>

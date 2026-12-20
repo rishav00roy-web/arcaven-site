@@ -19,7 +19,7 @@ export default function NotFound() {
           <p>It may have moved. These are the pages we have:</p>
           <ul>
             {SERVICE_PAGES.map((p) => {
-              const s = SERVICES.find((x) => x.id === p.id);
+              const s = p.own ?? SERVICES.find((x) => x.id === p.id);
               return s ? (
                 <li key={p.slug}>
                   <a href={servicePath(p.slug)}>{s.name}</a>
