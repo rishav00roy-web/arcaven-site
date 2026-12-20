@@ -2120,3 +2120,35 @@ p { text-wrap: pretty; }
 .legal li::marker { color: var(--accent); }
 .legal a { text-decoration: underline; text-underline-offset: 0.2em; }
 
+
+/* SEO pass (Dec 2026). Each service name sits in an h3 that wraps its button,
+   so the heading must not change the row's look. */
+.menu__h { margin: 0; font: inherit; letter-spacing: inherit; }
+.menu__links {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+@media (max-width: 760px) {
+  .menu__links { grid-row: auto; }
+}
+
+/* The plain sentence under the hero headline. */
+.hero__intro {
+  max-width: 36rem;
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Service pages (/services/...): the legal page's prose panel, with a call
+   to action under the heading. */
+.service-page .split__aside > * + * { margin-top: 1rem; }
+.service-page__cta { margin-top: 1.5rem; }
+.service-page__steps { display: grid; gap: 0.625rem; padding-left: 1.25rem; list-style: decimal; }
+.service-page__steps li::marker { color: var(--accent); }
+.service-page .faq { margin-top: 0.5rem; }

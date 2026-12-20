@@ -28,9 +28,10 @@ export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia"
 export const SEO = {
   /* The one address search engines should index; the vercel.app copies point here. */
   url: "https://arcaven.solutions",
-  title: "Arcaven Solutions | Shopify Customer Support, AI and Human",
+  /* The search phrase leads, the full brand name closes it. */
+  title: "Shopify Customer Support, AI and Human | Arcaven Solutions",
   description:
-    "Arcaven Solutions runs AI support agents and a real human team for Shopify and e-commerce brands selling to the US, UK, Canada and Australia. No lock-in, 30 days' notice.",
+    "Arcaven Solutions runs outsourced Shopify customer support: AI agents and a real human team for brands in the US, UK, Canada and Australia. AI setup from $199, no lock-in.",
 };
 
 /* One path in: every call to action leads to the contact form. */
@@ -193,6 +194,18 @@ export const FAQ = [
   {
     q: "Is there a long-term contract?",
     a: "No lock-in. It's a flat monthly retainer: change plans anytime, and stop whenever you like with 30 days' notice.",
+  },
+  {
+    q: "How much does outsourced Shopify customer support cost?",
+    a: "AI agents start at $249 a month, with a one-time AI setup from $199. People and Both plans depend on your volume: the price picker above shows examples, and your exact quote comes after we hear about your store.",
+  },
+  {
+    q: "What hours do you cover?",
+    a: "Your AI agent answers around the clock. Our team works from the London morning through the New York evening and picks up anything the agent hands over.",
+  },
+  {
+    q: "How do you keep our customers' data safe?",
+    a: "Our agents work inside your helpdesk and systems, and no customer data is copied out to ours. The details are on our Data Security & GDPR page.",
   },
 ];
 

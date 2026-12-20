@@ -36,13 +36,14 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  /* Defaults only. Each page sets its own canonical address and share tags
+     through pageMeta, so the 404 page and any new page never point at the
+     home page. Pages are indexable by default; the 404 page says noindex. */
   metadataBase: new URL(SEO.url),
-  alternates: { canonical: "/" },
   title: SEO.title,
   description: SEO.description,
-  openGraph: { type: "website", url: "/", siteName: COMPANY.name, title: SEO.title, description: SEO.description },
-  twitter: { card: "summary", title: SEO.title, description: SEO.description },
-  robots: { index: true, follow: true },
+  openGraph: { type: "website", siteName: COMPANY.name, title: SEO.title, description: SEO.description },
+  twitter: { card: "summary_large_image", title: SEO.title, description: SEO.description },
   verification: { google: "fT7xkNo06DIGLrbfTFPccaKMOD_8etZS5FZSFI72aaM" },
 };
 

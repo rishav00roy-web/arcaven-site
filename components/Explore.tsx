@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { scrollToElement } from "@/components/Motion";
+import { serviceHrefById } from "@/lib/services";
 import { CONTACT_HREF, PROBLEMS, SERVICES } from "@/lib/site";
 
 /* "Pick your problem" prompts, then the seven services as rows that open.
@@ -40,6 +41,9 @@ export default function Explore() {
           const isOpen = open === s.id;
           return (
             <li key={s.id} data-service={s.id} data-open={isOpen} className="reveal">
+              {/* The heading wraps the button (the usual accordion pattern), so
+                  each service has a real heading without changing the look. */}
+              <h3 className="menu__h">
               <button
                 type="button"
                 className="menu__head"
@@ -54,6 +58,7 @@ export default function Explore() {
                 <span className="menu__pitch">{s.pitch}</span>
                 <span className="menu__toggle" aria-hidden="true" />
               </button>
+              </h3>
               <div className="menu__panel" id={`panel-${s.id}`} role="region" aria-label={s.name} hidden={!isOpen}>
                 <p>{s.detail}</p>
                 <ul>
@@ -61,9 +66,16 @@ export default function Explore() {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
-                <a className="link" href={CONTACT_HREF}>
-                  Talk to us about {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
-                </a>
+                <div className="menu__links">
+                  {serviceHrefById(s.id) && (
+                    <a className="link" href={serviceHrefById(s.id)}>
+                      More about {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
+                    </a>
+                  )}
+                  <a className="link" href={CONTACT_HREF}>
+                    Talk to us about {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
+                  </a>
+                </div>
               </div>
             </li>
           );
