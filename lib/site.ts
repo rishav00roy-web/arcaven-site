@@ -28,10 +28,11 @@ export const MARKETS = ["United States", "United Kingdom", "Canada", "Australia"
 export const SEO = {
   /* The one address search engines should index; the vercel.app copies point here. */
   url: "https://arcaven.solutions",
-  /* The search phrase leads, the full brand name closes it. */
-  title: "Shopify Customer Support, AI and Human | Arcaven Solutions",
+  /* The search phrase leads, the full brand name closes it. Arcaven serves
+     any business, not one platform, so the home page names no platform. */
+  title: "Outsourced Customer Support, AI and Human | Arcaven Solutions",
   description:
-    "Arcaven Solutions runs outsourced Shopify customer support: AI agents and a real human team for brands in the US, UK, Canada and Australia. AI setup from $199, no lock-in.",
+    "Arcaven Solutions runs outsourced customer support for growing businesses and online stores: AI agents and a real human team, working inside your own tools. AI setup from $199, no lock-in.",
 };
 
 /* One path in: every call to action leads to the contact form. */
@@ -185,7 +186,7 @@ export const FAQ = [
   },
   {
     q: "Which countries do you cover?",
-    a: "Any English-speaking customer: the US, UK, Canada, Australia, New Zealand, Ireland and beyond.",
+    a: "Any English-speaking customer: the US, UK, Canada, Australia, New Zealand, Ireland and beyond. We support businesses of every kind, and online stores are one of them.",
   },
   {
     q: "Which helpdesk tools do you work with?",
@@ -196,7 +197,7 @@ export const FAQ = [
     a: "No lock-in. It's a flat monthly retainer: change plans anytime, and stop whenever you like with 30 days' notice.",
   },
   {
-    q: "How much does outsourced Shopify customer support cost?",
+    q: "How much does outsourced customer support cost?",
     a: "AI agents start at $249 a month, with a one-time AI setup from $199. People and Both plans depend on your volume: the price picker above shows examples, and your exact quote comes after we hear about your store.",
   },
   {
@@ -204,8 +205,8 @@ export const FAQ = [
     a: "Your AI agent answers around the clock. Our team works from the London morning through the New York evening and picks up anything the agent hands over.",
   },
   {
-    q: "How do you keep our customers' data safe?",
-    a: "Our agents work inside your helpdesk and systems, and no customer data is copied out to ours. The details are on our Data Security & GDPR page.",
+    q: "Do you work in our systems or yours?",
+    a: "Yours. You give us access to your helpdesk and tools, we work inside them, and no customer data is copied out to ours. The details are on our Data Security & GDPR page.",
   },
 ];
 

@@ -7,7 +7,7 @@ import { gsap } from "gsap";
    (kept whole per word so lines wrap cleanly). GSAP staggers the letters up
    into place, then draws an accent underline under "never". Screen readers
    get the plain sentence. */
-const FIRST = ["Shopify", "customer", "support"];
+const FIRST = ["Customer", "support"];
 const BEFORE = ["that"];
 const ACCENT = "never";
 const AFTER = ["clocks", "out."];

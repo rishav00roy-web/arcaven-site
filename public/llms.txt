@@ -1,19 +1,24 @@
 # Arcaven Solutions
 
-> Outsourced customer support for Shopify and e-commerce brands: AI support agents and a real human team, answering customers in the US, UK, Canada, Australia, New Zealand and Ireland. Flat monthly retainer, no lock-in, 30 days' notice. AI agents from $249 a month, AI setup from $199.
+> Customer support that never clocks out. Outsourced customer support for growing businesses of every kind, online stores included: AI support agents and a real human team, working inside the client's own helpdesk and tools with the access the client gives. Customers in the US, UK, Canada, Australia, New Zealand and Ireland. Flat monthly retainer, no lock-in, 30 days' notice. AI agents from $249 a month, AI setup from $199.
 
 ## Services
 
-- [AI customer service agent for Shopify](https://arcaven.solutions/services/shopify-ai-customer-service-agent): chat and email agent trained on the store's products and policies, with hand-off to a person.
-- [Shopify customer service outsourcing](https://arcaven.solutions/services/outsourced-shopify-customer-service): a human team on email, live chat, Instagram DMs and Facebook Messenger, in the brand's voice.
-- [Shopify back-office support](https://arcaven.solutions/services/shopify-back-office-support): order tracking, address edits, cancellations, exchanges, returns and inventory updates.
+- [24/7 customer support](https://arcaven.solutions/services/24-7-customer-support): an AI agent around the clock and a team through UK and US hours.
+- [AI customer service agent](https://arcaven.solutions/services/ai-customer-service-agent): chat and email agent trained on the business's products and policies, with hand-off to a person.
+- [Customer service outsourcing](https://arcaven.solutions/services/outsourced-customer-service): a human team on email, live chat, Instagram DMs and Facebook Messenger, in the brand's voice.
+- [Black Friday and peak-season support](https://arcaven.solutions/services/black-friday-customer-support): extra cover for launches, sales and seasonal rushes, booked by the week.
+- [Customer support insights](https://arcaven.solutions/services/support-insights): a monthly report on ticket themes, response times and fixes.
+
+## For online stores
+
 - [Shopify chargeback help](https://arcaven.solutions/services/shopify-chargeback-help): dispute responses, transaction audits, refund workflows and prevention advice.
-- [Gorgias setup](https://arcaven.solutions/services/gorgias-setup): Gorgias, Zendesk and Freshdesk setup for Shopify, with macros, FAQ pages and SOP documents.
-- [Black Friday customer support](https://arcaven.solutions/services/black-friday-customer-support): extra cover for launches, sales and the holiday season, booked by the week.
-- [Shopify support insights](https://arcaven.solutions/services/shopify-support-insights): a monthly report on ticket themes, response times and fixes.
+- [Shopify back-office support](https://arcaven.solutions/services/shopify-back-office-support): order tracking, address edits, cancellations, exchanges, returns and inventory updates.
+- [Gorgias setup](https://arcaven.solutions/services/gorgias-setup): Gorgias, Zendesk and Freshdesk setup, with macros, FAQ pages and SOP documents.
 
 ## About
 
 - [Home](https://arcaven.solutions/): plans (people, AI or both), pricing, coverage hours and FAQ.
+- [Pricing](https://arcaven.solutions/pricing): AI agents from $249 a month, setup from $199, example prices for people and both.
 - [Data Security & GDPR](https://arcaven.solutions/security): how client data is handled.
 - Contact: desk@arcaven.solutions

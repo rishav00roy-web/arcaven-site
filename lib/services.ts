@@ -1,12 +1,16 @@
-/* One page per service, each built around the search phrase from the
-   December 2026 keyword plan. The service's own wording (name, detail,
+/* One page per service, each built around a search phrase. Arcaven serves
+   any business: the general services (AI agents, inbox support, peak cover,
+   insights) name no platform, while chargebacks, back-office and helpdesk
+   setup are pitched at online stores, mostly Shopify. The service's own wording (name, detail,
    includes) stays in SERVICES in lib/site.ts; this adds what a page of its
    own needs. Keep every line to what Arcaven actually offers: no client
    names, results or figures that haven't happened yet. */
 
 export type ServicePage = {
-  /* Matches the id in SERVICES. */
+  /* Matches the id in SERVICES, or names a page that isn't one of the seven
+     services and carries its own wording in `own`. */
   id: string;
+  own?: { name: string; pitch: string; detail: string; includes: string[] };
   slug: string;
   /* The phrase the page is built to rank for. */
   phrase: string;
@@ -20,14 +24,14 @@ export type ServicePage = {
 export const SERVICE_PAGES: ServicePage[] = [
   {
     id: "ai-agents",
-    slug: "shopify-ai-customer-service-agent",
-    phrase: "AI customer service agent for Shopify",
-    title: "AI Customer Service Agent for Shopify, With Human Backup | Arcaven Solutions",
+    slug: "ai-customer-service-agent",
+    phrase: "AI customer service agent",
+    title: "AI Customer Service Agent, With Human Backup | Arcaven Solutions",
     description:
-      "An AI customer service agent for your Shopify store, trained on your products and policies, answering chat and email 24/7 and handing tricky questions to a real person.",
-    h1: "An AI customer service agent that knows your Shopify store.",
+      "An AI customer service agent trained on your products, services and policies, answering chat and email 24/7 for your business or online store, and handing tricky questions to a real person.",
+    h1: "An AI customer service agent that knows your business.",
     intro: [
-      "Most of a Shopify inbox is the same few questions: where is my order, will this fit, how do I return it. An AI agent can answer those in your brand voice at any hour, so customers aren't left waiting overnight.",
+      "Most of any support inbox is the same few questions: where is my order, how does this work, what are your hours, how do I get a refund. An AI agent can answer those in your voice at any hour, so customers aren't left waiting overnight.",
       "When the agent isn't sure, it doesn't guess. It hands the conversation to a person on our team, who picks it up with the full history.",
     ],
     faq: [
@@ -47,19 +51,19 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     id: "support",
-    slug: "outsourced-shopify-customer-service",
-    phrase: "Shopify customer service outsourcing",
-    title: "Shopify Customer Service Outsourcing, Flat Monthly Plans | Arcaven Solutions",
+    slug: "outsourced-customer-service",
+    phrase: "customer service outsourcing",
+    title: "Customer Service Outsourcing, Flat Monthly Plans | Arcaven Solutions",
     description:
-      "Outsource your Shopify customer service to a real team that writes in your brand's voice across email, live chat, Instagram DMs and Facebook Messenger. Flat monthly plans, no lock-in.",
-    h1: "Outsource your Shopify customer service to a team that sounds like you.",
+      "Outsource your customer service to a real team that writes in your brand's voice across email, live chat, Instagram DMs and Facebook Messenger, working inside your own tools. Flat monthly plans, no lock-in.",
+    h1: "Outsource your customer service to a team that sounds like you.",
     intro: [
-      "When the inbox starts eating your day, outsourcing it usually means a call centre that sounds nothing like your brand. We work the other way round: we learn your voice first, then answer as you would.",
-      "Our team works inside your helpdesk and your Shopify admin, on a flat monthly retainer you can change or stop with 30 days' notice.",
+      "When the inbox starts eating your day, outsourcing it usually means a call centre that sounds nothing like your business. We work the other way round: we learn your voice first, then answer as you would.",
+      "You give us access to your helpdesk and tools, and our team works inside them, on a flat monthly retainer you can change or stop with 30 days' notice. We support businesses of every kind, online stores included.",
     ],
     faq: [
       {
-        q: "When should a Shopify store outsource customer service?",
+        q: "When should a business outsource customer service?",
         a: "Usually when replies start taking longer than a day, when you're answering messages instead of running the business, or when a launch or sale is coming that your current setup can't absorb.",
       },
       {
@@ -144,18 +148,18 @@ export const SERVICE_PAGES: ServicePage[] = [
     id: "peak",
     slug: "black-friday-customer-support",
     phrase: "Black Friday customer support outsourcing",
-    title: "Black Friday and Peak Season Support for Shopify | Arcaven Solutions",
+    title: "Black Friday and Peak Season Customer Support | Arcaven Solutions",
     description:
       "Extra customer support for Black Friday, Cyber Monday, launches and the holiday season, booked by the week, so a big sale doesn't turn into a week-long backlog.",
     h1: "Black Friday customer support, without hiring for it.",
     intro: [
-      "Black Friday, Cyber Monday and big launches bring weeks of extra messages that a small team can't absorb. We add extra hands and longer hours for those weeks only, booked by the week.",
-      "It works best when we start before the rush, so the helpdesk and saved replies are ready and the team knows your store.",
+      "Black Friday, Cyber Monday, launches and seasonal rushes bring weeks of extra messages that a small team can't absorb. We add extra hands and longer hours for those weeks only, booked by the week.",
+      "It works best when we start before the rush, so the helpdesk and saved replies are ready and the team knows your business.",
     ],
     faq: [
       {
         q: "How early should we book peak-season cover?",
-        a: "A few weeks before the sale, so we can learn your store, set up saved replies and be ready on day one.",
+        a: "A few weeks before the rush, so we can learn your business, set up saved replies and be ready on day one.",
       },
       {
         q: "Can we book cover for a single launch?",
@@ -165,23 +169,61 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     id: "insights",
-    slug: "shopify-support-insights",
-    phrase: "Shopify customer support reporting",
-    title: "Shopify Customer Support Insights, Monthly Ticket Reports | Arcaven Solutions",
+    slug: "support-insights",
+    phrase: "customer support reporting",
+    title: "Customer Support Insights, Monthly Ticket Reports | Arcaven Solutions",
     description:
-      "A monthly report on why your Shopify customers write in, how fast they hear back, and the fixes to your store or policies that would stop the tickets coming.",
-    h1: "Find out why your Shopify customers write in.",
+      "A monthly report on why your customers write in, how fast they hear back, and the fixes to your product, website or policies that would stop the tickets coming.",
+    h1: "Find out why your customers write in.",
     intro: [
-      "Every support ticket says something about your store: a sizing chart that confuses, a delivery update that never arrives, a policy that's hard to find. Each month we sort your tickets into themes and tell you which fixes would stop them.",
+      "Every support ticket says something about your business: a page that confuses, an update that never arrives, a policy that's hard to find. Each month we sort your tickets into themes and tell you which fixes would stop them.",
     ],
     faq: [
       {
         q: "What's in the monthly report?",
-        a: "Your ticket themes, response times, and the specific changes to your store or policies we recommend.",
+        a: "Your ticket themes, response times, and the specific changes to your product, website or policies we recommend.",
+      },
+    ],
+  },
+  {
+    id: "around-the-clock",
+    slug: "24-7-customer-support",
+    phrase: "24/7 customer support outsourcing",
+    own: {
+      name: "24/7 customer support",
+      pitch: "Customer support that never clocks out.",
+      detail:
+        "Your AI agent answers chat and email at any hour, and our team works from the London morning through the New York evening, picking up everything the agent hands over. Between them, a customer writing at 3 AM gets an answer, and anything the agent can't settle is waiting for a person when the team logs on.",
+      includes: ["AI agent, day and night", "People through UK and US hours", "Hand-off notes between shifts", "Weekends and holidays by arrangement"],
+    },
+    title: "24/7 Customer Support Outsourcing, AI and Human | Arcaven Solutions",
+    description:
+      "24/7 customer support for growing businesses: an AI agent that answers around the clock and a real team through UK and US hours, working inside your own helpdesk and tools.",
+    h1: "24/7 customer support that never clocks out.",
+    intro: [
+      "Customers write when it suits them, not when your team is online. Round-the-clock support used to mean night shifts or a large call centre. We split the day instead: an AI agent covers the quiet hours, and people take the conversations that need judgement.",
+      "We work inside the helpdesk and tools you already use, with the access you give us, so nothing moves to a system of ours.",
+    ],
+    faq: [
+      {
+        q: "Is it really 24/7?",
+        a: "The AI agent answers every hour of every day. Our team works from the London morning through the New York evening, and anything the agent hands over overnight is picked up when they log on.",
+      },
+      {
+        q: "Can we have people on nights or weekends too?",
+        a: "Yes, by arrangement. Tell us the hours you need covered and we'll quote for them.",
       },
     ],
   },
 ];
+
+/* Addresses the general pages had for their first hour, sent on to the new
+   ones so a shared link still works. */
+export const OLD_SERVICE_SLUGS: Record<string, string> = {
+  "shopify-ai-customer-service-agent": "ai-customer-service-agent",
+  "outsourced-shopify-customer-service": "outsourced-customer-service",
+  "shopify-support-insights": "support-insights",
+};
 
 export const servicePath = (slug: string) => `/services/${slug}`;
 

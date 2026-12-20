@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 function find(slug: string) {
   const page = SERVICE_PAGES.find((p) => p.slug === slug);
-  const service = page && SERVICES.find((s) => s.id === page.id);
+  const service = page && (page.own ?? SERVICES.find((s) => s.id === page.id));
   return page && service ? { page, service } : null;
 }
 
@@ -126,7 +126,7 @@ export default async function ServicePage({ params }: Props) {
             <h2>Other services</h2>
             <ul>
               {others.map((o) => {
-                const s = SERVICES.find((x) => x.id === o.id);
+                const s = o.own ?? SERVICES.find((x) => x.id === o.id);
                 return s ? (
                   <li key={o.slug}>
                     <a href={servicePath(o.slug)}>{s.name}</a>
@@ -136,7 +136,8 @@ export default async function ServicePage({ params }: Props) {
             </ul>
 
             <p>
-              <a href={CONTACT_HREF}>Tell us about your store</a> and we&apos;ll reply within 2 business hours.
+              See <a href="/pricing">pricing</a>, or <a href={CONTACT_HREF}>tell us about your business</a> and
+              we&apos;ll reply within 2 business hours.
             </p>
           </div>
         </div>
