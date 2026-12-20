@@ -1,6 +1,6 @@
 import PricePicker from "@/components/PricePicker";
 import { pageMeta } from "@/lib/seo";
-import { CONTACT_HREF, PLANS, PRICING } from "@/lib/site";
+import { CONTACT_HREF, PLANS } from "@/lib/site";
 
 /* A page of its own for "how much does outsourced customer support cost"
    searches. Same panels and price picker as the home page's pricing section. */
@@ -29,7 +29,6 @@ export default function Pricing() {
               <li>No lock-in, 30 days&apos; notice</li>
               <li>Change plans anytime</li>
             </ul>
-            <p className="muted">{PRICING.note}</p>
           </div>
           <PricePicker />
         </div>
