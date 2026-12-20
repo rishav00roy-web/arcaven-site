@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMeta } from "@/lib/seo";
 import { COMPANY } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy Policy | Arcaven Solutions",
-  description: "What Arcaven Solutions collects through this website and its services, why, who it is shared with, and your rights.",
-  alternates: { canonical: "/privacy" },
-};
+  description:
+    "What Arcaven Solutions collects through this website and its services, why, who it is shared with, and your rights.",
+  path: "/privacy",
+});
 
 export default function Privacy() {
   return (

@@ -7,7 +7,7 @@ import { gsap } from "gsap";
    (kept whole per word so lines wrap cleanly). GSAP staggers the letters up
    into place, then draws an accent underline under "never". Screen readers
    get the plain sentence. */
-const FIRST = ["Customer", "support"];
+const FIRST = ["Shopify", "customer", "support"];
 const BEFORE = ["that"];
 const ACCENT = "never";
 const AFTER = ["clocks", "out."];
@@ -63,6 +63,8 @@ export default function HeroTitle() {
           </span>
         ))}
       </span>
+      {/* A space between the lines, so search engines read "support that",
+          not "supportthat". The lines are blocks, so nothing moves on screen. */}{" "}
       <span className="ht__line ht__line--offset" aria-hidden="true">
         {BEFORE.map((w) => (
           <span key={w}>

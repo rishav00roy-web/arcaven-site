@@ -7,6 +7,7 @@ import Explore from "@/components/Explore";
 import PlanSwitch from "@/components/PlanSwitch";
 import KeepHyphens from "@/components/KeepHyphens";
 import PricePicker from "@/components/PricePicker";
+import { pageMeta } from "@/lib/seo";
 import {
   CONTACT_HREF,
   COMPANY,
@@ -19,6 +20,8 @@ import {
   STEPS,
   TRUST,
 } from "@/lib/site";
+
+export const metadata = pageMeta({ title: SEO.title, description: SEO.description, path: "/" });
 
 const schema = [
   /* Lets Google show "Arcaven Solutions" as the site name instead of the bare domain. */
@@ -85,6 +88,11 @@ export default function Home() {
         <div className="wrap">
           <div className="hero__text">
             <HeroTitle />
+            {/* One plain sentence under the headline that says what Arcaven
+                does and for whom, for visitors and for AI answers. */}
+            <p className="hero__intro">
+              Outsourced customer support for Shopify and e-commerce brands in the US, UK, Canada and Australia.
+            </p>
             <HeroSlides />
           </div>
         </div>

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMeta } from "@/lib/seo";
 import { COMPANY } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Data Security & GDPR | Arcaven Solutions",
   description:
     "How Arcaven Solutions handles client data: agents work inside your VDI or cloud workspace, zero local data storage, NDAs and GDPR processor terms.",
-  alternates: { canonical: "/security" },
-};
+  path: "/security",
+});
 
 export default function Security() {
   return (

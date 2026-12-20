@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMeta } from "@/lib/seo";
 import { COMPANY } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms of Service | Arcaven Solutions",
-  description: "The terms for using the Arcaven Solutions website and for our customer support services: pilots, billing, notice and data.",
-  alternates: { canonical: "/terms" },
-};
+  description:
+    "The terms for using the Arcaven Solutions website and for our customer support services: pilots, billing, notice and data.",
+  path: "/terms",
+});
 
 export default function Terms() {
   return (
