@@ -214,6 +214,9 @@ p { text-wrap: pretty; }
 
 .pond canvas { display: block; width: 100%; height: 100%; }
 
+/* The koi's black outlines sit on their own layer over the faint pond, at full strength. */
+.pond.pond--lines[data-ready="true"] { opacity: 1; }
+
 /* Controls */
 .button {
   display: inline-flex;
