@@ -171,13 +171,16 @@
    */
   function createPond(opts) {
     const canvas = opts.canvas, ctx = canvas.getContext("2d");
+    /* Arcaven patch: the outlines may go on a canvas of their own (opts.lines), so a host can show them at full strength over a faint pond. */
+    const lcv = opts.lines || null, lctx = lcv ? lcv.getContext("2d") : ctx;
     const reduce = !!opts.reduce;
     const MOST = Math.max(3, Math.round(opts.most || VARIETY.length));
     const N = 10, RAMP = " .:-=+*#%@", SUB = [0.25, 0.25, 0.75, 0.25, 0.25, 0.75, 0.75, 0.75];
     let vw = 0, vh = 0, dpr = 1, cw = 10, ch = 13, cols = 0, rows = 0, K = 1.85;
     let t = 0, simT = 0, paused = false;
     let P = null;
-    let tileRGB, tileA, glyphRGB, glyphA, glyphCode, shade, wake, wakeTmp, tintRGB, tintA;
+    let tileRGB, tileA, glyphRGB, glyphA, glyphCode, shade, wake, wakeTmp, tintRGB, tintA, owner, ownKind, lineA, lineTile, lineCode, lineOf, stampId = 0;
+    const lined = [];
     const touched = [];
     let fish = [];
     const paws = [], rings = [], drops = [], food = [], bubbles = [];
@@ -210,11 +213,16 @@
       vw = w; vh = h;
       cw = clamp(Math.round(vw / 170), 6, 9); /* Arcaven patch: finer cells, a sharper silhouette */ ch = cw + 3; K = 1.85 * clamp(vw / 1000, 0.62, 1);
       canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
+      if (lcv) { lcv.width = canvas.width; lcv.height = canvas.height; }
       cols = Math.ceil(vw / cw); rows = Math.ceil(vh / ch);
       const n = cols * rows;
       tileRGB = new Uint32Array(n); tileA = new Float32Array(n); glyphRGB = new Uint32Array(n); glyphA = new Float32Array(n);
       glyphCode = new Uint16Array(n); shade = new Float32Array(n); wake = new Float32Array(n); wakeTmp = new Float32Array(n);
       tintRGB = new Uint32Array(n); tintA = new Float32Array(n);
+      /* Arcaven patch: which koi drew each cell this frame (as body 1 or fin 2), and the outline cells round them. */
+      owner = new Uint16Array(n); ownKind = new Uint8Array(n);
+      lineA = new Float32Array(n); lineTile = new Float32Array(n); lineCode = new Uint16Array(n); lineOf = new Uint16Array(n);
+      lined.length = 0;
       touched.length = 0;
     }
     const count = () => Math.round(room(vw, vh, MOST));
@@ -385,6 +393,7 @@
       const c0 = Math.max(0, Math.floor(Math.max(x0 - reach, 0) / cw)), c1 = Math.min(cols - 1, Math.floor(Math.min(x1 + reach, vw) / cw));
       const r0 = Math.max(0, Math.floor(Math.max(y0 - reach, 0) / ch)), r1 = Math.min(rows - 1, Math.floor(Math.min(y1 + reach, vh) / ch));
       if (c0 > c1 || r0 > r1) return;
+      const me = ++stampId;
       const diag = Math.hypot(cw, ch);
       /* A koi rising for food comes up toward the surface: brighter, its shadow further below it. */
       const depth = lerp(f.depth, 1, f.rise * 0.85);
@@ -445,7 +454,44 @@
           if (!tileA[i] && !glyphA[i]) touched.push(i);
           if (tile) { tileRGB[i] = pack(tile); tileA[i] = tA * dim; }
           if (gC) { glyphRGB[i] = pack(gC); glyphA[i] = gA * dim; glyphCode[i] = g.charCodeAt(0); }
+          if (kind !== 5) { owner[i] = me; ownKind[i] = kind === 2 ? 2 : 1; }
         }
+      }
+      outline(me, f, c0, c1, r0, r1, dimAt);
+    }
+
+    /*
+     * Arcaven patch: a black outline one cell wide round each koi's body, fins and tail, in the cells just outside
+     * it, with a glyph that follows the edge. It is kept apart from the koi's own cells and drawn last, clipped
+     * to the water outside the site's text boxes (opts.boxes), so under a box the koi look exactly as before.
+     */
+    function outline(me, f, c0, c1, r0, r1, dimAt) {
+      const a0 = Math.max(0, c0 - 1), a1 = Math.min(cols - 1, c1 + 1), b0 = Math.max(0, r0 - 1), b1 = Math.min(rows - 1, r1 + 1);
+      for (let r = b0; r <= b1; r++) for (let c = a0; c <= a1; c++) {
+        const i = r * cols + c, mine = owner[i] === me;
+        /* the body's line also runs where a fin meets it; a fin's own edge only borders open water */
+        if (mine && ownKind[i] === 1) continue;
+        let nx = 0, ny = 0, body = 0, fin = 0;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const rr = r + dr, cc = c + dc;
+          if (rr < 0 || cc < 0 || rr >= rows || cc >= cols) continue;
+          const j = rr * cols + cc;
+          if (owner[j] !== me) continue;
+          const wgt = dr && dc ? 0.5 : 1;
+          if (ownKind[j] === 1) { body++; nx += dc * wgt; ny += dr * ch / cw * wgt; }
+          else if (!mine) { fin++; }
+        }
+        if (!body && !fin) continue;
+        if (!body) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          const rr = r + dr, cc = c + dc;
+          if ((dr || dc) && rr >= 0 && cc >= 0 && rr < rows && cc < cols && owner[rr * cols + cc] === me) { nx += dc; ny += dr * ch / cw; }
+        }
+        /* solid black: only the fade under the hero title and a koi coming or going lighten it */
+        const k = (body ? 1 : 0.85) * f.seen * dimAt(c * cw + cw / 2, r * ch + ch / 2);
+        if (!lineA[i]) lined.push(i);
+        lineOf[i] = me; lineCode[i] = lineGlyph(-ny, nx).charCodeAt(0);
+        lineA[i] = k; lineTile[i] = body && mine ? 0 : k;
       }
     }
 
@@ -771,7 +817,9 @@
     }
 
     function render() {
-      for (const i of touched) { tileA[i] = 0; glyphA[i] = 0; tintA[i] = 0; }
+      for (const i of touched) { tileA[i] = 0; glyphA[i] = 0; tintA[i] = 0; owner[i] = 0; }
+      for (const i of lined) lineA[i] = 0;
+      lined.length = 0; stampId = 0;
       touched.length = 0;
       shade.fill(0);
       /* Koi fade under the title and ease back in around it: a clear space for the clock, and the letters take on their colour. */
@@ -832,9 +880,40 @@
         if (glyphRGB[i] !== fill) { fill = glyphRGB[i]; ctx.fillStyle = css(fill); }
         ctx.globalAlpha = glyphA[i]; ctx.fillText(String.fromCharCode(glyphCode[i]), (i % cols) * cw + cw / 2, ((i / cols) | 0) * ch + ch / 2);
       }
+      drawLines();
       drawFood();
       for (const p of paws) drawPaw(p);
       ctx.globalAlpha = 1;
+    }
+
+    /* Arcaven patch: the black outlines, only on water outside the text boxes, cut exactly along each box's rounded edge. */
+    function drawLines() {
+      const g = lctx;
+      if (lcv) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, lcv.width, lcv.height); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.font = ctx.font; g.textAlign = "center"; g.textBaseline = "middle"; }
+      if (!lined.length) return;
+      const boxes = opts.boxes ? opts.boxes() : null;
+      g.save();
+      if (boxes && boxes.length) {
+        g.beginPath();
+        g.rect(0, 0, vw, vh);
+        for (const b of boxes) {
+          if (g.roundRect && b.radius) g.roundRect(b.left, b.top, b.width, b.height, b.radius);
+          else g.rect(b.left, b.top, b.width, b.height);
+        }
+        g.clip("evenodd");
+      }
+      g.fillStyle = "#000";
+      for (const i of lined) {
+        /* a koi drawn later (nearer the surface) covers this outline */
+        if (!(lineA[i] > 0) || !(lineTile[i] > 0) || (owner[i] && owner[i] > lineOf[i])) continue;
+        const x = (i % cols) * cw, y = ((i / cols) | 0) * ch;
+        g.globalAlpha = lineTile[i]; g.fillRect(x, y, cw, ch);
+      }
+      for (const i of lined) {
+        if (!(lineA[i] > 0) || (owner[i] && owner[i] > lineOf[i])) continue;
+        g.globalAlpha = lineA[i]; g.fillText(String.fromCharCode(lineCode[i]), (i % cols) * cw + cw / 2, ((i / cols) | 0) * ch + ch / 2);
+      }
+      g.restore();
     }
 
     /* From scratch: the shoal, then a few seconds of swimming so it starts in natural curves. */
