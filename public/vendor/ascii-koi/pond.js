@@ -177,7 +177,7 @@
     let vw = 0, vh = 0, dpr = 1, cw = 10, ch = 13, cols = 0, rows = 0, K = 1.85;
     let t = 0, simT = 0, paused = false;
     let P = null;
-    let tileRGB, tileA, glyphRGB, glyphA, glyphCode, shade, wake, wakeTmp, tintRGB, tintA;
+    let tileRGB, tileA, glyphRGB, glyphA, glyphCode, shade, wake, wakeTmp, tintRGB, tintA, owner, ownKind, stampId = 0;
     const touched = [];
     let fish = [];
     const paws = [], rings = [], drops = [], food = [], bubbles = [];
@@ -215,6 +215,8 @@
       tileRGB = new Uint32Array(n); tileA = new Float32Array(n); glyphRGB = new Uint32Array(n); glyphA = new Float32Array(n);
       glyphCode = new Uint16Array(n); shade = new Float32Array(n); wake = new Float32Array(n); wakeTmp = new Float32Array(n);
       tintRGB = new Uint32Array(n); tintA = new Float32Array(n);
+      /* Arcaven patch: which koi drew each cell this frame (and as body 1 or fin 2), for the outlines. */
+      owner = new Uint16Array(n); ownKind = new Uint8Array(n);
       touched.length = 0;
     }
     const count = () => Math.round(room(vw, vh, MOST));
@@ -385,6 +387,7 @@
       const c0 = Math.max(0, Math.floor(Math.max(x0 - reach, 0) / cw)), c1 = Math.min(cols - 1, Math.floor(Math.min(x1 + reach, vw) / cw));
       const r0 = Math.max(0, Math.floor(Math.max(y0 - reach, 0) / ch)), r1 = Math.min(rows - 1, Math.floor(Math.min(y1 + reach, vh) / ch));
       if (c0 > c1 || r0 > r1) return;
+      const me = ++stampId;
       const diag = Math.hypot(cw, ch);
       /* A koi rising for food comes up toward the surface: brighter, its shadow further below it. */
       const depth = lerp(f.depth, 1, f.rise * 0.85);
@@ -445,7 +448,48 @@
           if (!tileA[i] && !glyphA[i]) touched.push(i);
           if (tile) { tileRGB[i] = pack(tile); tileA[i] = tA * dim; }
           if (gC) { glyphRGB[i] = pack(gC); glyphA[i] = gA * dim; glyphCode[i] = g.charCodeAt(0); }
+          if (kind !== 5) { owner[i] = me; ownKind[i] = kind === 2 ? 2 : 1; }
         }
+      }
+      outline(me, c0, c1, r0, r1, Kc, alphaBase, dimAt);
+    }
+
+    /*
+     * Arcaven patch: a crisp navy outline one cell wide around each koi, drawn in the cells just outside its body
+     * and fins (fins more lightly), with a glyph that follows the edge. Over a deeper koi it also separates the two.
+     */
+    function outline(me, c0, c1, r0, r1, Kc, alphaBase, dimAt) {
+      const a0 = Math.max(0, c0 - 1), a1 = Math.min(cols - 1, c1 + 1), b0 = Math.max(0, r0 - 1), b1 = Math.min(rows - 1, r1 + 1);
+      const ink = mixC(P.ink, Kc.black, 0.25);
+      for (let r = b0; r <= b1; r++) for (let c = a0; c <= a1; c++) {
+        const i = r * cols + c, mine = owner[i] === me;
+        /* the body's outline also runs where a fin meets it; a fin's own edge only borders open water */
+        if (mine && ownKind[i] === 1) continue;
+        let nx = 0, ny = 0, body = 0, fin = 0;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const rr = r + dr, cc = c + dc;
+          if (rr < 0 || cc < 0 || rr >= rows || cc >= cols) continue;
+          const j = rr * cols + cc;
+          if (owner[j] !== me) continue;
+          const wgt = dr && dc ? 0.5 : 1, isBody = ownKind[j] === 1;
+          if (isBody) { body++; nx += dc * wgt; ny += dr * ch / cw * wgt; }
+          else if (!mine) fin++;
+        }
+        if (!body && !fin) continue;
+        if (!body) {
+          /* fins: recompute the direction from fin neighbours */
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const rr = r + dr, cc = c + dc;
+            if ((dr || dc) && rr >= 0 && cc >= 0 && rr < rows && cc < cols && owner[rr * cols + cc] === me) { nx += dc; ny += dr * ch / cw; }
+          }
+        }
+        const dim = dimAt(c * cw + cw / 2, r * ch + ch / 2), k = (body ? 1 : 0.75) * alphaBase * dim;
+        if (!tileA[i] && !glyphA[i]) touched.push(i);
+        /* the edge runs across the direction of the koi from here */
+        glyphCode[i] = lineGlyph(-ny, nx).charCodeAt(0); glyphRGB[i] = pack(mul(ink, 0.6)); glyphA[i] = 0.9 * k;
+        tileRGB[i] = pack(ink); tileA[i] = Math.max(body && mine ? 0 : tileA[i] * 0.5, (body ? 0.62 : 0.45) * k);
+        tintA[i] = 0;
       }
     }
 
@@ -771,7 +815,8 @@
     }
 
     function render() {
-      for (const i of touched) { tileA[i] = 0; glyphA[i] = 0; tintA[i] = 0; }
+      for (const i of touched) { tileA[i] = 0; glyphA[i] = 0; tintA[i] = 0; owner[i] = 0; }
+      stampId = 0;
       touched.length = 0;
       shade.fill(0);
       /* Koi fade under the title and ease back in around it: a clear space for the clock, and the letters take on their colour. */
