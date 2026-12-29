@@ -137,6 +137,9 @@ export default function Home() {
               <li>No lock-in, 30 days&apos; notice</li>
               <li>Change plans anytime</li>
             </ul>
+            <a className="link" href="/pricing">
+              More about pricing
+            </a>
           </div>
           <PricePicker />
         </div>
@@ -159,6 +162,9 @@ export default function Home() {
                 Customers in {MARKETS.slice(0, -1).join(", ")} and{" "}
                 {MARKETS.at(-1)}.
               </p>
+              <a className="link" href="/services/24-7-customer-support">
+                More about 24/7 customer support
+              </a>
               <DayFigure />
             </div>
             <ol className="day">
