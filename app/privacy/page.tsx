@@ -12,10 +12,10 @@ export const metadata: Metadata = pageMeta({
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy" updated="7 December 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" updated="3 January 2027">
       <p>
         This policy explains what {COMPANY.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects when you use this website or
-        work with us, why, and what you can ask us to do with it. We are based in India and serve e-commerce brands in the
+        work with us, why, and what you can ask us to do with it. We are based in India and serve businesses in the
         United States, United Kingdom, Canada, Australia, New Zealand, Ireland and other English-speaking markets.
       </p>
       <p>
@@ -43,9 +43,9 @@ export default function Privacy() {
           without following you to other sites. Our host, Vercel, also keeps standard server logs.
         </li>
         <li>
-          <strong>Your browser.</strong> We set no cookies. Your browser keeps two small notes: whether you closed the
-          &ldquo;Ask our AI&rdquo; tip, and whether the page switched to a lighter display mode on a slower device. Neither
-          is sent to us.
+          <strong>Your browser.</strong> We set no cookies. Your browser keeps up to three small notes: whether you closed
+          the &ldquo;Ask our AI&rdquo; tip, whether the page switched to a lighter display mode on a slower device, and
+          whether you turned off visit counting by adding <code>?count=off</code> to a page address. None is sent to us.
         </li>
       </ul>
 

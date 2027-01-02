@@ -62,7 +62,7 @@ export default function SiteFooter() {
         </p>
       </KoiReward>
       <div className="wrap footer__bottom">
-        <p>© 2026 {COMPANY.name}</p>
+        <p>© {new Date().getFullYear()} {COMPANY.name}</p>
         <p>
           Koi pond: <a href="https://github.com/pursurer/ascii-koi" target="_blank" rel="noopener noreferrer">ASCII Koi</a> by
           pursurer, MIT licence. Line figure:{" "}

@@ -215,7 +215,7 @@ export const FAQ = [
   },
 ];
 
-export const TRUST = ["JPMorgan Chase", "Citi", "Three UK", "Shopify Ecosystems"];
+export const TRUST = ["JPMorgan Chase", "Citi", "Three UK"];
 
 export const LEGAL = [
   { label: "Privacy Policy", href: "/privacy" },
