@@ -272,5 +272,5 @@ export const PRICING = {
     "Busy every day, slammed on launch days.",
     "Big volume. We'll staff it like you're our only client.",
   ],
-  note: "AI prices as listed, above 10k by quote. People and Both prices are examples for now.",
+  note: "AI prices as listed, above 10k by quote. People and Both prices are examples: every business needs something different, so your quote is built around yours.",
 };
