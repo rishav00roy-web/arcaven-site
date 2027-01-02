@@ -15,6 +15,7 @@ export const COMPANY = {
 export const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/arcaven-solutions/" },
   { label: "X (Twitter)", href: "https://x.com/ArcavenSolution" },
+  { label: "Clutch", href: "https://clutch.co/profile/arcaven-solutions" },
 ] as const;
 
 /* Two verses the company keeps close, set quietly in the footer. */
