@@ -837,6 +837,7 @@ p { text-wrap: pretty; }
 }
 
 .plans__for { margin: 1rem 0 2rem; color: var(--muted); }
+.plans__more { margin-top: 1.25rem; }
 
 /* The live demo: one outlined chat window, messages over the input. */
 .demo {

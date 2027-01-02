@@ -132,7 +132,7 @@ export default function ContactForm() {
                 type="email"
                 autoComplete="email"
                 inputMode="email"
-                placeholder="you@yourstore.com"
+                placeholder="you@yourbusiness.com"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}

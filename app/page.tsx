@@ -130,7 +130,8 @@ export default function Home() {
             </h2>
             <p className="muted">
               Choose who answers, slide to your ticket volume, and see roughly
-              what it costs. Your exact quote comes after we hear about your store.
+              what it costs. Your exact quote comes after we hear about your
+              business.
             </p>
             <ul className="pricing__points">
               <li>AI setup from $199, one time</li>
@@ -191,8 +192,8 @@ export default function Home() {
               Our operations leadership comes from team leadership at JPMorgan
               Chase and billing disputes at Citi, with years of Tier-1 US and UK
               operations across banking, telecom (Three UK) and US Healthcare
-              IT. Arcaven Solutions brings that discipline to growing e-commerce
-              brands, minus the call-centre feel.
+              IT. Arcaven Solutions brings that discipline to growing
+              businesses, minus the call-centre feel.
             </p>
           </details>
           <p className="trust">

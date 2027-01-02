@@ -8,7 +8,7 @@ export const COMPANY = {
   email: "hello@arcaven.solutions",
   /* The only address shown on the site; an alias of the same inbox. */
   desk: "desk@arcaven.solutions",
-  region: "Serving English-speaking e-commerce brands worldwide",
+  region: "Serving English-speaking businesses worldwide",
 } as const;
 
 /* The company's own social profiles: footer, menu and the schema's sameAs. */
@@ -50,25 +50,25 @@ export const SERVICES: Service[] = [
   {
     id: "ai-agents",
     name: "AI support agents",
-    pitch: "An agent that knows your store, answering at 3 AM.",
+    pitch: "An agent that knows your business, answering at 3 AM.",
     detail:
-      "A chat and email agent trained on your products, policies and order data. It answers the repeat questions in your brand voice, day and night, and hands anything tricky to a person on our team.",
-    includes: ["Where is my order", "Sizing and product questions", "Returns and exchanges", "Hand-off to a human"],
+      "A chat and email agent trained on your products, services and policies. It answers the repeat questions in your brand voice, day and night, and hands anything tricky to a person on our team.",
+    includes: ["Where is my order", "Product and service questions", "Returns and exchanges", "Hand-off to a human"],
   },
   {
     id: "support",
     name: "Human inbox support",
     pitch: "Real people, in your brand's voice.",
     detail:
-      "Fast, friendly, on-brand responses across Email, Live Chat, Instagram DMs, and Facebook Messages. We handle sizing questions, product inquiries, and pre-sale conversions.",
+      "Fast, friendly, on-brand responses across Email, Live Chat, Instagram DMs, and Facebook Messages. We handle everyday questions, product and service inquiries, and pre-sale chats.",
     includes: ["Email", "Live chat", "Instagram DMs", "Facebook Messenger"],
   },
   {
     id: "orders",
     name: "Orders and back-office",
-    pitch: "The Shopify chores, gone.",
+    pitch: "The order admin, gone.",
     detail:
-      "Order tracking (“Where is my order?”), address edits, cancellations, exchanges, return portals, and inventory updates, handled directly inside your Shopify dashboard.",
+      "Order tracking (“Where is my order?”), address edits, cancellations, exchanges, return portals, and inventory updates, handled directly inside the tools you already use, Shopify included.",
     includes: ["Order tracking", "Address edits", "Cancellations and exchanges", "Inventory updates"],
   },
   {
@@ -100,7 +100,7 @@ export const SERVICES: Service[] = [
     name: "Support insights",
     pitch: "Find out why customers write in.",
     detail:
-      "A monthly read-out of what your customers ask about, how fast they hear back, and the fixes to your store or policies that would stop the tickets coming.",
+      "A monthly read-out of what your customers ask about, how fast they hear back, and the fixes to your product, website or policies that would stop the tickets coming.",
     includes: ["Ticket themes", "Response times", "Fix recommendations", "Monthly report"],
   },
 ];
@@ -120,6 +120,8 @@ type Plan = {
   name: string;
   line: string;
   bestFor: string;
+  /* The page that goes deeper on this plan. */
+  more: { label: string; href: string };
   flow: { who: string; text: string }[];
 };
 
@@ -128,7 +130,8 @@ export const PLANS: Plan[] = [
     id: "people",
     name: "People",
     line: "A dedicated team answers every message.",
-    bestFor: "Brands that want a human voice on every reply.",
+    bestFor: "Businesses that want a human voice on every reply.",
+    more: { label: "More about human inbox support", href: "/services/outsourced-customer-service" },
     flow: [
       { who: "Customer", text: "Hi, can I swap my order to a medium?" },
       { who: "Arcaven Solutions team", text: "Done. Your medium ships today, and here's the new tracking link." },
@@ -139,7 +142,8 @@ export const PLANS: Plan[] = [
     id: "ai",
     name: "AI agents",
     line: "An agent answers instantly, around the clock.",
-    bestFor: "Stores with lots of repeat questions.",
+    bestFor: "Businesses with lots of repeat questions.",
+    more: { label: "More about AI support agents", href: "/services/ai-customer-service-agent" },
     flow: [
       { who: "Customer", text: "Where's my order? It's the middle of the night here." },
       { who: "AI agent", text: "It's out for delivery and should arrive by 5 PM today." },
@@ -150,7 +154,8 @@ export const PLANS: Plan[] = [
     id: "hybrid",
     name: "Both",
     line: "The agent answers first. The team takes what it can't solve.",
-    bestFor: "Most growing brands. Our recommendation.",
+    bestFor: "Most growing businesses. Our recommendation.",
+    more: { label: "More about 24/7 customer support", href: "/services/24-7-customer-support" },
     flow: [
       { who: "Customer", text: "My parcel says delivered, but it isn't here." },
       { who: "AI agent", text: "Sorry about that. I'm passing this to a teammate now." },
@@ -198,7 +203,7 @@ export const FAQ = [
   },
   {
     q: "How much does outsourced customer support cost?",
-    a: "AI agents start at $249 a month, with a one-time AI setup from $199. People and Both plans depend on your volume: the price picker above shows examples, and your exact quote comes after we hear about your store.",
+    a: "AI agents start at $249 a month, with a one-time AI setup from $199. People and Both plans depend on your volume: the price picker above shows examples, and your exact quote comes after we hear about your business.",
   },
   {
     q: "What hours do you cover?",
@@ -221,7 +226,7 @@ export const LEGAL = [
 export const NAV = [
   { label: "Services", href: "/#services" },
   { label: "Plans", href: "/#plans" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Pricing", href: "/pricing" },
   { label: "How it works", href: "/#how" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
@@ -255,8 +260,8 @@ export const PRICING = {
     { key: "both" as PlanKey, label: "Both", line: "The agent answers first, the team takes the rest.", prices: [399, 699, 1099, 1799, 2799] },
   ],
   captions: [
-    "A small store finding its feet.",
-    "Steady orders, steady questions.",
+    "A small business finding its feet.",
+    "Steady customers, steady questions.",
     "Growing fast. The inbox is growing faster.",
     "Busy every day, slammed on launch days.",
     "Big volume. We'll staff it like you're our only client.",

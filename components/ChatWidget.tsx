@@ -208,7 +208,7 @@ export default function ChatWidget() {
             </a>
             .
           </p>
-          <p className="chatbox__note">AI answers can be wrong. Prices are examples until we hear about your store.</p>
+          <p className="chatbox__note">AI answers can be wrong. Prices are examples until we hear about your business.</p>
         </section>
       )}
 

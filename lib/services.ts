@@ -45,7 +45,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: "How much does an AI support agent cost?",
-        a: "AI agents start at $249 a month, with a one-time setup from $199. The price picker on our home page shows the steps by ticket volume.",
+        a: "AI agents start at $249 a month, with a one-time setup from $199. The price picker on our pricing page shows the steps by ticket volume.",
       },
     ],
   },
@@ -68,7 +68,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: "How do you keep our brand voice?",
-        a: "We start by learning your tone, your policies and your saved replies, and we write the playbook down so every reply sounds like your store.",
+        a: "We start by learning your tone, your policies and your saved replies, and we write the playbook down so every reply sounds like your business.",
       },
       {
         q: "Is there a long-term contract?",

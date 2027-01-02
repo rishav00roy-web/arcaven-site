@@ -36,7 +36,7 @@ export default function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="label">On this page</p>
+          <p className="label">Explore</p>
           <ul>
             {NAV.map((n) => (
               <li key={n.href}>
