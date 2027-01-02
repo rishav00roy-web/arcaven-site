@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import ChatWidget from "@/components/ChatWidget";
 import KoiPond from "@/components/KoiPond";
@@ -8,6 +7,7 @@ import Motion from "@/components/Motion";
 import Quality from "@/components/Quality";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import VisitCount from "@/components/VisitCount";
 import { COMPANY, SEO } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ChatWidget />
         <Quality />
         <LiquidGlass />
-        <Analytics />
+        <VisitCount />
       </body>
     </html>
   );

@@ -89,6 +89,9 @@ export default async function ServicePage({ params }: Props) {
             <a className="hero__cta service-page__cta" href={CONTACT_HREF}>
               <span aria-hidden="true">+</span> Send us a message
             </a>
+            <a className="link" href="/pricing">
+              See pricing
+            </a>
           </div>
 
           <div className="legal">
@@ -129,7 +132,7 @@ export default async function ServicePage({ params }: Props) {
                 const s = o.own ?? SERVICES.find((x) => x.id === o.id);
                 return s ? (
                   <li key={o.slug}>
-                    <a href={servicePath(o.slug)}>{s.name}</a>
+                    <a href={servicePath(o.slug)}>{s.name}</a>. {s.pitch}
                   </li>
                 ) : null;
               })}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
+import { SERVICE_PAGES, servicePath } from "@/lib/services";
 import { COMPANY, CONTACT_HREF, PLANS, SERVICES, SOCIAL } from "@/lib/site";
 import { lockScroll, scrollToHash } from "@/components/Motion";
 import Icon from "@/components/Icon";
@@ -18,13 +19,17 @@ type Item = { label: string; href: string };
 const COLUMNS: { title: string; items: Item[] }[] = [
   {
     title: "Services",
-    items: SERVICES.map((s) => ({ label: s.name, href: "/#services" })),
+    /* Each service opens its own page, not the list on the home page. */
+    items: SERVICE_PAGES.flatMap((p) => {
+      const s = p.own ?? SERVICES.find((x) => x.id === p.id);
+      return s ? [{ label: s.name, href: servicePath(p.slug) }] : [];
+    }),
   },
   {
     title: "Plans",
     items: [
       ...PLANS.map((p) => ({ label: p.name, href: "/#plans" })),
-      { label: "Pricing", href: "/#pricing" },
+      { label: "Pricing", href: "/pricing" },
     ],
   },
   {
@@ -161,8 +166,12 @@ export default function SiteMenu() {
   }
 
   function go(e: React.MouseEvent, href: string) {
-    /* On the home page, close the menu and then glide; elsewhere the link opens the home page. */
-    if (!href.startsWith("/#") || window.location.pathname !== "/") return;
+    /* On the home page, close the menu and then glide; other pages
+       load normally, with the menu closing so it isn't still open on Back. */
+    if (!href.startsWith("/#") || window.location.pathname !== "/") {
+      if (href.startsWith("/") && !e.metaKey && !e.ctrlKey && !e.shiftKey) setOpen(false);
+      return;
+    }
     e.preventDefault();
     after.current = href.slice(1);
     setOpen(false);

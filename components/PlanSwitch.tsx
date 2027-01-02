@@ -62,6 +62,11 @@ export default function PlanSwitch() {
           <a className="button" href={CONTACT_HREF}>
             Ask about {plan.id === "hybrid" ? "both" : plan.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
           </a>
+          <p className="plans__more">
+            <a className="link" href={plan.more.href}>
+              {plan.more.label}
+            </a>
+          </p>
         </div>
         <LiveChat key={plan.id} plan={plan} />
       </div>
@@ -107,7 +112,7 @@ function LiveChat({ plan }: { plan: Plan }) {
   return (
     <div className="demo">
       <header className="demo__head">
-        <p className="demo__title">Your store&rsquo;s inbox</p>
+        <p className="demo__title">Your support inbox</p>
         <p className="demo__plan">{plan.name} plan</p>
       </header>
 
@@ -147,7 +152,7 @@ function LiveChat({ plan }: { plan: Plan }) {
 
       <form className="demo__form" onSubmit={send}>
         <label className="sr-only" htmlFor={`demo-input-${plan.id}`}>
-          Write to the store as a customer
+          Write in as a customer
         </label>
         <input
           id={`demo-input-${plan.id}`}

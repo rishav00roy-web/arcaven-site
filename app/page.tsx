@@ -93,6 +93,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Who runs it comes first: the proof a new visitor looks for. */}
+      <section className="section" id="about" aria-labelledby="about-title">
+        <div className="panel about">
+          <h2 id="about-title" className="display display--md reveal">
+            Run by people who handled disputes at Citi.
+          </h2>
+          <details className="about__more">
+            <summary>Read the story</summary>
+            <p>
+              Our operations leadership comes from team leadership at JPMorgan
+              Chase and billing disputes at Citi, with years of Tier-1 US and UK
+              operations across banking, telecom (Three UK) and US Healthcare
+              IT. Arcaven Solutions brings that discipline to growing
+              businesses, minus the call-centre feel.
+            </p>
+          </details>
+          <p className="trust">
+            <span className="label">Operations leadership at</span>
+            {TRUST.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </p>
+        </div>
+      </section>
+
       <section
         className="section"
         id="services"
@@ -130,7 +155,8 @@ export default function Home() {
             </h2>
             <p className="muted">
               Choose who answers, slide to your ticket volume, and see roughly
-              what it costs. Your exact quote comes after we hear about your store.
+              what it costs. Your exact quote comes after we hear about your
+              business.
             </p>
             <ul className="pricing__points">
               <li>AI setup from $199, one time</li>
@@ -177,30 +203,6 @@ export default function Home() {
               ))}
             </ol>
           </div>
-        </div>
-      </section>
-
-      <section className="section" id="about" aria-labelledby="about-title">
-        <div className="panel about">
-          <h2 id="about-title" className="display display--md reveal">
-            Run by people who handled disputes at Citi.
-          </h2>
-          <details className="about__more">
-            <summary>Read the story</summary>
-            <p>
-              Our operations leadership comes from team leadership at JPMorgan
-              Chase and billing disputes at Citi, with years of Tier-1 US and UK
-              operations across banking, telecom (Three UK) and US Healthcare
-              IT. Arcaven Solutions brings that discipline to growing e-commerce
-              brands, minus the call-centre feel.
-            </p>
-          </details>
-          <p className="trust">
-            <span className="label">Operations leadership at</span>
-            {TRUST.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </p>
         </div>
       </section>
 

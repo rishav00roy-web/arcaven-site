@@ -51,6 +51,9 @@ export default function Pricing() {
                 <p>
                   {p.line} {p.bestFor}
                 </p>
+                <p>
+                  <a href={p.more.href}>{p.more.label}</a>
+                </p>
               </div>
             ))}
           </div>
