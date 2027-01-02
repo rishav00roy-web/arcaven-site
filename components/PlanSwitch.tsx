@@ -116,7 +116,7 @@ function LiveChat({ plan }: { plan: Plan }) {
         <p className="demo__plan">{plan.name} plan</p>
       </header>
 
-      <ol className="chat" ref={logRef} aria-label={`How ${plan.name} handles a message`} aria-live="polite" data-lenis-prevent>
+      <ol className="chat" ref={logRef} aria-label={`How ${plan.name} handles a message`} aria-live="polite" data-lenis-prevent data-clarity-mask="true">
         {lines.map((m, i) =>
           m.who === "Your brand" ? (
             <li key={i} className="chat__aside" style={{ animationDelay: `${i * 0.45}s` }}>

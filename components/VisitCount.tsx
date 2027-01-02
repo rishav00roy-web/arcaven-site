@@ -1,23 +1,10 @@
 "use client";
 
 import { Analytics } from "@vercel/analytics/next";
+import { notCounted } from "@/lib/consent";
 
-/* Vercel Web Analytics, with a way to leave your own visits out. Open any
-   page once with ?count=off to stop this browser being counted, and with
-   ?count=on to count it again. */
-const KEY = "arcaven:count";
-
-function skipped() {
-  try {
-    const q = new URLSearchParams(window.location.search).get("count");
-    if (q === "off") localStorage.setItem(KEY, "off");
-    if (q === "on") localStorage.removeItem(KEY);
-    return localStorage.getItem(KEY) === "off";
-  } catch {
-    return false;
-  }
-}
-
+/* Vercel Web Analytics, which uses no cookies, minus browsers that opted out
+   with ?count=off (see lib/consent.ts). */
 export default function VisitCount() {
-  return <Analytics beforeSend={(event) => (skipped() ? null : event)} />;
+  return <Analytics beforeSend={(event) => (notCounted() ? null : event)} />;
 }

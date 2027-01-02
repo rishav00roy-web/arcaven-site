@@ -153,7 +153,7 @@ export default function ChatWidget() {
             </button>
           </header>
 
-          <ol className="chatbox__log" ref={logRef} aria-live="polite">
+          <ol className="chatbox__log" ref={logRef} aria-live="polite" data-clarity-mask="true">
             {msgs.map((m, i) => (
               <li key={i} data-role={m.role}>
                 <p className="chatbox__bubble">
