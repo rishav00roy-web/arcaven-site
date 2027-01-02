@@ -80,8 +80,6 @@ export default function KoiPond() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* Phones get the same pond with fewer koi, drawn less often. */
-    const phone = window.matchMedia("(max-width: 640px)").matches;
     let pond: Pond | null = null;
     let cancelled = false;
     let started = false;
@@ -107,10 +105,10 @@ export default function KoiPond() {
         pond = lib.createPond({
           canvas,
           reduce,
-          most: phone ? 5 : 9,
+          most: 9,
           /* Sharp enough at 2x; lite quality draws at 1x and about 30 fps. */
-          dpr: () => (isLite() ? 1 : Math.min(phone ? 1.5 : 2, window.devicePixelRatio || 1)),
-          gap: () => (isLite() || phone ? 32 : 12),
+          dpr: () => (isLite() ? 1 : Math.min(2, window.devicePixelRatio || 1)),
+          gap: () => (isLite() ? 32 : 12),
           palette: () => PALETTE,
           koi: koiColours,
           /* The canvas fills the viewport, so viewport coordinates are canvas coordinates. */
