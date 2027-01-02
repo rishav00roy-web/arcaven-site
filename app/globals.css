@@ -316,6 +316,24 @@ p { text-wrap: pretty; }
 
 .header__cta { margin-left: auto; }
 
+/* Wide screens show the two most wanted pages without opening the menu. */
+.header__nav { display: none; }
+
+@media (min-width: 900px) {
+  .header__nav { display: flex; gap: 1.75rem; margin-left: auto; }
+  .header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .header__nav a:hover { color: var(--accent-text); }
+  .header__nav + .header__cta { margin-left: 0; }
+}
+
 .menu-btn {
   display: inline-flex;
   align-items: center;
@@ -524,6 +542,8 @@ p { text-wrap: pretty; }
 .hero__dots button:hover::before { background: var(--ink); }
 .hero__dots button:active::before { transform: scale(0.8); }
 
+.hero__links { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+
 .hero__cta {
   justify-self: start;
   display: inline-flex;
@@ -565,7 +585,8 @@ p { text-wrap: pretty; }
   .hero__row { grid-template-columns: 2rem minmax(0, 1fr); }
   .hero__fact { grid-column: 2; }
   .hero__controls { grid-template-columns: auto auto; justify-content: space-between; row-gap: 0.75rem; }
-  .hero__cta { grid-row: 2; grid-column: 1 / -1; }
+  .hero__links { grid-row: 2; grid-column: 1 / -1; }
+  .hero__arrows { justify-self: end; }
 }
 
 

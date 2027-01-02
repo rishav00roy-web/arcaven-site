@@ -33,9 +33,14 @@ export default function HeroSlides() {
             <button key={s.label} type="button" aria-label={s.label} aria-pressed={n === i} onClick={() => go(n)} />
           ))}
         </div>
-        <a className="hero__cta" href={CONTACT_HREF}>
-          <span aria-hidden="true">+</span> Send us a message
-        </a>
+        <div className="hero__links">
+          <a className="hero__cta" href={CONTACT_HREF}>
+            <span aria-hidden="true">+</span> Send us a message
+          </a>
+          <a className="hero__cta" href="/pricing">
+            <span aria-hidden="true">+</span> See pricing
+          </a>
+        </div>
         <div className="hero__arrows">
           <button type="button" aria-label="Previous fact" onClick={() => go(i - 1)}>
             <Icon name="arrow-left" size={22} />

@@ -232,6 +232,12 @@ export const NAV = [
   { label: "Contact", href: "/#contact" },
 ];
 
+/* The two links beside the wordmark on wide screens. */
+export const HEADER_NAV = [
+  { label: "Services", href: "/#services" },
+  { label: "Pricing", href: "/pricing" },
+];
+
 export const CONTACT = {
   headline: "Tell us about your inbox.",
   sub: "Four quick questions and your email. We reply within 2 business hours.",
