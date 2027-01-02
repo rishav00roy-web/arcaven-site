@@ -1,3 +1,4 @@
+import CookieSettings from "@/components/CookieSettings";
 import KoiReward from "@/components/KoiReward";
 import { COMPANY, CONTACT_HREF, LEGAL, NAV, SCRIPTURE, SOCIAL } from "@/lib/site";
 
@@ -53,6 +54,9 @@ export default function SiteFooter() {
                 <a href={n.href}>{n.label}</a>
               </li>
             ))}
+            <li>
+              <CookieSettings />
+            </li>
           </ul>
         </div>
       </div>

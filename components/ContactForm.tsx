@@ -84,7 +84,7 @@ export default function ContactForm() {
   const chosen = q ? answers[q.key] ?? [] : [];
 
   return (
-    <form className="form quiz" onSubmit={onSubmit}>
+    <form className="form quiz" onSubmit={onSubmit} data-clarity-mask="true">
       <div className="quiz__top">
         <p className="quiz__step" aria-live="polite">
           Step {step + 1} of {TOTAL}

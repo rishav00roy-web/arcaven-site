@@ -43,16 +43,24 @@ export default function Privacy() {
           without following you to other sites. Our host, Vercel, also keeps standard server logs.
         </li>
         <li>
-          <strong>Your browser.</strong> We set no cookies. Your browser keeps up to three small notes: whether you closed
-          the &ldquo;Ask our AI&rdquo; tip, whether the page switched to a lighter display mode on a slower device, and
-          whether you turned off visit counting by adding <code>?count=off</code> to a page address. None is sent to us.
+          <strong>Visit recordings, only if you accept cookies.</strong> If you choose Accept, Microsoft Clarity sets
+          cookies and records how you use this site: the pages you open, clicks, scrolling, and details such as your device,
+          browser and approximate location. We use this to find and fix what is confusing. What you type, your chat messages
+          and your contact form answers are hidden from recordings. If you choose Decline, or do not answer, Clarity does
+          not load. You can change your mind at any time with &ldquo;Cookie settings&rdquo; at the bottom of every page.
+        </li>
+        <li>
+          <strong>Your browser.</strong> There are no cookies unless you accept them. Your browser also keeps up to four small
+          notes: your cookie choice, whether you closed the &ldquo;Ask our AI&rdquo; tip, whether the page switched to a
+          lighter display mode on a slower device, and whether you turned off visit counting by adding{" "}
+          <code>?count=off</code> to a page address. None is sent to us.
         </li>
       </ul>
 
       <h2>Why we use it</h2>
       <p>
         To answer your enquiry and quote for our services (steps you ask for before a contract), to keep the site and chat
-        working and free of abuse, and to understand which pages are useful (our legitimate interests). We do not sell
+        working and free of abuse, and to understand which pages are useful (our legitimate interests). Visit recordings happen only with your consent. We do not sell
         personal data, and we do not use it for advertising.
       </p>
 
@@ -66,6 +74,14 @@ export default function Privacy() {
       <h2>Who else handles data</h2>
       <ul>
         <li>Vercel Inc. (United States): hosting and visit statistics.</li>
+        <li>
+          Microsoft Corporation (United States): visit recordings through Clarity, if you accept cookies. Microsoft also
+          handles this data under its own{" "}
+          <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer">
+            Privacy Statement
+          </a>
+          .
+        </li>
         <li>Groq, Inc. (United States): replies in the AI chat and demo.</li>
         <li>Our email provider, for messages you send us.</li>
       </ul>
@@ -78,7 +94,7 @@ export default function Privacy() {
       <p>
         Enquiry emails: as long as we need to reply and follow up, and for the length of any working relationship that
         follows, plus any period the law requires. Chat messages: not kept by us. IP addresses for abuse protection: up to
-        24 hours.
+        24 hours. Clarity recordings: 30 days, with a small sample and any we mark as favourites kept for up to 9 months.
       </p>
 
       <h2>Your rights</h2>
